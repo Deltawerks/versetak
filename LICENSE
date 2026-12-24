@@ -1,0 +1,53 @@
+VerseTAK Licence
+Version 1, December 2026
+
+Copyright (c) 2026 DeltaWerks LLC. All rights reserved.
+
+VerseTAK is free to use. Its source code is not published, and it may not be sold or
+built into other products. The terms below say so exactly.
+
+"DeltaWerks" means DeltaWerks LLC. "VerseTAK" means the VerseTAK program, the VerseTAK
+site with the code it runs in your browser, and their documentation. An "official
+download" is a release that DeltaWerks publishes at
+https://github.com/Deltawerks/versetak/releases.
+
+1. Free to use. You may download, install and run VerseTAK on any number of devices,
+   and use the VerseTAK site as DeltaWerks serves it, for any purpose and at no charge.
+   You may show VerseTAK in screenshots, videos and streams.
+
+2. Passing it on. To give VerseTAK to someone else, give them the link to an official
+   download. You may not distribute copies of VerseTAK yourself.
+
+3. Not for sale. You may not sell, rent, lease or sublicense VerseTAK, charge for a
+   copy of it or for access to it, or sell a product or service that is made from it
+   or includes any part of it.
+
+4. No source code and no derived works. The source code of VerseTAK is not licensed to
+   you. You may not modify, adapt, translate, decompile, disassemble or reverse
+   engineer VerseTAK, copy the site's code, host a copy of the site, or make or
+   distribute anything derived from VerseTAK. This does not take away a right that the
+   law gives you and that a licence cannot remove.
+
+5. Names. This licence gives no right to the names VerseTAK and DeltaWerks or to their
+   logos, except to say truthfully what the software is and where it comes from.
+
+6. Software from others. VerseTAK contains software from other parties, named in
+   THIRD-PARTY-NOTICES.md. That software stays under its own terms, which come with
+   every official download, and nothing in this licence limits what those terms allow
+   you to do with it. That includes the material from the Star Citizen SDK: you receive
+   your licence to it directly from RSI, under the Star Citizen Developer Terms and
+   Licence (LICENSE-StarCitizen-SDK.txt).
+
+7. Ending. Your rights under this licence end when you break its terms. DeltaWerks may
+   stop offering VerseTAK, or the hub it connects to, at any time.
+
+8. No warranty. VERSETAK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR
+   A PARTICULAR PURPOSE AND NONINFRINGEMENT. TO THE EXTENT THE LAW ALLOWS, DELTAWERKS
+   IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM VERSETAK OR
+   FROM ITS USE.
+
+VerseTAK is an independent fan project. It is neither endorsed nor supported by Roberts
+Space Industries or Cloud Imperium Games.
+
+Questions: https://github.com/Deltawerks/versetak/issues

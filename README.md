@@ -1,0 +1,226 @@
+<p align="center"><img src="https://versetak-app.web.app/img/splash.jpg" alt="Six armoured soldiers at night, a status bar floating over each head; one bar is red, over a soldier being helped up"></p>
+
+# VerseTAK
+
+**See your whole team at a glance.** A second-screen board for Star Citizen squads, platoons and
+companies: health, who is down, where everyone is, the mission and the ride, live from the game.
+
+**[Open VerseTAK](https://versetak-app.web.app)** · **[Get the program](https://github.com/Deltawerks/versetak/releases/latest)** · [One-page guide](docs/guide.md)
+
+| Squad | Platoon | Company |
+|---|---|---|
+| ![A squad: one row per person](https://versetak-app.web.app/img/view-squad.webp) | ![A platoon: squads side by side](https://versetak-app.web.app/img/view-platoon.webp) | ![A company: every person is one pip](https://versetak-app.web.app/img/view-company.webp) |
+| One row per person, the mission on top, the ship at the bottom. | Squads side by side, a compact row per person. | Every person is one pip. Names only for whoever needs attention. |
+
+VerseTAK is an independent fan project. It is not affiliated with, endorsed by, or supported
+by Roberts Space Industries (RSI) or Cloud Imperium Games (CIG). Star Citizen is a trademark of
+Cloud Imperium Rights LLC. This repository contains no game artwork or logos.
+The name nods to ATAK, the Team Awareness Kit. VerseTAK is not affiliated with the TAK Product
+Center or the U.S. Government and is not part of the TAK ecosystem.
+
+**Status: early build.** It works end to end and has run with a simulated company of 48. How
+the game reports "down", "dead", ship status and the hazard levels is still being proven in
+real sessions, so expect rough edges. It is free and will stay free.
+
+## Use it
+
+**Whoever sets it up**
+
+1. Open [versetak-app.web.app](https://versetak-app.web.app) and pick what you are running: a
+   squad, a platoon (two to four squads) or a company (two to four platoons). Name the squads
+   if you like, and give each a line saying what it does.
+2. Press CREATE. You get one invite link per squad. Paste them in your Discord.
+
+**Everyone who shares their status**
+
+1. Once, in the game: Options › Comms, FOIP, VR & Head Tracking › **Game Telemetry = Yes**,
+   then restart the game. LIVE, PTU and HOTFIX each have their own setting: turn it on in the
+   one you play.
+2. Once: download the zip from [Releases](https://github.com/Deltawerks/versetak/releases/latest), unzip it anywhere outside the
+   game folder, and start `versetak.exe`. It sits in the tray, next to the clock. Windows
+   SmartScreen warns the first time because the program is not code-signed yet:
+   More info › Run anyway. If Windows says it "cannot access the specified device, path, or
+   file", your antivirus is blocking it: see
+   [If Norton or another antivirus blocks it](#if-norton-or-another-antivirus-blocks-it).
+   Later versions come through the tray: right-click the icon › **Check for updates**.
+3. Open your invite link and press **SHARE MY STATUS**. The program asks once whether to join;
+   say yes. Put the board on a second monitor, or open the same link on a phone or tablet.
+
+**Just watching?** Open the link. You need nothing else.
+
+To stop: press **STOP SHARING** on the board, or right-click the tray icon › **Leave op** or
+**Quit VerseTAK**. Closing the browser does not stop sharing. While it is not sharing, the
+program does nothing by itself: no connection to the game, no network.
+
+Windows only, like the game.
+
+## If Norton or another antivirus blocks it
+
+`versetak.exe` is new and not code-signed yet, and some antivirus programs distrust any file
+like that. It has been seen with Norton: Norton blocks or removes the file, and Windows then
+says it "cannot access the specified device, path, or file" when you double-click it. Running
+it as administrator does not help. Code signing is planned; until then:
+
+**In Norton**
+
+1. Open Norton › Security › **History** (or **View details** on one of its alerts).
+2. Pick the newest entry for `versetak.exe` › **Options** › **Restore & exclude this file**.
+3. Start `versetak.exe` again.
+
+If there is no Restore option, exclude the folder instead: Norton › Settings › Antivirus ›
+**Scans and Risks** › Exclusions / Low Risks, add the folder you unzipped VerseTAK into to both
+lists there, then unzip the download into that folder again. Menu names differ a little between
+Norton versions; newer ones say Quarantine and Exceptions.
+
+**Other antivirus programs** work the same way: restore the file from quarantine and add the
+VerseTAK folder as an exclusion.
+
+**Before you trust it,** check that you have the file this project published. Each release page
+lists the SHA-256 of `versetak.exe`, and `Get-FileHash .\versetak.exe` in PowerShell shows
+yours. What the program does, and everything it shares, is written out under
+[What it shares, and what it does not](#what-it-shares-and-what-it-does-not). Its source code
+is not published.
+
+An antivirus can also stop an update from the tray. If VerseTAK says the update was not
+installed, or it is gone from the tray after an update, allow the file again the same way or
+download the new zip.
+
+## What you see
+
+- **Squad view.** You on top. One row per squadmate: state, health, heart rate, hazard marks
+  (low blood oxygen, radiation, cold, heat, intoxication, thirst, hunger) and where they are.
+  A mission strip shows the contract your squad is on, its objective, progress and time left,
+  and who is not on it. The vehicle bar shows the ship most of you are with, who is aboard, who
+  is only at the ship, and when its pilot is in the op: its warnings first (MISSILE, TAKING
+  HITS, PROXIMITY, system faults), then hull, shields with each face, countermeasures, flight
+  mode, quantum destination and time to arrival. The board says ABOARD only when it is certain
+  (seated, or on foot in a ship that has a pilot in the seat and has left the ground) and WITH
+  YOU only for people in your own ship; the same named place reads SAME AREA.
+- **Vitals.** A squad can be switched from BOARD to VITALS: every person's numbers in one table
+  (health, blood oxygen, pulse, temperature, radiation, intoxication, food, water), coloured
+  where they are not fine. Made for whoever plays medic.
+- **Platoon view.** The squads side by side, a compact row per person, and each squad's
+  readiness: on foot, at the ship, aboard, spooling, in quantum, or split. A squad whose ship
+  reports a missile or hits is marked MISSILE or UNDER FIRE.
+- **Company view.** Every person is one pip, coloured by state. A squad in trouble shows on
+  its edge, and one under fire says so. A casualty ticker along the bottom lists who is down
+  and for how long.
+- **ORG** names the squads and places people; **DEBRIEF** gives you who went down, when and for
+  how long, ready to paste in Discord.
+- **Person card.** Press any callsign for everything the op knows about that person in one
+  place: body, injuries, surroundings, where they are, their mission and their program.
+- **Handing over.** Whoever holds the op can pass it on, so the group keeps going when they
+  have to leave: **HAND OVER** on a member's line in ORG, and that member presses **TAKE IT**
+  on their own board. Ask them by voice first; why is under "What it shares" below.
+- **Roles and leaders.** Click the role on a row to give someone another: Teammate, Medic,
+  Marine, Heavy, Sniper, Pilot, Co-Pilot, Gunner, Engineer, Miner or Salvager. Leading is
+  separate from the role, so a squad's leader can also be its pilot: the same menu has a Leader
+  button, and a star before a name marks a leader. Platoon leaders and the commander are named
+  in ORG.
+- **Someone new?** The board shows them the three steps for joining, **HOW TO JOIN** shows them
+  again, and in the invite panel **COPY STEPS** puts the steps on your clipboard and **COPY ALL**
+  the links with them.
+  In a platoon or company, **PICK YOUR SQUAD** comes up by itself and every squad has a JOIN
+  button. The home page lists the ops you had open, so a closed tab is one click away.
+
+Nothing has to be pressed during play. Everything comes from the game.
+
+## What it shares, and what it does not
+
+- **Shared with the op, only while the program is sharing:** your callsign; state (up, low,
+  critical, down, dead); health, blood oxygen and heart rate; body temperature, radiation, food,
+  water and intoxication level; on foot, EVA or seated, and your crew seat; place names; ship
+  channel (the ship's model and its owner's name, as the game names the channel); vehicle type;
+  server shard; the contract you track (title, giver, objective, progress, deadline); and when
+  you fly: the vehicle's name, hull, shields, fuel and quantum travel (state, destination,
+  arrival time). Since 0.2.2 also: the seat you sit in and what you operate (mining, scanning,
+  a turret and so on); whether you are in an armistice zone; the temperature, air, gravity and
+  pressure around you; injuries with body part and tier; whether the game is at its menu or
+  loading; and when you fly: whether the ship is landed, its mode, its shield faces, the
+  countermeasures left and its warning lights (incoming missile, taking hits, system faults).
+  If you turn on the game's "Game Telemetry Debug Info" setting, also the server's frame rate
+  and your ping. With them go the program's version, whether the game is running and, when it
+  is not connected, why; which install of the game it reads (LIVE, PTU, HOTFIX); when your
+  state last changed; an anonymous id that stands for you in this op; and the token of the link
+  you joined by, which is how your own board finds you.
+- **Never shared:** aUEC, crime stat, inventory, your position, anything else about other
+  players, anything from outside the game.
+- **Nothing is sent before you join an op.** Joining signs the program in to the hub with an
+  anonymous identity. There are no accounts, emails or passwords. The one exception is one you
+  start yourself: **Check for updates** asks GitHub for the newest release.
+- **The op's link is the key.** Anyone who has it can see the op, rename its squads and place
+  people in them. Only whoever holds the op can end it (**END OP** on the board): that is the
+  browser that created it, until the op is handed over. An ended op's code can never be used
+  again. Share links only with your people.
+- **Handing an op over.** HAND OVER shows on a member's line when their program is 0.2.2 or
+  newer, they pressed SHARE MY STATUS on the board, and their name is plain letters and digits
+  that nobody else in the op has carried, look-alikes such as `l` and `1` included. The op then
+  goes to the browser that member shared from, and they take it there. All the board knows of a
+  player is the name their program reports, so ask by voice before you hand over: someone can
+  join under a name you expect, and a player who joined by a link somebody else made is tied to
+  that other browser (their own board then does not show them as YOU).
+- **What the hub keeps.** Only your latest status, in a Firebase Realtime Database run by this
+  project. Your status is removed when you leave. If the program is killed instead, its last
+  status stays in the op, shown as offline and then hidden, until the op is ended or you join
+  and leave again. Which squad you were in, and your role, stay until the op is ended. An op
+  stays until whoever holds it ends it.
+- **The site.** Opening a board signs your browser in to the hub anonymously, and so does the
+  home page once it lists ops you had open. A browser that
+  only watches writes nothing by itself. When you press SHARE MY STATUS, the board writes two
+  small notes into the op: a fingerprint of the token it puts into your join link, and, once
+  your program has joined, which row is yours. That is how your own board finds you and how an
+  op can be handed to you; both go when the op ends. The board also remembers, in your browser
+  only, which names it has seen in an op. The pages load their fonts from Google Fonts and the
+  Firebase library from Google's servers.
+- **The program only reads.** It never sends commands to the game, never presses keys, never
+  reads game memory and never writes to the game folder.
+- **Recording is off** unless you tick "Record sessions" in the tray menu. A recording stays on
+  your own PC (under `%LOCALAPPDATA%\VerseTAK`), holds what the game reported about your own
+  character and game log lines that can name other players, and is only for diagnosing
+  problems. Since 0.2.2 a recording leaves out your balance and crime rating; recordings made
+  with an earlier version still contain them.
+
+The program follows whichever install of the game you are playing (LIVE, PTU, HOTFIX) by
+itself. If the game is not in a usual place, right-click the tray icon › **Find the game
+folder…** and pick your `StarCitizen` folder once.
+
+**Updates.** Right-click the tray icon › **Check for updates**. The program asks GitHub for
+the newest release when you join an op (at most once a day) or when you click that line, never
+while it sits idle. Nothing is downloaded until you choose **Update**, and a new version is put
+in place only when its description is signed with this project's key (Ed25519) and the file has
+exactly the signed size and SHA-256. While you are sharing, updating leaves the op for a moment
+and rejoins it.
+
+**When something does not work.** The board says why someone is "not in game": the game is not
+running, Game Telemetry is off, or the game was not found. The program also keeps a log on your
+PC (`%LOCALAPPDATA%\VerseTAK\versetak.log`) of what it did, without the telemetry passphrase or
+any token. Tray icon › **Copy diagnostics** puts it on the clipboard for whoever is helping
+you.
+
+To remove VerseTAK: quit it from its tray icon; open PowerShell in its folder and run
+`.\versetak.exe unregister` (that removes the `versetak://` link type it registered for your
+Windows user; starting the program again would register it again); then delete the file and
+the folder `%LOCALAPPDATA%\VerseTAK`.
+
+Support and privacy contact: open an issue at
+<https://github.com/Deltawerks/versetak/issues>.
+
+## The official hub
+
+A board loads only what it shows: a company view reads the slow records and the fast records of
+the ships' pilots, a squad view adds the fast records of that squad. That is what lets a company-sized op run on Firebase's free plan,
+which the official hub uses: about 100 boards open at once and 10 GB of downloads a month,
+shared by everyone using it.
+
+## Licence
+
+VerseTAK is free to use, and the download here is free. It comes under the
+[VerseTAK Licence](LICENSE): use it for anything you like at no charge. It may not be
+sold, built into other products, modified or reverse engineered, and its source code is not
+published. To pass it on, share the link to this page.
+
+The program contains software from others, each under its own terms: Rust crates, the Rust
+standard library, and Cloud Imperium Games' `sc-telemetry-proto` crate from
+<https://github.com/cig-oss/starcitizen-sdk>, used under the Star Citizen Developer Terms and
+Licence. None of their files are in this repository; every download includes their licence
+texts and notices. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
