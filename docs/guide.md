@@ -23,11 +23,20 @@ Just watching? Open the link. You need nothing else. The board shows the steps f
 
 Lost the board? Right-click the tray icon › Open my last board, or open **versetak-app.web.app**: the ops you had open are listed there as YOUR OPS. Inside a platoon or company, the arrow before the names at the top goes back up one level, and the VERSETAK name goes to the top of the op.
 
+## The overlay
+
+Playing on one screen? VerseTAK can put your squad on top of the game: one line for each squadmate with their name and health.
+
+- **Turn it on:** while you are sharing, right-click the tray icon › Show overlay.
+- **Move it:** right-click the tray icon › Move overlay, drag it where you want it, then choose Move overlay again to lock it there.
+- It shows your own squad only. A platoon or a company belongs on a second screen.
+- It is a window of its own on top of the game and never touches the game. If you do not see it, set the game's window mode to borderless or windowed.
+
 ## Setting up an op
 
-1. Open **versetak-app.web.app** and pick what you are running: SQUAD, PLATOON or COMPANY.
+1. Open **versetak-app.web.app** and pick what you are forming: SQUAD, PLATOON or COMPANY. A platoon has 2 to 8 squads. A company has 2 to 6 platoons with 2 to 8 squads in each. You choose the numbers before you press CREATE; they stay as they are after that.
 2. Name the squads if you like, and give each a line saying what it does (HEAVY WEAPONS, RECON, MEDICAL).
-3. Press CREATE and paste the invite links in your Discord. Each squad's link puts people straight into that squad. COPY ALL copies the links together with what a newcomer has to do; COPY STEPS copies the steps alone.
+3. Press CREATE and paste the invite links in your Discord. Each squad's link puts people straight into that squad. COPY ALL copies the links together with what a newcomer has to do; COPY STEPS copies the steps alone. A big company does not fit in one Discord message, so there you get a copy button for each platoon instead.
 
 ORG, on the board, renames squads and moves people. Only whoever holds the op can end it: END OP, on the top bar.
 
@@ -43,7 +52,8 @@ Roles: click the role on anyone's row in the squad view (or use ORG) and pick on
 - **VEHICLE**: the ship most of the squad is with, who is aboard, who is only at the ship and who is not there, and, when its pilot is in the op, the ship itself: its warnings first (MISSILE and TAKING HITS in red; PROXIMITY and faults such as POWER, WEAPONS, THRUSTERS, SHIELDS, COOLING, QDRIVE or RADAR in amber, red when they are severe), then hull, shields with each face, countermeasures (decoys / noise), the flight mode, LANDED, and the quantum jump with its countdown. In the platoon and company views a squad whose ship reports a missile or hits is marked MISSILE or UNDER FIRE.
 - **Where someone is**: SEATED in a ship; ABOARD when on foot in a ship that has a pilot in the seat and has left the ground; AT a ship that is landed or that nobody pilots (the game counts people with a ship for about a minute after they get out, so the board does not call that aboard). WITH YOU means in the same ship as you. SAME AREA means the same named place; the game does not say whether that is the same room.
 - **Readiness** of a squad: ON FOOT, AT SHIP, ABOARD, SPOOLING, QUANTUM with a countdown, or SPLIT.
-- **Platoon view**: the squads side by side. **Company view**: every person is one pip; the ticker along the bottom lists who is down.
+- **Platoon view**: the squads side by side. **Company view**: every person is one box; the ticker along the bottom lists who is down. A person's box is as full as their health, and an empty black box with a dim red edge is someone dead. Someone on a version before 0.2.5 shows a full box until they update.
+- **Fleet view**: press FLEET at the top, in any op, and everyone is grouped by the ship they are in, one tile for each ship: what it is doing, MISSILE or TAKING HITS in red, its hull and shields, and a box for each person aboard, with the pilot and the gunners marked. People stay with their ship when they get up and walk around, and for about a minute after they leave it. NOBODY IN THE OP IS FLYING IT means just that: the pilot got up, or is not in the op. Everyone without a ship is in the ON FOOT line under the ships.
 - **BOARD | VITALS**, at the right of the column headings in a squad: VITALS shows every person's numbers (health, blood oxygen, pulse, temperature, radiation, intoxication, food, water, injuries) and colours the ones that are not fine. Your choice is remembered. On the board, each row carries an oxygen line under the health bar, and your own panel shows your own readings.
 - **Press a callsign** to open that person's card: body, injuries, surroundings, where they are, their mission and their program's version.
 - **The gear** opens Settings: the colour theme, a spoken "low health" alert for yourself, and alert tones for your squad. Sound stays silent until you have clicked the page once.
@@ -57,31 +67,33 @@ Roles: click the role on anyone's row in the squad view (or use ORG) and pick on
 - Anyone who has the link can see the op. Share it only with your people.
 - The program only reads. It never sends commands to the game and never writes to the game folder.
 - When you leave, your status is removed. An op stays until whoever holds it ends it: END OP, on the board.
-- Updates: the program asks GitHub for the newest version when you join an op (once a day, and again after an hour if that look failed) or when you click Check for updates. It installs one only when you choose Update, and only when the file carries this project's signature.
+- Updates: the program asks GitHub for the newest version when you join an op (once a day, and again after an hour if that check failed) or when you click Check for updates. It installs one only when you choose Update, and only when the file carries this project's signature.
 
 ## If something does not work
 
 | What you see | What to do |
 |---|---|
 | Windows says it "cannot access the specified device, path, or file", or your antivirus removes `versetak.exe` | The program is new and not code-signed yet, and some antivirus programs (Norton, for one) block such a file. Running it as administrator does not help. In your antivirus, restore the file and exclude the VerseTAK folder. In Norton: Security › History (or View details on an alert) › the newest entry for `versetak.exe` › Options › Restore & exclude this file. No Restore option: Settings › Antivirus › Scans and Risks › Exclusions, add the VerseTAK folder to both lists, then unzip again. You can check your download first: its SHA-256 is on the release page. |
-| A notice says a security program blocked the update, or stopped the new version | Your antivirus distrusts the new file. VerseTAK keeps running the version you had. Allow VerseTAK in the antivirus (the README says how for Norton), then right-click the icon › Update to x.y.z again. |
+| "The update could not be installed" | VerseTAK keeps running the version you had. Right-click the icon › Update to x.y.z again. If it keeps failing, download the new zip from the release page. |
 | Nothing happens when you press SHARE MY STATUS | Start `versetak.exe` once (look for the V by the clock), then press the button again. |
 | "Game Telemetry is off" (on the board or in the tray) | Turn it on in the options of the game you are playing, then restart that game. LIVE, PTU and HOTFIX each have their own setting. |
 | "waiting for the game" | VerseTAK is ready and follows whichever install you start (LIVE, PTU or HOTFIX). Start the game; it connects by itself. There is nothing to set up. |
 | "HOTFIX needs a restart" | The game refused VerseTAK's link. Restart the game once. |
 | "VerseTAK could not find Star Citizen" | The game is not in a usual place. Right-click the tray icon › Find the game folder… and pick your `StarCitizen` folder once. |
-| You show up twice | The program had to make a new identity for you. The older entry goes away by itself within two minutes. |
-| A box asks whether VerseTAK should read another folder | The game seems to run from a folder VerseTAK was not told about. Press Use it if that is the game you are playing. No is remembered for that folder; Not now asks again the next time VerseTAK starts. |
+| You show up twice | VerseTAK had to start over with a new ID for you. The older entry goes away by itself within two minutes. |
+| A box asks whether VerseTAK should use another folder | The game seems to be running from a folder VerseTAK was not told about. Press Use it if that is the game you are playing. No means it will not ask about that folder again; Not now means it asks again the next time it starts. |
 | "VerseTAK x.y.z is out" | Right-click the tray icon › Update to x.y.z. While you are sharing, it leaves the op for a moment and rejoins. |
 | "VerseTAK cannot update itself in this folder" | Its folder cannot be written, or it sits inside the game folder. Download the new zip and put `versetak.exe` in a folder of your own. |
-| A box asks "Let this page act for you in …?" | You pressed SHARE MY STATUS on a page that VerseTAK does not know for this op yet: another browser, the same one after NOT YOU? or after its site data was cleared, or while the board showed you as offline. Press Use it if it was you who pressed; the page you used before then stops acting for you. Cancel changes nothing. |
-| The board lists you but does not show you as YOU | On the PC that runs VerseTAK: press SHARE MY STATUS once. Your own board knows you by the link it made, and a link from before the board's last update no longer counts. On a phone, tablet or second PC: press ALREADY SHARING? PICK MY ROW, then THIS IS ME on your row. |
-| No HAND OVER on someone's line in ORG | They need VerseTAK 0.2.2 or newer, and they have to press SHARE MY STATUS on the board once (on their own board they then show as YOU). It also stays off for a name with unusual letters, for a name two players in the op have carried (look-alikes count, such as l and 1), and for a player whose program came back as somebody new. |
+| A box asks "Did you just press SHARE MY STATUS?" | You are already sharing in that op and the button was pressed again, for example in another browser. Press Yes if that was you. Cancel changes nothing. |
+| The board lists you but does not show you as YOU | On the PC that runs VerseTAK: press SHARE MY STATUS once. That tells the board which row is you. On a phone, tablet or second PC: press ALREADY SHARING? PICK MY ROW, then THIS IS ME on your row. |
+| No HAND OVER on someone's line in ORG | They need VerseTAK 0.2.2 or newer, and they have to press SHARE MY STATUS on the board once (on their own board they then show as YOU). It also stays off for a name with unusual letters, for a name two players in the op have carried (look-alikes count, such as l and 1), and for a player whose VerseTAK had to start over with a new ID. |
 | Someone has to look at it for you | Right-click the tray icon › Copy diagnostics, and paste it to whoever is helping. It holds what the program did, never a passphrase or token. |
 | "The code in that link is not an op code" | The link was cut off. Copy the whole link again. |
 | "There is no such op" | The code is complete but no op has it. Check the link with whoever sent it. |
 | "This op has ended" | Whoever held it ended it. Ask for a new link. |
 | The tray says "no connection" | Your internet dropped. It reconnects by itself. |
+| "The overlay needs Microsoft Edge WebView2" | Windows 11 has it built in. On Windows 10, install the WebView2 Runtime from Microsoft (search for "WebView2 Runtime"), then choose Show overlay again. |
+| The overlay says NO CONNECTION | Your internet dropped. The lines show what was last known and come back to life by themselves. |
 
 To remove VerseTAK: quit it from its tray icon; open PowerShell in its folder and run `.\versetak.exe unregister`; then delete the file and the folder `%LOCALAPPDATA%\VerseTAK`.
 

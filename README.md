@@ -9,8 +9,8 @@ companies: health, who is down, where everyone is, the mission and the ride, liv
 
 | Squad | Platoon | Company |
 |---|---|---|
-| ![A squad: one row per person](https://versetak-app.web.app/img/view-squad.webp) | ![A platoon: squads side by side](https://versetak-app.web.app/img/view-platoon.webp) | ![A company: every person is one pip](https://versetak-app.web.app/img/view-company.webp) |
-| One row per person, the mission on top, the ship at the bottom. | Squads side by side, a compact row per person. | Every person is one pip. Names only for whoever needs attention. |
+| ![A squad: one row per person](https://versetak-app.web.app/img/view-squad.webp) | ![A platoon: squads side by side](https://versetak-app.web.app/img/view-platoon.webp) | ![A company: every person is one box](https://versetak-app.web.app/img/view-company.webp) |
+| One row per person, the mission on top, the ship at the bottom. | Squads side by side, a compact row per person. | Every person is one box. Names only for whoever needs attention. |
 
 VerseTAK is an independent fan project. It is not affiliated with, endorsed by, or supported
 by Roberts Space Industries (RSI) or Cloud Imperium Games (CIG). Star Citizen is a trademark of
@@ -18,7 +18,7 @@ Cloud Imperium Rights LLC. This repository contains no game artwork or logos.
 The name nods to ATAK, the Team Awareness Kit. VerseTAK is not affiliated with the TAK Product
 Center or the U.S. Government and is not part of the TAK ecosystem.
 
-**Status: early build.** It works end to end and has run with a simulated company of 48. How
+**Status: early build.** It works end to end and has run with a simulated company of 96. How
 the game reports "down", "dead", ship status and the hazard levels is still being proven in
 real sessions, so expect rough edges. It is free and will stay free.
 
@@ -26,9 +26,9 @@ real sessions, so expect rough edges. It is free and will stay free.
 
 **Whoever sets it up**
 
-1. Open [versetak-app.web.app](https://versetak-app.web.app) and pick what you are running: a
-   squad, a platoon (two to four squads) or a company (two to four platoons). Name the squads
-   if you like, and give each a line saying what it does.
+1. Open [versetak-app.web.app](https://versetak-app.web.app) and pick what you are forming: a
+   squad, a platoon (two to eight squads) or a company (two to six platoons, each with two to
+   eight squads). Name the squads if you like, and give each a line saying what it does.
 2. Press CREATE. You get one invite link per squad. Paste them in your Discord.
 
 **Everyone who shares their status**
@@ -45,6 +45,8 @@ real sessions, so expect rough edges. It is free and will stay free.
    Later versions come through the tray: right-click the icon › **Check for updates**.
 3. Open your invite link and press **SHARE MY STATUS**. The program asks once whether to join;
    say yes. Put the board on a second monitor, or open the same link on a phone or tablet.
+   Playing on one screen? Right-click the tray icon › **Show overlay** puts your squad on top
+   of the game.
 
 **Just watching?** Open the link. You need nothing else.
 
@@ -81,11 +83,6 @@ yours. What the program does, and everything it shares, is written out under
 [What it shares, and what it does not](#what-it-shares-and-what-it-does-not). Its source code
 is not published.
 
-**If it blocks an update,** VerseTAK tells you and keeps running the version you had. Restore
-and exclude the file as above, and exclude the folder `%LOCALAPPDATA%\VerseTAK` as well (the
-update is downloaded there), then choose Update again. Should VerseTAK be gone from the tray
-after an update all the same, allow the file the same way or download the new zip.
-
 ## What you see
 
 - **Squad view.** You on top. One row per squadmate: state, health, heart rate, hazard marks
@@ -103,9 +100,17 @@ after an update all the same, allow the file the same way or download the new zi
 - **Platoon view.** The squads side by side, a compact row per person, and each squad's
   readiness: on foot, at the ship, aboard, spooling, in quantum, or split. A squad whose ship
   reports a missile or hits is marked MISSILE or UNDER FIRE.
-- **Company view.** Every person is one pip, coloured by state. A squad in trouble shows on
-  its edge, and one under fire says so. A casualty ticker along the bottom lists who is down
-  and for how long.
+- **Company view.** Every person is one box, as full as their health and coloured by state; an
+  empty black box is someone dead. A squad in trouble shows on its edge, and one under fire
+  says so. A casualty ticker along the bottom lists who is down and for how long.
+- **Fleet view.** FLEET in the top bar groups everyone by the ship they are in, with nothing to
+  set up. Each ship is a tile: what it is doing (landed, flight mode, quantum with destination
+  and time left), MISSILE or TAKING HITS when it happens, hull and shields, and its crew as
+  boxes with the pilot and the gunners marked. Everyone in no ship is in one band, ON FOOT.
+- **Overlay.** For playing on one screen: a small see-through window on top of the game with
+  one line for each squadmate, their name and health. Turn it on from the tray icon › Show
+  overlay, place it with Move overlay. It shows your own squad only, and it needs the game in
+  borderless or windowed mode.
 - **ORG** names the squads and places people; **DEBRIEF** gives you who went down, when and for
   how long, ready to paste in Discord.
 - **Person card.** Press any callsign for everything the op knows about that person in one
@@ -168,11 +173,15 @@ Nothing has to be pressed during play. Everything comes from the game.
 - **The site.** Opening a board signs your browser in to the hub anonymously, and so does the
   home page once it lists ops you had open. A browser that
   only watches writes nothing by itself. When you press SHARE MY STATUS, the board writes two
-  small notes into the op: a fingerprint of the token it puts into your join link, and, once
-  your program has joined, which row is yours. That is how your own board finds you and how an
-  op can be handed to you; both go when the op ends. The board also remembers, in your browser
-  only, which names it has seen in an op. The pages load their fonts from Google Fonts and the
-  Firebase library from Google's servers.
+  small notes into the op so that it can tell which row is yours. That is how your own board
+  finds you and how an op can be handed to you; both go when the op ends. The board also
+  remembers, in your browser only, which names it has seen in an op. The pages load their fonts
+  from Google Fonts and the Firebase library from Google's servers.
+- **The overlay.** It is a small browser window of the program's own (Microsoft Edge WebView2,
+  which Windows 11 has built in). It opens the board's own site and nothing else, signs in to
+  the hub anonymously as any board does, and writes nothing to the op. What it keeps stays on
+  your PC under `%LOCALAPPDATA%\VerseTAK\overlay`, the address of the op you had it on
+  included. It is a separate window on top of the game and never touches the game.
 - **The program only reads.** It never sends commands to the game, never presses keys, never
   reads game memory and never writes to the game folder.
 - **Recording is off** unless you tick "Record sessions" in the tray menu. A recording stays on
@@ -187,7 +196,7 @@ itself. If the game is not in a usual place, right-click the tray icon › **Fin
 folder…** and pick your `StarCitizen` folder once.
 
 **Updates.** Right-click the tray icon › **Check for updates**. The program asks GitHub for
-the newest release when you join an op (once a day, and again after an hour if that look failed) or when you click that line, never
+the newest release when you join an op (once a day, and again after an hour if that check failed) or when you click that line, never
 while it sits idle. Nothing is downloaded until you choose **Update**, and a new version is put
 in place only when its description is signed with this project's key (Ed25519) and the file has
 exactly the signed size and SHA-256. While you are sharing, updating leaves the op for a moment
@@ -209,10 +218,10 @@ Support and privacy contact: open an issue at
 
 ## The official hub
 
-A board loads only what it shows: a company view reads the slow records and the fast records of
-the ships' pilots, a squad view adds the fast records of that squad. That is what lets a company-sized op run on Firebase's free plan,
+A board loads the fast-changing numbers only for the people it shows in detail, and the program
+sends only what changed. That is what lets a company-sized op run on Firebase's free plan,
 which the official hub uses: about 100 boards open at once and 10 GB of downloads a month,
-shared by everyone using it.
+shared by everyone using it. An overlay counts as one more open board.
 
 ## Licence
 
@@ -222,7 +231,8 @@ sold, built into other products, modified or reverse engineered, and its source 
 published. To pass it on, share the link to this page.
 
 The program contains software from others, each under its own terms: Rust crates, the Rust
-standard library, and Cloud Imperium Games' `sc-telemetry-proto` crate from
-<https://github.com/cig-oss/starcitizen-sdk>, used under the Star Citizen Developer Terms and
-Licence. None of their files are in this repository; every download includes their licence
-texts and notices. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+standard library, Microsoft's WebView2 loader (for the overlay), and Cloud Imperium Games'
+`sc-telemetry-proto` crate from <https://github.com/cig-oss/starcitizen-sdk>, used under the
+Star Citizen Developer Terms and Licence. None of their files are in this repository; every
+download includes their licence texts and notices. See
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

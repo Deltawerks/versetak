@@ -26,8 +26,8 @@ Games. Star Citizen is a trademark of Cloud Imperium Rights LLC.
 
 The release builds of the VerseTAK programs link these crates. Licence expressions are the ones each crate
 declares. The licence texts the crates ship are collected in `THIRD-PARTY-LICENSES.txt` in every
-release download; that file is made from the licence files in each crate's source. A crate that ships
-no licence file of its own is listed at the end of that file with the licence it declares.
+release download; that file is made from the licence files in each crate's source. For a crate that
+ships no licence file of its own, it holds the licence text from that crate's repository.
 
 | Crate | Version | Licence |
 |---|---|---|
@@ -53,12 +53,16 @@ no licence file of its own is listed at the end of that file with the licence it
 | clap_derive | 4.6.9 | MIT OR Apache-2.0 |
 | clap_lex | 1.1.2 | MIT OR Apache-2.0 |
 | colorchoice | 1.0.6 | MIT OR Apache-2.0 |
+| cookie | 0.18.4 | MIT OR Apache-2.0 |
 | cpufeatures | 0.2.17 | MIT OR Apache-2.0 |
 | crypto-common | 0.1.7 | MIT OR Apache-2.0 |
 | curve25519-dalek | 4.1.3 | BSD-3-Clause |
 | curve25519-dalek-derive | 0.1.1 | MIT/Apache-2.0 |
+| deranged | 0.5.9 | MIT OR Apache-2.0 |
 | digest | 0.10.7 | MIT OR Apache-2.0 |
 | displaydoc | 0.2.7 | MIT OR Apache-2.0 |
+| dpi | 0.1.2 | Apache-2.0 AND MIT |
+| dunce | 1.0.5 | CC0-1.0 OR MIT-0 OR Apache-2.0 |
 | ed25519 | 2.2.3 | Apache-2.0 OR MIT |
 | ed25519-dalek | 2.2.0 | BSD-3-Clause |
 | either | 1.19.0 | MIT OR Apache-2.0 |
@@ -106,6 +110,7 @@ no licence file of its own is listed at the end of that file with the licence it
 | mime | 0.3.18 | MIT OR Apache-2.0 |
 | mio | 1.2.6 | MIT |
 | native-tls | 0.2.18 | MIT OR Apache-2.0 |
+| num-conv | 0.2.2 | MIT OR Apache-2.0 |
 | num-traits | 0.2.19 | MIT OR Apache-2.0 |
 | once_cell_polyfill | 1.70.2 | MIT OR Apache-2.0 |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 |
@@ -113,11 +118,13 @@ no licence file of its own is listed at the end of that file with the licence it
 | pin-project-internal | 1.2.0 | Apache-2.0 OR MIT |
 | pin-project-lite | 0.2.19 | Apache-2.0 OR MIT |
 | potential_utf | 0.1.6 | Unicode-3.0 |
+| powerfmt | 0.2.1 | MIT OR Apache-2.0 |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 |
 | prost | 0.14.6 | Apache-2.0 |
 | prost-derive | 0.14.6 | Apache-2.0 |
 | quick-xml | 0.43.0 | MIT |
 | quote | 1.0.47 | MIT OR Apache-2.0 |
+| raw-window-handle | 0.6.2 | MIT OR Apache-2.0 OR Zlib |
 | reqwest | 0.13.5 | MIT OR Apache-2.0 |
 | rustls-pki-types | 1.16.0 | MIT OR Apache-2.0 |
 | ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 |
@@ -139,6 +146,11 @@ no licence file of its own is listed at the end of that file with the licence it
 | syn | 3.0.10 | MIT OR Apache-2.0 |
 | sync_wrapper | 1.0.3 | Apache-2.0 |
 | synstructure | 0.14.0 | MIT |
+| thiserror | 2.0.21 | MIT OR Apache-2.0 |
+| thiserror-impl | 2.0.21 | MIT OR Apache-2.0 |
+| time | 0.3.55 | MIT OR Apache-2.0 |
+| time-core | 0.1.9 | MIT OR Apache-2.0 |
+| time-macros | 0.2.32 | MIT OR Apache-2.0 |
 | tinystr | 0.8.5 | Unicode-3.0 |
 | tokio | 1.55.0 | MIT |
 | tokio-macros | 2.7.2 | MIT |
@@ -162,14 +174,29 @@ no licence file of its own is listed at the end of that file with the licence it
 | utf8parse | 0.2.2 | Apache-2.0 OR MIT |
 | utf_types | 1.0.0 | Apache-2.0 OR MIT |
 | want | 0.3.2 | MIT |
+| webview2-com | 0.39.1 | MIT |
+| webview2-com-macros | 0.8.1 | MIT |
+| webview2-com-sys | 0.39.1 | MIT |
+| windows | 0.62.2 | MIT OR Apache-2.0 |
+| windows-collections | 0.3.2 | MIT OR Apache-2.0 |
+| windows-core | 0.62.2 | MIT OR Apache-2.0 |
+| windows-future | 0.3.2 | MIT OR Apache-2.0 |
+| windows-implement | 0.60.2 | MIT OR Apache-2.0 |
+| windows-interface | 0.59.3 | MIT OR Apache-2.0 |
 | windows-link | 0.101.0 | MIT OR Apache-2.0 |
 | windows-link | 0.2.1 | MIT OR Apache-2.0 |
+| windows-numerics | 0.3.1 | MIT OR Apache-2.0 |
 | windows-registry | 0.101.0 | MIT OR Apache-2.0 |
 | windows-result | 0.101.0 | MIT OR Apache-2.0 |
+| windows-result | 0.4.1 | MIT OR Apache-2.0 |
 | windows-strings | 0.101.0 | MIT OR Apache-2.0 |
+| windows-strings | 0.5.1 | MIT OR Apache-2.0 |
 | windows-sys | 0.101.0 | MIT OR Apache-2.0 |
 | windows-sys | 0.61.2 | MIT OR Apache-2.0 |
+| windows-threading | 0.2.1 | MIT OR Apache-2.0 |
+| windows-version | 0.1.7 | MIT OR Apache-2.0 |
 | writeable | 0.6.4 | Unicode-3.0 |
+| wry | 0.58.2 | Apache-2.0 OR MIT |
 | yoke | 0.8.4 | Unicode-3.0 |
 | yoke-derive | 0.8.4 | Unicode-3.0 |
 | zerofrom | 0.1.8 | Unicode-3.0 |
@@ -187,6 +214,19 @@ These crates only take part in building: they put the icon and the version infor
 |---|---|---|
 | version_check | 0.9.5 | MIT/Apache-2.0 |
 | winresource | 0.1.34 | MIT |
+
+## Microsoft WebView2 loader
+
+The overlay shows its page with Microsoft Edge WebView2. The small library that finds and starts
+WebView2 is Microsoft's, not a Rust crate: it comes ready-made inside the `webview2-com-sys` crate
+and is linked into `versetak.exe`. That crate's MIT licence is for the Rust code around it; the
+library stays under Microsoft's own terms. Every release download from 0.2.5 on includes
+Microsoft's licence text for it (`LICENSE-WebView2.txt`) and its notice (`NOTICE-WebView2.txt`). The
+WebView2 Runtime itself is not part of any VerseTAK download.
+
+| Component | Version | Terms |
+|---|---|---|
+| WebView2 loader (`WebView2LoaderStatic.lib`), from Microsoft's WebView2 SDK, the NuGet package `Microsoft.Web.WebView2` | 1.0.3800.47 | `LICENSE-WebView2.txt`, the licence text that comes with that package |
 
 ## Rust standard library
 
