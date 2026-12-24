@@ -81,9 +81,10 @@ yours. What the program does, and everything it shares, is written out under
 [What it shares, and what it does not](#what-it-shares-and-what-it-does-not). Its source code
 is not published.
 
-An antivirus can also stop an update from the tray. If VerseTAK says the update was not
-installed, or it is gone from the tray after an update, allow the file again the same way or
-download the new zip.
+**If it blocks an update,** VerseTAK tells you and keeps running the version you had. Restore
+and exclude the file as above, and exclude the folder `%LOCALAPPDATA%\VerseTAK` as well (the
+update is downloaded there), then choose Update again. Should VerseTAK be gone from the tray
+after an update all the same, allow the file the same way or download the new zip.
 
 ## What you see
 
@@ -178,14 +179,15 @@ Nothing has to be pressed during play. Everything comes from the game.
   your own PC (under `%LOCALAPPDATA%\VerseTAK`), holds what the game reported about your own
   character and game log lines that can name other players, and is only for diagnosing
   problems. Since 0.2.2 a recording leaves out your balance and crime rating; recordings made
-  with an earlier version still contain them.
+  with an earlier version still contain them. Since 0.2.4 it also leaves out the game log's
+  lines about money and crime; recordings made with 0.2.2 or 0.2.3 can still hold such lines.
 
 The program follows whichever install of the game you are playing (LIVE, PTU, HOTFIX) by
 itself. If the game is not in a usual place, right-click the tray icon › **Find the game
 folder…** and pick your `StarCitizen` folder once.
 
 **Updates.** Right-click the tray icon › **Check for updates**. The program asks GitHub for
-the newest release when you join an op (at most once a day) or when you click that line, never
+the newest release when you join an op (once a day, and again after an hour if that look failed) or when you click that line, never
 while it sits idle. Nothing is downloaded until you choose **Update**, and a new version is put
 in place only when its description is signed with this project's key (Ed25519) and the file has
 exactly the signed size and SHA-256. While you are sharing, updating leaves the op for a moment

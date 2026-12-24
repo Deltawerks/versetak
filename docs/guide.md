@@ -57,23 +57,24 @@ Roles: click the role on anyone's row in the squad view (or use ORG) and pick on
 - Anyone who has the link can see the op. Share it only with your people.
 - The program only reads. It never sends commands to the game and never writes to the game folder.
 - When you leave, your status is removed. An op stays until whoever holds it ends it: END OP, on the board.
-- Updates: the program asks GitHub for the newest version when you join an op (at most once a day) or when you click Check for updates. It installs one only when you choose Update, and only when the file carries this project's signature.
+- Updates: the program asks GitHub for the newest version when you join an op (once a day, and again after an hour if that look failed) or when you click Check for updates. It installs one only when you choose Update, and only when the file carries this project's signature.
 
 ## If something does not work
 
 | What you see | What to do |
 |---|---|
 | Windows says it "cannot access the specified device, path, or file", or your antivirus removes `versetak.exe` | The program is new and not code-signed yet, and some antivirus programs (Norton, for one) block such a file. Running it as administrator does not help. In your antivirus, restore the file and exclude the VerseTAK folder. In Norton: Security › History (or View details on an alert) › the newest entry for `versetak.exe` › Options › Restore & exclude this file. No Restore option: Settings › Antivirus › Scans and Risks › Exclusions, add the VerseTAK folder to both lists, then unzip again. You can check your download first: its SHA-256 is on the release page. |
+| A notice says a security program blocked the update, or stopped the new version | Your antivirus distrusts the new file. VerseTAK keeps running the version you had. Allow VerseTAK in the antivirus (the README says how for Norton), then right-click the icon › Update to x.y.z again. |
 | Nothing happens when you press SHARE MY STATUS | Start `versetak.exe` once (look for the V by the clock), then press the button again. |
 | "Game Telemetry is off" (on the board or in the tray) | Turn it on in the options of the game you are playing, then restart that game. LIVE, PTU and HOTFIX each have their own setting. |
 | "waiting for the game" | VerseTAK is ready and follows whichever install you start (LIVE, PTU or HOTFIX). Start the game; it connects by itself. There is nothing to set up. |
 | "HOTFIX needs a restart" | The game refused VerseTAK's link. Restart the game once. |
 | "VerseTAK could not find Star Citizen" | The game is not in a usual place. Right-click the tray icon › Find the game folder… and pick your `StarCitizen` folder once. |
 | You show up twice | The program had to make a new identity for you. The older entry goes away by itself within two minutes. |
-| A box asks whether VerseTAK should read another folder | The game seems to run from a folder VerseTAK was not told about. Press Use it if that is the game you are playing. |
+| A box asks whether VerseTAK should read another folder | The game seems to run from a folder VerseTAK was not told about. Press Use it if that is the game you are playing. No is remembered for that folder; Not now asks again the next time VerseTAK starts. |
 | "VerseTAK x.y.z is out" | Right-click the tray icon › Update to x.y.z. While you are sharing, it leaves the op for a moment and rejoins. |
 | "VerseTAK cannot update itself in this folder" | Its folder cannot be written, or it sits inside the game folder. Download the new zip and put `versetak.exe` in a folder of your own. |
-| A box says a link "comes from another browser" | The board made you a new join link: you pressed SHARE MY STATUS in another browser, or again after NOT YOU?, or for the first time since the board was updated. Press Use it if it was you who pressed; otherwise Cancel. |
+| A box asks "Let this page act for you in …?" | You pressed SHARE MY STATUS on a page that VerseTAK does not know for this op yet: another browser, the same one after NOT YOU? or after its site data was cleared, or while the board showed you as offline. Press Use it if it was you who pressed; the page you used before then stops acting for you. Cancel changes nothing. |
 | The board lists you but does not show you as YOU | On the PC that runs VerseTAK: press SHARE MY STATUS once. Your own board knows you by the link it made, and a link from before the board's last update no longer counts. On a phone, tablet or second PC: press ALREADY SHARING? PICK MY ROW, then THIS IS ME on your row. |
 | No HAND OVER on someone's line in ORG | They need VerseTAK 0.2.2 or newer, and they have to press SHARE MY STATUS on the board once (on their own board they then show as YOU). It also stays off for a name with unusual letters, for a name two players in the op have carried (look-alikes count, such as l and 1), and for a player whose program came back as somebody new. |
 | Someone has to look at it for you | Right-click the tray icon › Copy diagnostics, and paste it to whoever is helping. It holds what the program did, never a passphrase or token. |
