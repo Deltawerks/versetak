@@ -5,7 +5,7 @@ VerseTAK shows a team on a second screen: who is up, who is down, where everyone
 ## Once
 
 1. In Star Citizen: Options › Comms, FOIP, VR & Head Tracking › **Game Telemetry = Yes**. Then restart the game. LIVE, PTU and HOTFIX each have their own setting: turn it on in the one you play. VerseTAK follows whichever one is running.
-2. Unzip `versetak.exe` somewhere outside the game folder (the Desktop is fine) and start it. Windows SmartScreen warns once because the program is not code-signed yet: More info › Run anyway.
+2. Unzip `versetak.exe` somewhere outside the game folder (the Desktop is fine) and start it. The program is signed by DeltaWerks LLC. If Windows asks the first time: More info › Run anyway.
 3. It sits in the tray, next to the clock (a small V). That is all it does until you join an op.
 4. That was the last zip. Later versions come through the tray: right-click the icon › **Check for updates**.
 
@@ -74,7 +74,7 @@ Roles: click the role on anyone's row in the squad view (or use ORG) and pick on
 
 | What you see | What to do |
 |---|---|
-| Windows says it "cannot access the specified device, path, or file", or your antivirus removes `versetak.exe` | The program is new and not code-signed yet, and some antivirus programs (Norton, for one) block such a file. Running it as administrator does not help. In your antivirus, restore the file and exclude the VerseTAK folder. In Norton: Security › History (or View details on an alert) › the newest entry for `versetak.exe` › Options › Restore & exclude this file. No Restore option: Settings › Antivirus › Scans and Risks › Exclusions, add the VerseTAK folder to both lists, then unzip again. You can check your download first: its SHA-256 is on the release page. |
+| Windows says it "cannot access the specified device, path, or file", or your antivirus removes `versetak.exe` | The program is signed by DeltaWerks LLC, but it is new, and some antivirus programs (Norton, for one) block a file this new. Running it as administrator does not help. In your antivirus, restore the file and exclude the VerseTAK folder. In Norton: Security › History (or View details on an alert) › the newest entry for `versetak.exe` › Options › Restore & exclude this file. No Restore option: Settings › Antivirus › Scans and Risks › Exclusions, add the VerseTAK folder to both lists, then unzip again. You can check your download first: its SHA-256 is on the release page. |
 | "The update could not be installed" | VerseTAK keeps running the version you had. Right-click the icon › Update to x.y.z again. If it keeps failing, download the new zip from the release page. |
 | Nothing happens when you press SHARE MY STATUS | Start `versetak.exe` once (look for the V by the clock), then press the button again. |
 | "Game Telemetry is off" (on the board or in the tray) | Turn it on in the options of the game you are playing, then restart that game. LIVE, PTU and HOTFIX each have their own setting. |

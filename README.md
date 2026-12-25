@@ -37,8 +37,8 @@ real sessions, so expect rough edges. It is free.
    then restart the game. LIVE, PTU and HOTFIX each have their own setting: turn it on in the
    one you play.
 2. Once: download the zip from [Releases](https://github.com/Deltawerks/versetak/releases/latest), unzip it anywhere outside the
-   game folder, and start `versetak.exe`. It sits in the tray, next to the clock. Windows
-   SmartScreen warns the first time because the program is not code-signed yet:
+   game folder, and start `versetak.exe`. It sits in the tray, next to the clock. The program
+   is signed by DeltaWerks LLC. Windows may still ask the first time you start it:
    More info › Run anyway. If Windows says it "cannot access the specified device, path, or
    file", your antivirus is blocking it: see
    [If Norton or another antivirus blocks it](#if-norton-or-another-antivirus-blocks-it).
@@ -58,10 +58,10 @@ Windows only, like the game.
 
 ## If Norton or another antivirus blocks it
 
-`versetak.exe` is new and not code-signed yet, and some antivirus programs distrust any file
-like that. It has been seen with Norton: Norton blocks or removes the file, and Windows then
-says it "cannot access the specified device, path, or file" when you double-click it. Running
-it as administrator does not help. Code signing is planned; until then:
+`versetak.exe` is signed by DeltaWerks LLC, and some antivirus programs still distrust a file
+this new. Norton, for one, can block or remove the file, and Windows then says it "cannot
+access the specified device, path, or file" when you double-click it. Running it as
+administrator does not help. What does:
 
 **In Norton**
 
@@ -77,7 +77,8 @@ Norton versions; newer ones say Quarantine and Exceptions.
 **Other antivirus programs** work the same way: restore the file from quarantine and add the
 VerseTAK folder as an exclusion.
 
-**Before you trust it,** check that you have the file this project published. Each release page
+**Before you trust it,** check that you have the file this project published. Right-click
+`versetak.exe` › Properties › **Digital Signatures** names DeltaWerks LLC. Each release page
 lists the SHA-256 of `versetak.exe`, and `Get-FileHash .\versetak.exe` in PowerShell shows
 yours. What the program does, and everything it shares, is written out under
 [What it shares, and what it does not](#what-it-shares-and-what-it-does-not). Its source code
