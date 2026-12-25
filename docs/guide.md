@@ -67,6 +67,7 @@ Roles: click the role on anyone's row in the squad view (or use ORG) and pick on
 - Anyone who has the link can see the op. Share it only with your people.
 - The program only reads. It never sends commands to the game and never writes to the game folder.
 - When you leave, your status is removed. An op stays until whoever holds it ends it: END OP, on the board.
+- Whoever runs the hub you use can see who used it: your callsign, the op, when and for how long, the program's version and how much data it took.
 - Updates: the program asks GitHub for the newest version when you join an op (once a day, and again after an hour if that check failed) or when you click Check for updates. It installs one only when you choose Update, and only when the file carries this project's signature.
 
 ## If something does not work

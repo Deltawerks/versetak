@@ -18,9 +18,9 @@ Cloud Imperium Rights LLC. This repository contains no game artwork or logos.
 The name nods to ATAK, the Team Awareness Kit. VerseTAK is not affiliated with the TAK Product
 Center or the U.S. Government and is not part of the TAK ecosystem.
 
-**Status: early build.** It works end to end and has run with a simulated company of 96. How
+**Status: beta.** It works end to end and has run with a simulated company of 96. How
 the game reports "down", "dead", ship status and the hazard levels is still being proven in
-real sessions, so expect rough edges. It is free and will stay free.
+real sessions, so expect rough edges. It is free.
 
 ## Use it
 
@@ -165,14 +165,18 @@ Nothing has to be pressed during play. Everything comes from the game.
   player is the name their program reports, so ask by voice before you hand over: someone can
   join under a name you expect, and a player who joined by a link somebody else made is tied to
   that other browser (their own board then does not show them as YOU).
-- **What the hub keeps.** Only your latest status, in a Firebase Realtime Database run by this
+- **What the hub keeps.** Your latest status, in a Firebase Realtime Database run by this
   project. Your status is removed when you leave. If the program is killed instead, its last
   status stays in the op, shown as offline and then hidden, until the op is ended or you join
   and leave again. Which squad you were in, and your role, stay until the op is ended. An op
   stays until whoever holds it ends it.
+- **The usage log (since 0.2.6).** Whoever runs the hub you use can see who used it: your
+  callsign, the op, when and for how long, the program's version, and how much data it took.
+  A board or an overlay keeps the same line, tied to your callsign when you opened it with
+  your own link. Only the hub's owner can read the log, and it stays after you leave.
 - **The site.** Opening a board signs your browser in to the hub anonymously, and so does the
   home page once it lists ops you had open. A browser that
-  only watches writes nothing by itself. When you press SHARE MY STATUS, the board writes two
+  only watches writes nothing into the op by itself. When you press SHARE MY STATUS, the board writes two
   small notes into the op so that it can tell which row is yours. That is how your own board
   finds you and how an op can be handed to you; both go when the op ends. The board also
   remembers, in your browser only, which names it has seen in an op. The pages load their fonts
@@ -218,15 +222,14 @@ Support and privacy contact: open an issue at
 
 ## The official hub
 
-A board loads the fast-changing numbers only for the people it shows in detail, and the program
-sends only what changed. That is what lets a company-sized op run on Firebase's free plan,
-which the official hub uses: about 100 boards open at once and 10 GB of downloads a month,
-shared by everyone using it. An overlay counts as one more open board.
+The official hub is a Firebase Realtime Database run by this project, shared by everyone
+using VerseTAK. A board loads the fast-changing numbers only for the people it shows in
+detail, and the program sends only what changed, which keeps a company-sized op light.
 
 ## Licence
 
 VerseTAK is free to use, and the download here is free. It comes under the
-[VerseTAK Licence](LICENSE): use it for anything you like at no charge. It may not be
+[VerseTAK Licence](LICENSE): use it for anything you like. It may not be
 sold, built into other products, modified or reverse engineered, and its source code is not
 published. To pass it on, share the link to this page.
 
