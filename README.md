@@ -153,8 +153,10 @@ Nothing has to be pressed during play. Everything comes from the game.
 - **Never shared:** aUEC, crime stat, inventory, your position, anything else about other
   players, anything from outside the game.
 - **Nothing is sent before you join an op.** Joining signs the program in to the hub with an
-  anonymous identity. There are no accounts, emails or passwords. The one exception is one you
-  start yourself: **Check for updates** asks GitHub for the newest release.
+  anonymous identity: it never asks for an account, an email address or a password. The one
+  exception is one you start yourself: **Check for updates** asks GitHub for the newest
+  release. An account is something for the site, and it is optional: see
+  [Accounts and orgs](#accounts-and-orgs).
 - **The op's link is the key.** Anyone who has it can see the op, rename its squads and place
   people in them. Only whoever holds the op can end it (**END OP** on the board): that is the
   browser that created it, until the op is handed over. An ended op's code can never be used
@@ -170,21 +172,26 @@ Nothing has to be pressed during play. Everything comes from the game.
   project. Your status is removed when you leave. If the program is killed instead, its last
   status stays in the op, shown as offline and then hidden, until the op is ended or you join
   and leave again. Which squad you were in, and your role, stay until the op is ended. An op
-  stays until whoever holds it ends it.
+  stays until whoever holds it ends it. What an account keeps, and what an org keeps of the ops
+  it runs, stays after that and is listed under [Accounts and orgs](#accounts-and-orgs).
 - **The usage log (since 0.2.6).** Whoever runs the hub you use can see who used it: your
   callsign, the op, when and for how long, the program's version, and how much data it took.
   A board or an overlay keeps the same line, tied to your callsign when you opened it with
   your own link. Only the hub's owner can read the log, and it stays after you leave.
-- **The site.** Opening a board signs your browser in to the hub anonymously, and so does the
-  home page once it lists ops you had open. A browser that
-  only watches writes nothing into the op by itself. When you press SHARE MY STATUS, the board writes two
-  small notes into the op so that it can tell which row is yours. That is how your own board
-  finds you and how an op can be handed to you; both go when the op ends. The board also
-  remembers, in your browser only, which names it has seen in an op. The pages load their fonts
-  from Google Fonts and the Firebase library from Google's servers.
+- **The site.** Opening a board, the account page or an org's page signs your browser in to the
+  hub. So does the home page, once it lists ops you had open or once this browser has an account.
+  The sign-in is anonymous unless you have signed in to an account. A browser without an account
+  writes nothing into the op by
+  itself. One that is signed in keeps your own line of an op you share in, and, when you hold an
+  op that runs for an org and are that org's owner or an officer, the org's record of it. When
+  you press SHARE MY STATUS, the board writes two small notes into the op so that it can tell
+  which row is yours. That is how your own board finds you and how an op can be handed to you;
+  both go when the op ends. The board also remembers, in your browser only, which names it has
+  seen in an op. The pages load their fonts from Google Fonts and the Firebase library from
+  Google's servers.
 - **The overlay.** It is a small browser window of the program's own (Microsoft Edge WebView2,
   which Windows 11 has built in). It opens the board's own site and nothing else, signs in to
-  the hub anonymously as any board does, and writes nothing to the op. What it keeps stays on
+  the hub anonymously as a board without an account does, and writes nothing to the op. What it keeps stays on
   your PC under `%LOCALAPPDATA%\VerseTAK\overlay`, the address of the op you had it on
   included. It is a separate window on top of the game and never touches the game.
 - **The program only reads.** It never sends commands to the game, never presses keys, never
@@ -220,6 +227,51 @@ the folder `%LOCALAPPDATA%\VerseTAK`.
 
 Support and privacy contact: open an issue at
 <https://github.com/Deltawerks/versetak/issues>.
+
+## Accounts and orgs
+
+**An account is optional.** Without one you can create ops, join them, share your status and
+watch, the same as with one. You sign up on the site under
+[ACCOUNT](https://versetak-app.web.app/#account), with Google or with an email address and a
+password.
+
+- **What it keeps:** your sign-in, your callsign, the orgs you are in, and one line for each op
+  you shared your status in from a browser where you were signed in: the op's name and size, the
+  org it was run for, your unit, your role and what you led, and when.
+- **Who sees it:** No other player sees those lines. Members of an org you are in see your
+  callsign, your role in the org, when you joined, and the org's record of every op that was run
+  for it. No other player sees your email address.
+- **Whoever runs the hub can see all of it,** including your sign-in address and, for a Google
+  sign-in, the name and picture on that Google account. They are kept with your sign-in. VerseTAK
+  shows your address to you alone, uses neither the name nor the picture, and puts none of the
+  three where a board or an org can read it.
+- **Of the game, only your callsign is kept** in an account and in an org's records: no health,
+  no places, no ships, no missions.
+
+**Orgs.** Anybody with an account can make an org, and members join by its invite link, which
+only the owner and the officers see. An org
+has an owner, officers and members. Org names are not checked against the game's org list, so
+its page says "not verified against the game's org list".
+
+- **Running an op for the org.** The owner or an officer can choose the org when they create an
+  op. The board shows the org's tag beside the op's name.
+- **What the org keeps of that op:** its name and size, when it was, and who was in it, each with
+  callsign, unit, role, what they led and for how long. Every member of the org can read the
+  records of all its ops.
+- **How complete it is.** The record is written by the board of whoever holds the op, as long as
+  they are the org's owner or an officer. Everyone that board saw in the op is listed, with or
+  without an account. When the op is handed to another owner or officer of the org, their board
+  carries the record on. While that board is closed, or while the op is held by somebody who is
+  neither, nothing is added.
+- **People who were removed.** The owner and the officers see the callsigns of those who were
+  removed from the org, so that they can let them back in.
+
+**Deleting.** On the account page, press **Delete my account**. That removes your sign-in, your
+callsign, your own op lines and your place in every org. If you own an org, hand it over or
+delete it first. What stays: an org's records of the ops you were in keep your line (callsign,
+unit, role, what you led, time), an org you were removed from keeps your callsign on its list of
+removed members, and the usage log stays. An org is deleted by its owner, and its roster and
+records go with it.
 
 ## The official hub
 

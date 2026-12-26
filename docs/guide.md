@@ -66,9 +66,21 @@ Roles: click the role on anyone's row in the squad view (or use ORG) and pick on
 - The server's frame rate and your ping are shared only if you turn on **Game Telemetry Debug Info** in the game (the setting under Game Telemetry). Turn it on if you want to see when the server is struggling.
 - Anyone who has the link can see the op. Share it only with your people.
 - The program only reads. It never sends commands to the game and never writes to the game folder.
-- When you leave, your status is removed. An op stays until whoever holds it ends it: END OP, on the board.
+- When you leave, your status is removed. An op stays until whoever holds it ends it: END OP, on the board. An account and an org keep more than that, see below.
 - Whoever runs the hub you use can see who used it: your callsign, the op, when and for how long, the program's version and how much data it took.
 - Updates: the program asks GitHub for the newest version when you join an op (once a day, and again after an hour if that check failed) or when you click Check for updates. It installs one only when you choose Update, and only when the file carries this project's signature.
+
+## Accounts and orgs
+
+An account is optional: without one you can do everything above. With one, the site keeps one line for each op you shared your status in from a browser where you were signed in, and you can join your org. Open **ACCOUNT** at the top of the site and sign up with Google or with an email address and a password.
+
+- **What an account keeps:** your sign-in, your callsign, the orgs you are in, and one line for each op you shared your status in from a browser where you were signed in: the op's name and size, the org it was run for, your unit, your role and what you led, and when.
+- **Who sees it:** No other player sees those lines. Members of an org you are in see your callsign, your role in the org, when you joined, and the org's record of every op that was run for it. No other player sees your email address. Whoever runs the hub can see all of it, including your sign-in address and, for a Google sign-in, the name and picture on that Google account.
+- **Make an org:** ACCOUNT › MAKE AN ORG, then send your people its invite link. It has an owner, officers and members, and it is not verified against the game's org list.
+- **Run an op for your org:** the owner or an officer picks the org under RUN IT FOR when creating the op. The org then keeps the op's name and size, when it was, and who was in it: callsign, unit, role, what they led and for how long. Every member of the org can read the records of all its ops.
+- **Keep the board open:** the record is written by the board of whoever holds the op, as long as they are the org's owner or an officer. Everyone that board saw in the op is listed, with or without an account. When the op is handed to another owner or officer of the org, their board carries the record on. While that board is closed, or while the op is held by somebody who is neither, nothing is added.
+- **Of the game, only your callsign is kept** in an account and in an org's records: no health, no places, no ships, no missions.
+- **To delete it:** ACCOUNT › DELETE MY ACCOUNT. That removes your sign-in, your callsign, your own op lines and your place in every org. If you own an org, hand it over or delete it first. An org keeps its records of the ops you were in, and your callsign on its removed list if you were removed. The usage log stays too. An org is deleted by its owner, with its roster and records.
 
 ## If something does not work
 
