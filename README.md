@@ -92,9 +92,10 @@ is not published.
   and who is not on it. The vehicle bar shows the ship most of you are with, who is aboard, who
   is only at the ship, and when its pilot is in the op: its warnings first (MISSILE, TAKING
   HITS, PROXIMITY, system faults), then hull, shields with each face, countermeasures, flight
-  mode, quantum destination and time to arrival. The board says ABOARD only when it is certain
-  (seated, or on foot in a ship that has a pilot in the seat and has left the ground) and WITH
-  YOU only for people in your own ship; the same named place reads SAME AREA.
+  mode, quantum destination and time to arrival. ABOARD includes passengers. SEATED counts
+  occupied seats on that vehicle. Likely occupants are marked, and ground crews are shown
+  separately because the game does not report when a tank drives off a carrier. Hover over
+  the count for names. SAME AREA alone says only that the named location matches.
 - **Vitals.** A squad can be switched from BOARD to VITALS: every person's numbers in one table
   (health, blood oxygen, pulse, temperature, radiation, intoxication, food, water), coloured
   where they are not fine. Made for whoever plays medic.
