@@ -110,8 +110,10 @@ is not published.
   boxes with the pilot and the gunners marked. Everyone in no ship is in one band, ON FOOT.
 - **Overlay.** For playing on one screen: a small see-through window on top of the game with
   one line for each squadmate, their name and health. Turn it on from the tray icon › Show
-  overlay, place it with Move overlay. It shows your own squad only, and it needs the game in
-  borderless or windowed mode.
+  overlay. Turn on Game Telemetry Debug Info in Star Citizen for server FPS and your ping.
+  Choose **Move overlay to top** for the top edge, or **Move overlay** to drag anywhere
+  inside the gold frame. Choose **Move overlay** again to lock it. The overlay shows your
+  own squad only and needs the game in borderless or windowed mode.
 - **ORG** names the squads and places people; **DEBRIEF** gives you who went down, when and for
   how long, ready to paste in Discord. When the op is run for your org, the org's page shows how
   often each player went down, died and came back up, and each squad's contracts, under that op,

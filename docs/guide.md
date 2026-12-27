@@ -28,7 +28,9 @@ Lost the board? Right-click the tray icon › Open my last board, or open **vers
 Playing on one screen? VerseTAK can put your squad on top of the game: one line for each squadmate with their name and health.
 
 - **Turn it on:** while you are sharing, right-click the tray icon › Show overlay.
-- **Move it:** right-click the tray icon › Move overlay, drag it where you want it, then choose Move overlay again to lock it there.
+- **Server FPS and ping:** enable Game Telemetry Debug Info in Star Citizen. The bar shows server FPS and your own ping in milliseconds when available.
+- **Move it to the top:** right-click the tray icon › Move overlay to top. This keeps it on the same monitor.
+- **Place it anywhere:** choose Move overlay, drag anywhere inside the gold frame, then choose Move overlay again to lock it. Dropping near the top snaps to the edge.
 - It shows your own squad only. A platoon or a company belongs on a second screen.
 - It is a window of its own on top of the game and never touches the game. If you do not see it, set the game's window mode to borderless or windowed.
 
