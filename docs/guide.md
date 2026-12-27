@@ -44,7 +44,9 @@ ORG, on the board, renames squads and moves people. Only whoever holds the op ca
 
 **Leaving early?** Hand the op over, so it keeps going without you: ORG › HAND OVER on that person's line, then they press TAKE IT on their board. From then on they are the one who can end it. Ask them by voice first: the op goes to the browser they pressed SHARE MY STATUS in, and all the board knows of a player is the name on the line.
 
-Roles: click the role on anyone's row in the squad view (or use ORG) and pick one: Teammate, Medic, Marine, Heavy, Sniper, Pilot, Co-Pilot, Gunner, Engineer, Miner or Salvager. Leading is separate from the role: the same menu has a Leader button, so a squad's leader can also be its pilot. A star before a name marks a leader; ORG names platoon leaders and the commander.
+**Roles.** On the board where you pressed **SHARE MY STATUS**, click your role to change it. Use VerseTAK 0.2.10 or newer. Only your squad leader can change someone else's role in your squad. A star marks the leader, who can still be a pilot, medic or any other role.
+
+**Choosing a leader.** The op owner opens **ORG** and uses the Lead menu beside a player’s name. Owning the op alone doesn't grant permission to change other players' roles. Players can choose their own squad. Only the op owner can move someone else.
 
 ## Reading the board
 

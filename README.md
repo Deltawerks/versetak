@@ -104,7 +104,7 @@ is not published.
 - **Company view.** Every person is one box, as full as their health and coloured by state; an
   empty black box is someone dead. A squad in trouble shows on its edge, and one under fire
   says so. A casualty ticker along the bottom lists who is down and for how long.
-- **Fleet view.** FLEET in the top bar groups everyone by the ship they are in, with nothing to
+- **Fleet view.** FLEET beside BOARD and VITALS groups everyone by the ship they are in, with nothing to
   set up. Each ship is a tile: what it is doing (landed, flight mode, quantum with destination
   and time left), MISSILE or TAKING HITS when it happens, hull and shields, and its crew as
   boxes with the pilot and the gunners marked. Everyone in no ship is in one band, ON FOOT.
@@ -123,11 +123,10 @@ is not published.
 - **Handing over.** Whoever holds the op can pass it on, so the group keeps going when they
   have to leave: **HAND OVER** on a member's line in ORG, and that member presses **TAKE IT**
   on their own board. Ask them by voice first; why is under "What it shares" below.
-- **Roles and leaders.** Click the role on a row to give someone another: Teammate, Medic,
-  Marine, Heavy, Sniper, Pilot, Co-Pilot, Gunner, Engineer, Miner or Salvager. Leading is
-  separate from the role, so a squad's leader can also be its pilot: the same menu has a Leader
-  button, and a star before a name marks a leader. Platoon leaders and the commander are named
-  in ORG.
+- **Roles and leaders.** Change your own role on the board you shared from with VerseTAK
+  0.2.10 or newer. Only a squad leader can change the roles of others in that squad.
+  In **ORG**, the op owner appoints leaders and can move people between squads.
+  The star marks a leader, who can still have a role such as Pilot or Medic.
 - **Someone new?** The board shows them the three steps for joining, **HOW TO JOIN** shows them
   again, and in the invite panel **COPY STEPS** puts the steps on your clipboard and **COPY ALL**
   the links with them.
@@ -161,8 +160,8 @@ Nothing has to be pressed during play. Everything comes from the game.
   exception is one you start yourself: **Check for updates** asks GitHub for the newest
   release. An account is something for the site, and it is optional: see
   [Accounts and orgs](#accounts-and-orgs).
-- **The op's link is the key.** Anyone who has it can see the op, rename its squads and place
-  people in them. Only whoever holds the op can end it (**END OP** on the board): that is the
+- **The op's link is the key.** Anyone who has it can see the op and rename its squads.
+  Only whoever holds the op can end it (**END OP** on the board). That is the
   browser that created it, until the op is handed over. An ended op's code can never be used
   again. Share links only with your people.
 - **Handing an op over.** HAND OVER shows on a member's line when their program is 0.2.2 or
