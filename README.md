@@ -93,116 +93,133 @@ is not published.
   is only at the ship, and when its pilot is in the op: its warnings first (MISSILE, TAKING
   HITS, PROXIMITY, system faults), then hull, shields with each face, countermeasures, flight
   mode, quantum destination and time to arrival. ABOARD includes passengers. SEATED counts
-  occupied seats on that vehicle. Likely occupants are marked, and ground crews are shown
-  separately because the game does not report when a tank drives off a carrier. Hover over
-  the count for names. SAME AREA alone says only that the named location matches.
+  occupied seats on that vehicle. Likely occupants are marked. Tank and buggy crews are listed
+  separately: the game does not say whether they are still inside your ship. Hover over the
+  count for names. SAME AREA says only that somebody is at the same place, not that they are aboard.
 - **Vitals.** A squad can be switched from BOARD to VITALS: every person's numbers in one table
   (health, blood oxygen, pulse, temperature, radiation, intoxication, food, water), coloured
   where they are not fine. Made for whoever plays medic.
-- **Platoon view.** The squads side by side, a compact row per person, and each squad's
-  readiness: on foot, at the ship, aboard, spooling, in quantum, or split. A squad whose ship
+- **Platoon view.** The squads side by side, a compact row per person, and each squad's readiness:
+  on foot, in vehicles, at the ship, aboard, spooling, in quantum, or split. A squad whose ship
   reports a missile or hits is marked MISSILE or UNDER FIRE.
 - **Company view.** Every person is one box, as full as their health and coloured by state; an
   empty black box is someone dead. A squad in trouble shows on its edge, and one under fire
   says so. A casualty ticker along the bottom lists who is down and for how long.
-- **Fleet view.** FLEET beside BOARD and VITALS groups everyone by the ship they are in, with nothing to
-  set up. Each ship is a tile: what it is doing (landed, flight mode, quantum with destination
-  and time left), MISSILE or TAKING HITS when it happens, hull and shields, and its crew as
-  boxes with the pilot and the gunners marked. Everyone in no ship is in one band, ON FOOT.
+- **Fleet view.** FLEET beside BOARD and VITALS groups everyone by the ship they are in, with
+  nothing to set up. Each ship is a tile: what it is doing (landed, flight mode, quantum with
+  destination and time left), MISSILE or TAKING HITS when it happens, hull and shields, and its
+  crew as boxes with the pilot and the gunners marked. Everyone else stands under the ships: IN
+  VEHICLES if they are seated, such as a tank crew, ON FOOT if not.
 - **Overlay.** For playing on one screen: a small see-through window on top of the game with
   one line for each squadmate, their name and health. Turn it on from the tray icon › Show
   overlay. Turn on Game Telemetry Debug Info in Star Citizen for server FPS and your ping.
-  In the board's Settings, **Show myself in overlay** pins your own health above your squadmates.
-  Your location appears above the squad. During quantum travel, **QT** and the remaining
-  time appear at the right when your ship reports an arrival time.
+  On the board where you pressed SHARE MY STATUS, open Settings and tick **Show myself in
+  overlay** to put your own health above your squadmates. The colour theme you pick on that
+  board is the overlay's too. Your location appears above the squad. During a quantum jump,
+  **QT** and the remaining time appear at the right, when you fly or when your ship's pilot is
+  in your squad and shares.
   Choose **Move overlay to top** for the top edge, or **Move overlay** to drag anywhere
   inside the gold frame. Choose **Move overlay** again to lock it. The overlay shows your
   own squad only and needs the game in borderless or windowed mode.
-- **PARTY** names the squads and places people. **DEBRIEF** gives you who went down, when and for
-  how long, ready to paste in Discord. When the op is run for your org, the org's page shows how
-  often each player went down, died and came back up, and each squad's contracts, under that op,
-  with awards where somebody earned one.
+- **PARTY** names the squads and shows who is in which. **DEBRIEF** gives you who went down, when
+  and for how long, ready to paste in Discord. When the op is run for your org, the org's page
+  shows how often each player went down, died and came back up, and each squad's contracts, under
+  that op, with awards where somebody earned one.
 - **Person card.** Press any callsign for everything the op knows about that person in one
   place: body, injuries, surroundings, where they are, their mission and their program.
 - **Handing over.** Whoever holds the op can pass it on, so the group keeps going when they
   have to leave: **HAND OVER** on a member's line in PARTY, and that member presses **TAKE IT**
   on their own board. Ask them by voice first; why is under "What it shares" below.
-- **Roles and leaders.** Change your own role on the board you shared from with VerseTAK
-  0.2.10 or newer. Only a squad leader can change the roles of others in that squad.
-  In **PARTY**, the op owner appoints leaders and can move people between squads.
-  **MY ORG** opens your org page. **PROFILE** shows your callsign, affiliations and op history.
-  In **PARTY**, org owners and officers can invite a player to an org they lead. A paired player can review the invite and choose to join. Use **COPY LINK** to share it privately if the player is unpaired.
+- **Roles, squads and leaders.** You can change your own role and squad on the board where you
+  pressed SHARE MY STATUS, with VerseTAK 0.2.10 or newer. On any other board, ask whoever holds
+  the op to place you. A squad leader can also change the roles in their squad, on the board they
+  shared from. In **PARTY**, whoever holds the op picks the leaders and can move anyone.
   The star marks a leader, who can still have a role such as Pilot or Medic.
+- **Your org and your profile.** **MY ORG** on the board opens your org's page. If you have
+  several, the button says **MY ORGS** and you pick one. **PROFILE** shows your callsign, your
+  orgs and your op history. In **PARTY**, an org's owner and officers can invite a player to the
+  org. A player who pressed SHARE MY STATUS on their board, with VerseTAK 0.2.10 or newer, sees
+  the invite there. If they have not, use **COPY LINK** and send it to them privately.
 - **Someone new?** The board shows them the three steps for joining, **HOW TO JOIN** shows them
   again, and in the invite panel **COPY STEPS** puts the steps on your clipboard and **COPY ALL**
-  the links with them.
-  In a platoon or company, **PICK YOUR SQUAD** comes up by itself and every squad has a JOIN
-  button. The home page lists the ops you had open, so a closed tab is one click away.
+  the links with them. In a platoon or company, **PICK YOUR SQUAD** comes up by itself on the
+  board you shared from, and every squad has a JOIN button there. The home page lists the ops you
+  had open, so a closed tab is one click away.
 
 Nothing has to be pressed during play. Everything comes from the game.
 
 ## What it shares, and what it does not
 
-- **Shared with the op, only while the program is sharing:** your callsign; state (up, low,
-  critical, down, dead); health, blood oxygen and heart rate; body temperature, radiation, food,
-  water and intoxication level; on foot, EVA or seated, and your crew seat; place names; ship
-  channel (the ship's model and its owner's name, as the game names the channel); vehicle type;
-  server shard; the contract you track (title, giver, objective, progress, deadline); and when
-  you fly: the vehicle's name, hull, shields, fuel and quantum travel (state, destination,
-  arrival time). Since 0.2.2 also: the seat you sit in and what you operate (mining, scanning,
-  a turret and so on); whether you are in an armistice zone; the temperature, air, gravity and
-  pressure around you; injuries with body part and tier; whether the game is at its menu or
-  loading; and when you fly: whether the ship is landed, its mode, its shield faces, the
+- **Shared with everyone who has the op's link, only while VerseTAK is sharing:** your callsign;
+  state (up, low, critical, down, dead); health, blood oxygen and heart rate; body temperature,
+  radiation, food, water and intoxication level; on foot, EVA or seated, and your crew seat; place
+  names; ship channel (the ship's model and its owner's name, as the game names the channel);
+  vehicle type; server shard; the contract you track (title, giver, objective, progress,
+  deadline); and when you fly: the vehicle's name, hull, shields, fuel and quantum travel (state,
+  destination, arrival time). Since 0.2.2 also: the seat you sit in and what you operate (mining,
+  scanning, a turret and so on); whether you are in an armistice zone; the temperature, air,
+  gravity and pressure around you; injuries with body part and tier; whether the game is at its
+  menu or loading; and when you fly: whether the ship is landed, its mode, its shield faces, the
   countermeasures left and its warning lights (incoming missile, taking hits, system faults).
-  Since 0.2.13 the pilot also shares height above terrain, speed, climb or descent rate,
-  landing gear and overall door state near terrain, with the gear out or moving, or when landed.
-  If you turn on the game's "Game Telemetry Debug Info" setting, also the server's frame rate
-  and your ping. With them go the program's version, whether the game is running and, when it
-  is not connected, why; which install of the game it reads (LIVE, PTU, HOTFIX); when your
-  state last changed; an anonymous id that stands for you in this op; and the token of the link
+  Since 0.2.13 the ship's pilot also shares height above the ground, speed, climb or descent,
+  landing gear and whether the doors are open: below 2,000 m, with the gear out or moving, and
+  after landing. If you turn on the game's "Game Telemetry Debug Info" setting, also the server's
+  frame rate and your ping. With them go the program's version, whether the game is running and,
+  when it is not connected, why; which install of the game it reads (LIVE, PTU, HOTFIX); when your
+  state last changed; an id that VerseTAK made for you, the same from op to op; and which link
   you joined by, which is how your own board finds you.
 - **Never shared:** aUEC, crime stat, inventory, your map coordinates, anything else about other
   players, anything from outside the game.
-- **Nothing is sent before you join an op.** Joining signs the program in to the hub with an
-  anonymous identity: it never asks for an account, an email address or a password. The one
+- **Nothing is sent before you join an op.** Joining signs the program in to the hub without
+  an account: it never asks for an account, an email address or a password. The one
   exception is one you start yourself: **Check for updates** asks GitHub for the newest
   release. An account is something for the site, and it is optional: see
   [Accounts and orgs](#accounts-and-orgs).
-- **The op's link is the key.** Anyone who has it can see the op and rename its squads.
+- **The op's link is the key.** Anyone who has it can see the op, join it, rename the op, its
+  platoons and its squads, and change the lines that say what they do.
   Only whoever holds the op can end it (**END OP** on the board). That is the
   browser that created it, until the op is handed over. An ended op's code can never be used
   again. Share links only with your people.
-- **Handing an op over.** HAND OVER shows on a member's line when their program is 0.2.2 or
+- **Handing an op over.** HAND OVER shows on a member's line when their VerseTAK is 0.2.2 or
   newer, they pressed SHARE MY STATUS on the board, and their name is plain letters and digits
   that nobody else in the op has carried, look-alikes such as `l` and `1` included. The op then
   goes to the browser that member shared from, and they take it there. All the board knows of a
-  player is the name their program reports, so ask by voice before you hand over: someone can
-  join under a name you expect, and a player who joined by a link somebody else made is tied to
-  that other browser (their own board then does not show them as YOU).
+  player is the name their program reports, and someone can join under a name you expect. So ask
+  by voice before you hand over.
+- **Press SHARE MY STATUS yourself.** The op's invite link is fine to open: you then press the
+  button on your own board. But if you join by a link that another person's browser made (one that
+  starts VerseTAK straight away and begins with `versetak://`), you are tied to that browser. It
+  can then treat you as its own player, be handed the op for you, change your role and
+  squad, and get an org invite meant for you. If you lead a squad, it can change the roles in that
+  squad too. Your own board does not show you as YOU then. To put it right, press SHARE MY STATUS on
+  your own board and say Yes when VerseTAK asks whether you pressed it.
 - **What the hub keeps.** Your latest status, in a Firebase Realtime Database run by this
   project. Your status is removed when you leave. If the program is killed instead, its last
   status stays in the op, shown as offline and then hidden, until the op is ended or you join
-  and leave again. Which squad you were in, and your role, stay until the op is ended. An op
+  and leave again. Your squad, your role and what you led stay until the op is ended. So does
+  an org invite sent to you in that op, unless you dismiss it; other players cannot read it. An op
   stays until whoever holds it ends it. What an account keeps, and what an org keeps of the ops
   it runs, stays after that and is listed under [Accounts and orgs](#accounts-and-orgs).
 - **The usage log (since 0.2.6).** Whoever runs the hub you use can see who used it: your
-  callsign, the op, when and for how long, the program's version, and how much data it took.
-  A board or an overlay keeps the same line, tied to your callsign when you opened it with
-  your own link. Only the hub's owner can read the log, and it stays after you leave.
-- **The site.** Opening a board, the account page or an org's page signs your browser in to the
+  callsign, the op, when and for how long, the program's version, and how much data it took. An
+  open board or overlay adds a line of its own, tied to you when it shows you as YOU. Only the
+  hub's owner can read the log, and it stays after you leave.
+- **The site.** Opening a board, your profile or an org's page signs your browser in to the
   hub. So does the home page, once it lists ops you had open or once this browser has an account.
   The sign-in is anonymous unless you have signed in to an account. A browser without an account
   writes nothing into the op by
   itself. One that is signed in keeps your own line of an op you share in, and, when you hold an
   op that runs for an org and are that org's owner or an officer, the org's record of it. When
-  you press SHARE MY STATUS, the board writes two small notes into the op so that it can tell
-  which row is yours. That is how your own board finds you and how an op can be handed to you;
-  both go when the op ends. The board also remembers, in your browser only, which names it has
+  you press SHARE MY STATUS, the board notes in the op which row is yours, your colour
+  theme and whether your overlay shows yourself. It updates the last two when you change
+  them. Anyone with the op's link can read these notes. They are how your own board finds you, how
+  an op can be handed to you and how your overlay gets its look, and they go when the op ends. The
+  board also remembers, in your browser only, which names it has
   seen in an op. The pages load their fonts from Google Fonts and the Firebase library from
   Google's servers.
 - **The overlay.** It is a small browser window of the program's own (Microsoft Edge WebView2,
   which Windows 11 has built in). It opens the board's own site and nothing else, signs in to
-  the hub anonymously as a board without an account does, and writes nothing to the op. What it keeps stays on
+  the hub as a board without an account does, and writes nothing to the op. What it keeps stays on
   your PC under `%LOCALAPPDATA%\VerseTAK\overlay`, the address of the op you had it on
   included. It is a separate window on top of the game and never touches the game.
 - **The program only reads.** It never sends commands to the game, never presses keys, never
@@ -221,14 +238,14 @@ folder…** and pick your `StarCitizen` folder once.
 **Updates.** Right-click the tray icon › **Check for updates**. The program asks GitHub for
 the newest release when you join an op (once a day, and again after an hour if that check failed) or when you click that line, never
 while it sits idle. Nothing is downloaded until you choose **Update**, and a new version is put
-in place only when its description is signed with this project's key (Ed25519) and the file has
-exactly the signed size and SHA-256. While you are sharing, updating leaves the op for a moment
+in place only when it carries this project's signature and is exactly the file that was signed.
+While you are sharing, updating leaves the op for a moment
 and rejoins it.
 
 **When something does not work.** The board says why someone is "not in game": the game is not
 running, Game Telemetry is off, or the game was not found. The program also keeps a log on your
-PC (`%LOCALAPPDATA%\VerseTAK\versetak.log`) of what it did, without the telemetry passphrase or
-any token. Tray icon › **Copy diagnostics** puts it on the clipboard for whoever is helping
+PC (`%LOCALAPPDATA%\VerseTAK\versetak.log`) of what it did, without any passphrase or
+sign-in key. Tray icon › **Copy diagnostics** puts it on the clipboard for whoever is helping
 you.
 
 To remove VerseTAK: quit it from its tray icon; open PowerShell in its folder and run
@@ -287,7 +304,7 @@ its page says "not verified against the game's org list".
 - **People who were removed.** The owner and the officers see the callsigns of those who were
   removed from the org, so that they can let them back in.
 
-**Deleting.** On the account page, press **Delete my account**. That removes your sign-in, your
+**Deleting.** On your profile, press **Delete my account**. That removes your sign-in, your
 callsign, your own op lines and your place in every org. If you own an org, hand it over or
 delete it first. What stays: an org's records of the ops you were in keep your line (callsign,
 unit, role, what you led, time, your numbers from the debrief, and its tie to the account you
