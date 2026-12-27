@@ -154,12 +154,14 @@ Nothing has to be pressed during play. Everything comes from the game.
   pressure around you; injuries with body part and tier; whether the game is at its menu or
   loading; and when you fly: whether the ship is landed, its mode, its shield faces, the
   countermeasures left and its warning lights (incoming missile, taking hits, system faults).
+  Since 0.2.13 the pilot also shares height above terrain, speed, climb or descent rate,
+  landing gear and overall door state near terrain, with the gear out or moving, or when landed.
   If you turn on the game's "Game Telemetry Debug Info" setting, also the server's frame rate
   and your ping. With them go the program's version, whether the game is running and, when it
   is not connected, why; which install of the game it reads (LIVE, PTU, HOTFIX); when your
   state last changed; an anonymous id that stands for you in this op; and the token of the link
   you joined by, which is how your own board finds you.
-- **Never shared:** aUEC, crime stat, inventory, your position, anything else about other
+- **Never shared:** aUEC, crime stat, inventory, your map coordinates, anything else about other
   players, anything from outside the game.
 - **Nothing is sent before you join an op.** Joining signs the program in to the hub with an
   anonymous identity: it never asks for an account, an email address or a password. The one
