@@ -28,6 +28,8 @@ Lost the board? Right-click the tray icon › Open my last board, or open **vers
 Playing on one screen? VerseTAK can put your squad on top of the game: one line for each squadmate with their name and health.
 
 - **Turn it on:** while you are sharing, right-click the tray icon › Show overlay.
+- **Location and quantum travel.** Your location appears above the squad. During a jump, the remaining time appears on the right as **QT 0:34**. Passengers need a pilot sharing the ship’s countdown. When the jump ends or the timer is unavailable, that space clears.
+- **Your own health.** On the board, open Settings and check **Show myself in overlay**. The YOU line appears above your squadmates. Uncheck it to hide it again.
 - **Server FPS and ping:** enable Game Telemetry Debug Info in Star Citizen. The bar shows server FPS and your own ping in milliseconds when available.
 - **Move it to the top:** right-click the tray icon › Move overlay to top. This keeps it on the same monitor.
 - **Place it anywhere:** choose Move overlay, drag anywhere inside the gold frame, then choose Move overlay again to lock it. Dropping near the top snaps to the edge.
@@ -40,18 +42,19 @@ Playing on one screen? VerseTAK can put your squad on top of the game: one line 
 2. Name the squads if you like, and give each a line saying what it does (HEAVY WEAPONS, RECON, MEDICAL).
 3. Press CREATE and paste the invite links in your Discord. Each squad's link puts people straight into that squad. COPY ALL copies the links together with what a newcomer has to do; COPY STEPS copies the steps alone. A big company does not fit in one Discord message, so there you get a copy button for each platoon instead.
 
-ORG, on the board, renames squads and moves people. Only whoever holds the op can end it: END OP, on the top bar.
+PARTY, on the board, renames squads and moves people. Only whoever holds the op can end it: END OP, on the top bar.
 
-**Leaving early?** Hand the op over, so it keeps going without you: ORG › HAND OVER on that person's line, then they press TAKE IT on their board. From then on they are the one who can end it. Ask them by voice first: the op goes to the browser they pressed SHARE MY STATUS in, and all the board knows of a player is the name on the line.
+**Leaving early?** Hand the op over, so it keeps going without you: PARTY › HAND OVER on that person's line, then they press TAKE IT on their board. From then on they are the one who can end it. Ask them by voice first: the op goes to the browser they pressed SHARE MY STATUS in, and all the board knows of a player is the name on the line.
 
 **Roles.** On the board where you pressed **SHARE MY STATUS**, click your role to change it. Use VerseTAK 0.2.10 or newer. Only your squad leader can change someone else's role in your squad. A star marks the leader, who can still be a pilot, medic or any other role.
 
-**Choosing a leader.** The op owner opens **ORG** and uses the Lead menu beside a player’s name. Owning the op alone doesn't grant permission to change other players' roles. Players can choose their own squad. Only the op owner can move someone else.
+**Choosing a leader.** The op owner opens **PARTY** and uses the Lead menu beside a player’s name. Owning the op alone doesn't grant permission to change other players' roles. Players can choose their own squad. Only the op owner can move someone else.
 
 ## Reading the board
 
-- **Green** = up. **Amber** = low (under 40 %). **Red** = critical (under 20 %). **Red, pulsing, with a clock** = down; the clock shows how long. **Dim red** = dead. **Dim blue** = away (offline or not in the game).
-- **Marks** on a person: O2 (blood oxygen low), RAD, COLD, HOT, INTOX, WATER, FOOD, INJ (injured).
+- **Green** = up. **Amber** = low (under 40 %). **Red** = critical (under 20 %). **Red, pulsing, with a clock** = down. The clock shows how long. **Dim red** = dead. **Dim blue** = away (offline or out of the game).
+- **Respawning.** A spawn or respawn event clears DEAD immediately. If the game misses that event, VerseTAK 0.2.11 can recover after two seconds of fresh in-game readings with full health, oxygen, a pulse and a known movement mode. The game’s telemetry gives no cause of death.
+- **Status** on a person: O2 (blood oxygen low), RAD, COLD, HOT, INTOX, WATER, FOOD, INJ (injured).
 - **MISSION**: the contract your squad is on, its objective, progress, time left, and who is not on it.
 - **VEHICLE**: the ship most of the squad is with, who is aboard, who is only at the ship and who is not there, and, when its pilot is in the op, the ship itself: its warnings first (MISSILE and TAKING HITS in red; PROXIMITY and faults such as POWER, WEAPONS, THRUSTERS, SHIELDS, COOLING, QDRIVE or RADAR in amber, red when they are severe), then hull, shields with each face, countermeasures (decoys / noise), the flight mode, LANDED, and the quantum jump with its countdown. In the platoon and company views a squad whose ship reports a missile or hits is marked MISSILE or UNDER FIRE.
 - **Where someone is**: SEATED in a ship; ABOARD when on foot in a ship that has a pilot in the seat and has left the ground; AT a ship that is landed or that nobody pilots (the game counts people with a ship for about a minute after they get out, so the board does not call that aboard). WITH YOU means in the same ship as you. SAME AREA means the same named place; the game does not say whether that is the same room.
@@ -76,16 +79,20 @@ ORG, on the board, renames squads and moves people. Only whoever holds the op ca
 
 ## Accounts and orgs
 
-An account is optional: without one you can do everything above. With one, the site keeps one line for each op you shared your status in from a browser where you were signed in, and you can join your org. Open **ACCOUNT** at the top of the site and sign up with Google or with an email address and a password.
+An account is optional: without one you can do everything above. With one, the site keeps one line for each op you shared your status in from a browser where you were signed in, and you can join your org. Open **PROFILE** at the top of the site and sign up with Google or with an email address and a password.
 
 - **What an account keeps:** your sign-in, your callsign, the orgs you are in, and one line for each op you shared your status in from a browser where you were signed in: the op's name and size, the org it was run for, your unit, your role and what you led, and when.
 - **Who sees it:** No other player sees those lines. Members of an org you are in see your callsign, your role in the org, when you joined, and the org's record of every op that was run for it. No other player sees your email address. Whoever runs the hub can see all of it, including your sign-in address and, for a Google sign-in, the name and picture on that Google account.
-- **Make an org:** ACCOUNT › MAKE AN ORG, then send your people its invite link. It has an owner, officers and members, and it is not verified against the game's org list.
+- **Create an account during an op.** Press CREATE ACCOUNT on the board or in PARTY. Continue with Google or use email and a password, then save your callsign. Existing players can use SIGN IN.
+- **Make an org:** PROFILE › MAKE AN ORG, then send your people its invite link. It has an owner, officers and members, and it is not verified against the game's org list.
+- **Seeing COPY LINK?** Guests can receive invites. They need an account to join. For direct delivery, use the current tray client (0.2.10 or newer), press SHARE MY STATUS in PARTY on the gaming PC and confirm the prompt. If someone is already sharing, they can reconnect their board this way.
+- **Open your org** from MY ORG on the board. If you have several, pick one in MY ORGS. PROFILE shows your callsign, org roles and op history. Use EDIT PROFILE to change your callsign or sign out.
+- **Invite from the party.** In PARTY, owners and officers can choose an org and press INVITE beside a player. The player can review the invitation on their board and press JOIN, or dismiss it. If the boards aren’t paired with their tray clients, use COPY LINK and send it privately. Anyone with the link can use it until an org leader replaces it.
 - **Run an op for your org:** the owner or an officer picks the org under RUN IT FOR when creating the op. The org then keeps the op's name and size, when it was, the last owner or officer who held it, and who was in it, each with callsign, unit, role, what they led and for how long, and which member of the org they are, if any. From the op's debrief it keeps how often each player went down, died and came back up, how long they were down, and each squad's contracts, by the title the game gives them, with how far each one got. Every member of the org can read the records of all its ops.
 - **Keep the board open:** the record is written by the board of whoever holds the op, as long as they are the org's owner or an officer. Everyone that board saw in the op is listed, with or without an account. When the op is handed to another owner or officer of the org, their board carries the record on. While that board is closed, or while the op is held by somebody who is neither, nothing is written. Players and contracts that a later holder's board saw in that time go in when they take over. The numbers from the debrief count only what a holder's board saw while it was open. When the op changes hands, the two boards' times and numbers are not added up: the higher one stays.
 - **Delete a record:** the org's owner opens the op on the org's page and presses DELETE THIS RECORD. The button is there a quarter of an hour after a board last wrote to the record. A holder's open board writes every five minutes, so end the op or close that board first. Deleting cannot be undone. If the op was never ended, its holder's board can write the record again.
 - **Of the game, an account keeps only your callsign.** An org's record of an op holds what is listed above. Neither keeps health numbers, where you were or what you flew.
-- **To delete it:** ACCOUNT › DELETE MY ACCOUNT. That removes your sign-in, your callsign, your own op lines and your place in every org. If you own an org, hand it over or delete it first. An org keeps its records of the ops you were in, and your callsign on its removed list if you were removed. The usage log stays too. An org is deleted by its owner, with its roster and records.
+- **To delete it:** PROFILE › DELETE MY ACCOUNT. That removes your sign-in, your callsign, your own op lines and your place in every org. If you own an org, hand it over or delete it first. An org keeps its records of the ops you were in, and your callsign on its removed list if you were removed. The usage log stays too. An org is deleted by its owner, with its roster and records.
 
 ## If something does not work
 
@@ -104,7 +111,7 @@ An account is optional: without one you can do everything above. With one, the s
 | "VerseTAK cannot update itself in this folder" | Its folder cannot be written, or it sits inside the game folder. Download the new zip and put `versetak.exe` in a folder of your own. |
 | A box asks "Did you just press SHARE MY STATUS?" | You are already sharing in that op and the button was pressed again, for example in another browser. Press Yes if that was you. Cancel changes nothing. |
 | The board lists you but does not show you as YOU | On the PC that runs VerseTAK: press SHARE MY STATUS once. That tells the board which row is you. On a phone, tablet or second PC: press ALREADY SHARING? PICK MY ROW, then THIS IS ME on your row. |
-| No HAND OVER on someone's line in ORG | They need VerseTAK 0.2.2 or newer, and they have to press SHARE MY STATUS on the board once (on their own board they then show as YOU). It also stays off for a name with unusual letters, for a name two players in the op have carried (look-alikes count, such as l and 1), and for a player whose VerseTAK had to start over with a new ID. |
+| No HAND OVER on someone's line in PARTY | They need VerseTAK 0.2.2 or newer, and they have to press SHARE MY STATUS on the board once (on their own board they then show as YOU). It also stays off for a name with unusual letters, for a name two players in the op have carried (look-alikes count, such as l and 1), and for a player whose VerseTAK had to start over with a new ID. |
 | Someone has to look at it for you | Right-click the tray icon › Copy diagnostics, and paste it to whoever is helping. It holds what the program did, never a passphrase or token. |
 | "The code in that link is not an op code" | The link was cut off. Copy the whole link again. |
 | "There is no such op" | The code is complete but no op has it. Check the link with whoever sent it. |

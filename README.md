@@ -111,21 +111,26 @@ is not published.
 - **Overlay.** For playing on one screen: a small see-through window on top of the game with
   one line for each squadmate, their name and health. Turn it on from the tray icon › Show
   overlay. Turn on Game Telemetry Debug Info in Star Citizen for server FPS and your ping.
+  In the board's Settings, **Show myself in overlay** pins your own health above your squadmates.
+  Your location appears above the squad. During quantum travel, **QT** and the remaining
+  time appear at the right when your ship reports an arrival time.
   Choose **Move overlay to top** for the top edge, or **Move overlay** to drag anywhere
   inside the gold frame. Choose **Move overlay** again to lock it. The overlay shows your
   own squad only and needs the game in borderless or windowed mode.
-- **ORG** names the squads and places people; **DEBRIEF** gives you who went down, when and for
+- **PARTY** names the squads and places people. **DEBRIEF** gives you who went down, when and for
   how long, ready to paste in Discord. When the op is run for your org, the org's page shows how
   often each player went down, died and came back up, and each squad's contracts, under that op,
   with awards where somebody earned one.
 - **Person card.** Press any callsign for everything the op knows about that person in one
   place: body, injuries, surroundings, where they are, their mission and their program.
 - **Handing over.** Whoever holds the op can pass it on, so the group keeps going when they
-  have to leave: **HAND OVER** on a member's line in ORG, and that member presses **TAKE IT**
+  have to leave: **HAND OVER** on a member's line in PARTY, and that member presses **TAKE IT**
   on their own board. Ask them by voice first; why is under "What it shares" below.
 - **Roles and leaders.** Change your own role on the board you shared from with VerseTAK
   0.2.10 or newer. Only a squad leader can change the roles of others in that squad.
-  In **ORG**, the op owner appoints leaders and can move people between squads.
+  In **PARTY**, the op owner appoints leaders and can move people between squads.
+  **MY ORG** opens your org page. **PROFILE** shows your callsign, affiliations and op history.
+  In **PARTY**, org owners and officers can invite a player to an org they lead. A paired player can review the invite and choose to join. Use **COPY LINK** to share it privately if the player is unpaired.
   The star marks a leader, who can still have a role such as Pilot or Medic.
 - **Someone new?** The board shows them the three steps for joining, **HOW TO JOIN** shows them
   again, and in the invite panel **COPY STEPS** puts the steps on your clipboard and **COPY ALL**
@@ -235,7 +240,7 @@ Support and privacy contact: open an issue at
 
 **An account is optional.** Without one you can create ops, join them, share your status and
 watch, the same as with one. You sign up on the site under
-[ACCOUNT](https://versetak-app.web.app/#account), with Google or with an email address and a
+[PROFILE](https://versetak-app.web.app/#account), with Google or with an email address and a
 password.
 
 - **What it keeps:** your sign-in, your callsign, the orgs you are in, and one line for each op
