@@ -113,7 +113,9 @@ is not published.
   overlay, place it with Move overlay. It shows your own squad only, and it needs the game in
   borderless or windowed mode.
 - **ORG** names the squads and places people; **DEBRIEF** gives you who went down, when and for
-  how long, ready to paste in Discord.
+  how long, ready to paste in Discord. When the op is run for your org, the org's page shows how
+  often each player went down, died and came back up, and each squad's contracts, under that op,
+  with awards where somebody earned one.
 - **Person card.** Press any callsign for everything the op knows about that person in one
   place: body, injuries, surroundings, where they are, their mission and their program.
 - **Handing over.** Whoever holds the op can pass it on, so the group keeps going when they
@@ -245,8 +247,8 @@ password.
   sign-in, the name and picture on that Google account. They are kept with your sign-in. VerseTAK
   shows your address to you alone, uses neither the name nor the picture, and puts none of the
   three where a board or an org can read it.
-- **Of the game, only your callsign is kept** in an account and in an org's records: no health,
-  no places, no ships, no missions.
+- **Of the game, an account keeps only your callsign.** An org's record of an op holds more,
+  listed under Orgs below. Neither keeps health numbers, where you were or what you flew.
 
 **Orgs.** Anybody with an account can make an org, and members join by its invite link, which
 only the owner and the officers see. An org
@@ -255,23 +257,33 @@ its page says "not verified against the game's org list".
 
 - **Running an op for the org.** The owner or an officer can choose the org when they create an
   op. The board shows the org's tag beside the op's name.
-- **What the org keeps of that op:** its name and size, when it was, and who was in it, each with
-  callsign, unit, role, what they led and for how long. Every member of the org can read the
-  records of all its ops.
+- **What the org keeps of that op:** its name and size, when it was, the last owner or officer who
+  held it, and who was in it, each with callsign, unit, role, what they led and for how long, and
+  which member of the org they are, if any. From the op's debrief it keeps how often each player
+  went down, died and came back up, how long they were down, and each squad's contracts, by the
+  title the game gives them, with how far each one got. Every member of the org can read the records
+  of all its ops.
 - **How complete it is.** The record is written by the board of whoever holds the op, as long as
   they are the org's owner or an officer. Everyone that board saw in the op is listed, with or
   without an account. When the op is handed to another owner or officer of the org, their board
   carries the record on. While that board is closed, or while the op is held by somebody who is
-  neither, nothing is added.
+  neither, nothing is written. Players and contracts that a later holder's board saw in that time go
+  in when they take over. The numbers from the debrief count only what a holder's board saw while
+  it was open. When the op changes hands, the two boards' times and numbers are not added up: the
+  higher one stays.
+- **Deleting a record.** The org's owner can delete the record of an op a quarter of an hour after a
+  board last wrote to it. A holder's open board writes every five minutes, so end the op or close
+  that board first. Deleting cannot be undone. If the op was never ended, its holder's board can
+  write the record again.
 - **People who were removed.** The owner and the officers see the callsigns of those who were
   removed from the org, so that they can let them back in.
 
 **Deleting.** On the account page, press **Delete my account**. That removes your sign-in, your
 callsign, your own op lines and your place in every org. If you own an org, hand it over or
 delete it first. What stays: an org's records of the ops you were in keep your line (callsign,
-unit, role, what you led, time), an org you were removed from keeps your callsign on its list of
-removed members, and the usage log stays. An org is deleted by its owner, and its roster and
-records go with it.
+unit, role, what you led, time, your numbers from the debrief, and its tie to the account you
+had), an org you were removed from keeps your callsign on its list of removed members, and the
+usage log stays. An org is deleted by its owner, and its roster and records go with it.
 
 ## The official hub
 
