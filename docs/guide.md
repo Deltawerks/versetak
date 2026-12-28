@@ -29,7 +29,7 @@ Playing on one screen? VerseTAK can put your squad on top of the game: one line 
 
 - **Turn it on:** while you are sharing, right-click the tray icon › Show overlay.
 - **Location and quantum travel.** Your location appears above the squad. During a jump, the remaining time appears on the right as **QT 0:34**. As a passenger you see it when the ship's pilot is in your own squad and shares. It goes away when the jump ends.
-- **Your own health and colours.** On the board where you pressed SHARE MY STATUS, open Settings and tick **Show myself in overlay**. The YOU line appears above your squadmates. Untick it to hide it again. The colour theme you pick on that board is the overlay's too.
+- **Your own health and colours.** On the board where you pressed SHARE MY STATUS, open Settings and tick **Show myself in overlay**. Your own line appears first, above your squadmates. Whoever leads the squad has a star before their name. Untick it to hide it again. The colour theme you pick on that board is the overlay's too.
 - **Server FPS and ping:** enable Game Telemetry Debug Info in Star Citizen. The bar shows server FPS and your own ping in milliseconds when available.
 - **Move it to the top:** right-click the tray icon › Move overlay to top. This keeps it on the same monitor.
 - **Place it anywhere:** choose Move overlay, drag anywhere inside the gold frame, then choose Move overlay again to lock it. Dropping near the top snaps to the edge.
