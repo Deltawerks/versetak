@@ -163,7 +163,9 @@ Nothing has to be pressed during play. Everything comes from the game.
   countermeasures left and its warning lights (incoming missile, taking hits, system faults).
   Since 0.2.13 the ship's pilot also shares height above the ground, speed, climb or descent,
   landing gear and whether the doors are open: below 2,000 m, with the gear out or moving, and
-  after landing. If you turn on the game's "Game Telemetry Debug Info" setting, also the server's
+  after landing. Since 0.2.15 also the contract you last quit or failed, also one from
+  before you joined: its title, when, and which of the two.
+  If you turn on the game's "Game Telemetry Debug Info" setting, also the server's
   frame rate and your ping. With them go the program's version, whether the game is running and,
   when it is not connected, why; which install of the game it reads (LIVE, PTU, HOTFIX); when your
   state last changed; an id that VerseTAK made for you, the same from op to op; and which link
@@ -215,7 +217,10 @@ Nothing has to be pressed during play. Everything comes from the game.
   them. Anyone with the op's link can read these notes. They are how your own board finds you, how
   an op can be handed to you and how your overlay gets its look, and they go when the op ends. The
   board also remembers, in your browser only, which names it has
-  seen in an op. The pages load their fonts from Google Fonts and the Firebase library from
+  seen in an op. It keeps an op's debrief there too, with the callsigns in it, so that a
+  new tab goes on where the last one was. It goes the next time you open the site once it is a
+  day old, and at once when you take the op off your list or sign out, unless its board is still
+  open in another tab. The pages load their fonts from Google Fonts and the Firebase library from
   Google's servers.
 - **The overlay.** It is a small browser window of the program's own (Microsoft Edge WebView2,
   which Windows 11 has built in). It opens the board's own site and nothing else, signs in to
@@ -287,7 +292,8 @@ its page says "not verified against the game's org list".
   held it, and who was in it, each with callsign, unit, role, what they led and for how long, and
   which member of the org they are, if any. From the op's debrief it keeps how often each player
   went down, died and came back up, how long they were down, and each squad's contracts, by the
-  title the game gives them, with how far each one got. Every member of the org can read the records
+  title the game gives them, with how far each one got and whether it was quit or failed. Every
+  member of the org can read the records
   of all its ops.
 - **How complete it is.** The record is written by the board of whoever holds the op, as long as
   they are the org's owner or an officer. Everyone that board saw in the op is listed, with or
