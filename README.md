@@ -12,15 +12,18 @@ companies: health, who is down, where everyone is, the mission and the ride, liv
 | ![A squad: one row per person](https://versetak-app.web.app/img/view-squad.webp) | ![A platoon: squads side by side](https://versetak-app.web.app/img/view-platoon.webp) | ![A company: every person is one box](https://versetak-app.web.app/img/view-company.webp) |
 | One row per person, the mission on top, the ship at the bottom. | Squads side by side, a compact row per person. | Every person is one box. Names only for whoever needs attention. |
 
-VerseTAK is an independent fan project. It is not affiliated with, endorsed by, or supported
-by Roberts Space Industries (RSI) or Cloud Imperium Games (CIG). Star Citizen is a trademark of
-Cloud Imperium Rights LLC. This repository contains no game artwork or logos.
-The name nods to ATAK, the Team Awareness Kit. VerseTAK is not affiliated with the TAK Product
-Center or the U.S. Government and is not part of the TAK ecosystem.
+VerseTAK is made by DeltaWerks LLC, who also run the hub. VerseTAK was built with the help of AI
+coding tools.
 
-**Status: beta.** It works end to end and has run with a simulated company of 96. How
-the game reports "down", "dead", ship status and the hazard levels is still being proven in
-real sessions, so expect rough edges. It is free.
+VerseTAK is an independent fan project. It is not affiliated with, endorsed by, or supported by
+Roberts Space Industries (RSI) or Cloud Imperium Games (CIG). Star Citizen is a trademark of Cloud
+Imperium Rights LLC. This repository contains no game artwork or logos. The name nods to ATAK, the
+Team Awareness Kit. VerseTAK is not affiliated with the TAK Product Center or the U.S. Government
+and is not part of the TAK ecosystem.
+
+**Status: beta.** It has been tested with 96 simulated players. Real ops so far were small. How the
+game reports "down", "dead", ship status and the hazard levels is still being tested in real
+sessions: the board can show somebody as up who is down, or the other way round. It is free.
 
 ## Use it
 
@@ -50,18 +53,25 @@ real sessions, so expect rough edges. It is free.
 
 **Just watching?** Open the link. You need nothing else.
 
-To stop: press **STOP SHARING** on the board, or right-click the tray icon › **Leave op** or
-**Quit VerseTAK**. Closing the browser does not stop sharing. While it is not sharing, the
-program does nothing by itself: no connection to the game, no network.
+To stop: press **STOP SHARING** on the board on your gaming PC, or right-click the tray icon ›
+**Leave op** or **Quit VerseTAK**. On a phone or another PC the button cannot stop it. Closing the
+browser does not stop sharing. While it is not sharing, the program does nothing by itself: no
+connection to the game, no network.
 
 Windows only, like the game.
 
 ## If Norton or another antivirus blocks it
 
-`versetak.exe` is signed by DeltaWerks LLC, and some antivirus programs still distrust a file
-this new. Norton, for one, can block or remove the file, and Windows then says it "cannot
-access the specified device, path, or file" when you double-click it. Running it as
-administrator does not help. What does:
+`versetak.exe` is signed by DeltaWerks LLC, and some antivirus programs still distrust a file this
+new. Norton, for one, can block or remove the file, and Windows then says it "cannot access the
+specified device, path, or file" when you double-click it. Running it as administrator does not
+help.
+
+**First check that you have the file this project published.** Right-click `versetak.exe` ›
+Properties › **Digital Signatures** names DeltaWerks LLC. Each release page lists the SHA-256 of
+`versetak.exe`, and `Get-FileHash .\versetak.exe` in PowerShell shows yours. If both are right, let
+your antivirus allow it. If it has already removed the file, check the file once it is back, before
+you start it.
 
 **In Norton**
 
@@ -69,20 +79,18 @@ administrator does not help. What does:
 2. Pick the newest entry for `versetak.exe` › **Options** › **Restore & exclude this file**.
 3. Start `versetak.exe` again.
 
-If there is no Restore option, exclude the folder instead: Norton › Settings › Antivirus ›
-**Scans and Risks** › Exclusions / Low Risks, add the folder you unzipped VerseTAK into to both
-lists there, then unzip the download into that folder again. Menu names differ a little between
-Norton versions; newer ones say Quarantine and Exceptions.
+If there is no Restore option, exclude the folder instead: Norton › Settings › Antivirus › **Scans
+and Risks** › Exclusions / Low Risks, add the folder you unzipped VerseTAK into to both lists
+there, then unzip the download into that folder again. Menu names differ a little between Norton
+versions; newer ones say Quarantine and Exceptions.
 
 **Other antivirus programs** work the same way: restore the file from quarantine and add the
 VerseTAK folder as an exclusion.
 
-**Before you trust it,** check that you have the file this project published. Right-click
-`versetak.exe` › Properties › **Digital Signatures** names DeltaWerks LLC. Each release page
-lists the SHA-256 of `versetak.exe`, and `Get-FileHash .\versetak.exe` in PowerShell shows
-yours. What the program does, and everything it shares, is written out under
-[What it shares, and what it does not](#what-it-shares-and-what-it-does-not). Its source code
-is not published.
+**What you have to trust.** The source code is not public, so you have to take our word for some of
+this. What you can check yourself: the signature, the checksum, and with a network monitor when it
+connects and to whom. What it shares is listed under [What it shares, and what it does
+not](#what-it-shares-and-what-it-does-not).
 
 ## What you see
 
@@ -150,38 +158,42 @@ Nothing has to be pressed during play. Everything comes from the game.
 
 ## What it shares, and what it does not
 
-- **Shared with everyone who has the op's link, only while VerseTAK is sharing:** your callsign;
-  state (up, low, critical, down, dead); health, blood oxygen and heart rate; body temperature,
-  radiation, food, water and intoxication level; on foot, EVA or seated, and your crew seat; place
-  names; ship channel (the ship's model and its owner's name, as the game names the channel);
-  vehicle type; server shard; the contract you track (title, giver, objective, progress,
-  deadline); and when you fly: the vehicle's name, hull, shields, fuel and quantum travel (state,
-  destination, arrival time). Since 0.2.2 also: the seat you sit in and what you operate (mining,
-  scanning, a turret and so on); whether you are in an armistice zone; the temperature, air,
-  gravity and pressure around you; injuries with body part and tier; whether the game is at its
-  menu or loading; and when you fly: whether the ship is landed, its mode, its shield faces, the
-  countermeasures left and its warning lights (incoming missile, taking hits, system faults).
-  Since 0.2.13 the ship's pilot also shares height above the ground, speed, climb or descent,
-  landing gear and whether the doors are open: below 2,000 m, with the gear out or moving, and
-  after landing. Since 0.2.15 also the contract you last quit or failed, also one from
-  before you joined: its title, when, and which of the two.
-  If you turn on the game's "Game Telemetry Debug Info" setting, also the server's
-  frame rate and your ping. With them go the program's version, whether the game is running and,
-  when it is not connected, why; which install of the game it reads (LIVE, PTU, HOTFIX); when your
-  state last changed; an id that VerseTAK made for you, the same from op to op; and which link
-  you joined by, which is how your own board finds you.
+- **Shared with everyone who has the op's link, only while VerseTAK is sharing:**
+  - **You:** your callsign; your state (up, low, critical, down, dead) and when it last changed;
+    health, blood oxygen and heart rate; body temperature, radiation, food, water and intoxication
+    level; injuries, each with the body part, how bad it is and when it happened.
+  - **Where you are:** place names; server shard; whether you are in an armistice zone; the
+    temperature, air, gravity and pressure around you; on foot, EVA or seated; your crew seat, the
+    seat's name and what you operate from it (mining, scanning, a turret and so on).
+  - **Your ship:** ship channel (the ship's model and its owner's name, as the game names the
+    channel); vehicle type. When you fly or drive, also the vehicle's name, hull, shields and each
+    shield face, fuel, quantum travel (state, destination, arrival time), mode, whether it has
+    landed, the countermeasures left and its warning lights (incoming missile, taking hits, system
+    faults). The ship's pilot also shares height above the ground, speed, climb or descent, landing
+    gear and whether the doors are open: below 2,000 m, with the gear out or moving, and after
+    landing.
+  - **Your contracts:** the one you track (title, giver, objective, progress, deadline, and the
+    game's id for it), and the one you last quit or failed, also one from before you joined (its
+    title, when, and which of the two).
+  - **The game and the program:** whether the game is running and, when it is not connected, why;
+    whether it is at its menu or loading; which install of it VerseTAK reads (LIVE, PTU, HOTFIX);
+    the program's version; which link you joined by, which is how your own board finds you; and an
+    id that VerseTAK made for you, the same from op to op, with a mark while that id is new. If you
+    turn on the game's "Game Telemetry Debug Info" setting, also the server's frame rate and your
+    ping.
 - **Never shared:** aUEC, crime stat, inventory, your map coordinates, anything else about other
-  players, anything from outside the game.
-- **Nothing is sent before you join an op.** Joining signs the program in to the hub without
-  an account: it never asks for an account, an email address or a password. The one
-  exception is one you start yourself: **Check for updates** asks GitHub for the newest
-  release. An account is something for the site, and it is optional: see
-  [Accounts and orgs](#accounts-and-orgs).
-- **The op's link is the key.** Anyone who has it can see the op, join it, rename the op, its
-  platoons and its squads, and change the lines that say what they do.
-  Only whoever holds the op can end it (**END OP** on the board). That is the
-  browser that created it, until the op is handed over. An ended op's code can never be used
-  again. Share links only with your people.
+  players, your files, or anything about your PC beyond what this chapter lists.
+- **Before you join an op** the program sends nothing, unless you click **Check for updates**,
+  which asks GitHub. Joining signs the program in to the hub without an account: it never asks for
+  an account, an email address or a password. An account is something for the site, and it is
+  optional: see [Accounts and orgs](#accounts-and-orgs).
+- **The op's link is the key.** Anyone who has an op's link can watch it, and the board does not
+  show who is watching. A link cannot be taken back: if it got out, end the op and make a new one.
+  Anyone with the link can also join. Whoever holds the op names it. Its platoons and squads, and
+  the lines that say what they do, can be changed by whoever holds the op and by any player who is
+  sharing, on the board where they pressed SHARE MY STATUS. Only whoever holds the op can end it
+  (**END OP** on the board). That is the browser that created it, until the op is handed over. An
+  ended op's code can never be used again.
 - **Handing an op over.** HAND OVER shows on a member's line when their VerseTAK is 0.2.2 or
   newer, they pressed SHARE MY STATUS on the board, and their name is plain letters and digits
   that nobody else in the op has carried, look-alikes such as `l` and `1` included. The op then
@@ -195,71 +207,80 @@ Nothing has to be pressed during play. Everything comes from the game.
   squad, and get an org invite meant for you. If you lead a squad, it can change the roles in that
   squad too. Your own board does not show you as YOU then. To put it right, press SHARE MY STATUS on
   your own board and say Yes when VerseTAK asks whether you pressed it.
-- **What the hub keeps.** Your latest status, in a Firebase Realtime Database run by this
-  project. Your status is removed when you leave. If the program is killed instead, its last
-  status stays in the op, shown as offline and then hidden, until the op is ended or you join
-  and leave again. Your squad, your role and what you led stay until the op is ended. So does
-  an org invite sent to you in that op, unless you dismiss it; other players cannot read it. An op
-  stays until whoever holds it ends it. What an account keeps, and what an org keeps of the ops
-  it runs, stays after that and is listed under [Accounts and orgs](#accounts-and-orgs).
-- **The usage log (since 0.2.6).** Whoever runs the hub you use can see who used it: your
-  callsign, the op, when and for how long, the program's version, and how much data it took. An
-  open board or overlay adds a line of its own, tied to you when it shows you as YOU. Only the
-  hub's owner can read the log, and it stays after you leave.
-- **The site.** Opening a board, your profile or an org's page signs your browser in to the
-  hub. So does the home page, once it lists ops you had open or once this browser has an account.
-  The sign-in is anonymous unless you have signed in to an account. A browser without an account
-  writes nothing into the op by
-  itself. One that is signed in keeps your own line of an op you share in, and, when you hold an
-  op that runs for an org and are that org's owner or an officer, the org's record of it. When
-  you press SHARE MY STATUS, the board notes in the op which row is yours, your colour
-  theme and whether your overlay shows yourself. It updates the last two when you change
-  them. Anyone with the op's link can read these notes. They are how your own board finds you, how
-  an op can be handed to you and how your overlay gets its look, and they go when the op ends. The
-  board also remembers, in your browser only, which names it has
-  seen in an op. It keeps an op's debrief there too, with the callsigns in it, so that a
-  new tab goes on where the last one was. It goes the next time you open the site once it is a
-  day old, and at once when you take the op off your list or sign out, unless its board is still
-  open in another tab. The pages load their fonts from Google Fonts and the Firebase library from
-  Google's servers.
+- **What the hub keeps.** The hub is a Google Firebase database. As with any website, Google can
+  see the address you connect from. Whoever runs the hub can read everything on it, your live
+  status included. Your status is removed when you leave, normally within seconds. If your
+  connection drops at that moment, or the program is killed, your last status stays in the op,
+  shown as offline and hidden after 10 minutes, until the op is ended, you join and leave again, or
+  a day has passed and an open board clears it. Your squad, your role and what you led stay until
+  the op is ended. So does an org invite sent to you in that op, unless you dismiss it; other
+  players cannot read it. An op stays until whoever holds it ends it. What an account keeps, and
+  what an org keeps of the ops it runs, stays after that and is listed under [Accounts and
+  orgs](#accounts-and-orgs).
+- **The usage log.** Whoever runs the hub can see who used it: your callsign and the id VerseTAK
+  made for you, the op, when and for how long, the program's version, and how much data it took.
+  Every open board or overlay is logged too, also when you only watch, with the player it shows as
+  YOU, and with your account if you are signed in. Other players cannot read the log. It has no end
+  date.
+- **The site.** Opening a board, your profile or an org's page signs your browser in to the hub. So
+  does the home page, once it lists ops you had open or once this browser has an account. The
+  sign-in is anonymous unless you have signed in to an account. A browser without an account writes
+  nothing into the op by itself. One that is signed in keeps your own line of an op you share in,
+  and, when you hold an op that runs for an org and are that org's owner or an officer, the org's
+  record of it. When you press SHARE MY STATUS, the board notes in the op which row is yours, with
+  an id for your browser (your account's id if you are signed in), your colour theme and whether
+  your overlay shows yourself. It updates the last two when you change them. The op notes the same
+  kind of id for the browser that holds it. Anyone with the op's link can read these notes. They
+  are how your own board finds you, how an op can be handed to you and how your overlay gets its
+  look, and they go when the op ends. The board also remembers, in your browser only, which names
+  it has seen in an op, until the op leaves your list or you sign out. It keeps an op's debrief
+  there too, with the callsigns in it, so that a new tab goes on where the last one was. It goes
+  the next time you open the site once it is a day old, and at once when you take the op off your
+  list or sign out, unless its board is still open in another tab. A tab that had the board open
+  can keep its own copy until you close the tab. The pages load their fonts from Google Fonts and
+  the Firebase library from Google's servers.
 - **The overlay.** It is a small browser window of the program's own (Microsoft Edge WebView2,
-  which Windows 11 has built in). It opens the board's own site and nothing else, signs in to
-  the hub as a board without an account does, and writes nothing to the op. What it keeps stays on
-  your PC under `%LOCALAPPDATA%\VerseTAK\overlay`, the address of the op you had it on
-  included. It is a separate window on top of the game and never touches the game.
-- **The program only reads.** It never sends commands to the game, never presses keys, never
-  reads game memory and never writes to the game folder.
+  which Windows 11 has built in). It opens the board's own page and no other site, signs in to the
+  hub as a board without an account does, and writes nothing to the op. What it keeps stays on your
+  PC under `%LOCALAPPDATA%\VerseTAK\overlay`, the address of the op you had it on included. It is a
+  separate window on top of the game and never touches the game.
+- **The program only reads.** It reads what the game's own Game Telemetry feature reports, the
+  game's log, and one settings file of the game: the one with the password the game made for Game
+  Telemetry. That password never leaves your PC. The program never sends commands to the game,
+  never presses keys, never reads game memory and never writes to the game folder.
 - **Recording is off** unless you tick "Record sessions" in the tray menu. A recording stays on
-  your own PC (under `%LOCALAPPDATA%\VerseTAK`), holds what the game reported about your own
-  character and game log lines that can name other players, and is only for diagnosing
-  problems. Since 0.2.2 a recording leaves out your balance and crime rating; recordings made
-  with an earlier version still contain them. Since 0.2.4 it also leaves out the game log's
-  lines about money and crime; recordings made with 0.2.2 or 0.2.3 can still hold such lines.
+  your own PC (under `%LOCALAPPDATA%\VerseTAK`) and is only for diagnosing problems. It holds what
+  the game reported about your character and every new line of the game's log, which can name other
+  players. Your balance and crime rating are left out, and so are log lines that mention aUEC, a
+  wallet or crime. Read it before you give it to anybody.
 
 The program follows whichever install of the game you are playing (LIVE, PTU, HOTFIX) by
 itself. If the game is not in a usual place, right-click the tray icon › **Find the game
 folder…** and pick your `StarCitizen` folder once.
 
-**Updates.** Right-click the tray icon › **Check for updates**. The program asks GitHub for
-the newest release when you join an op (once a day, and again after an hour if that check failed) or when you click that line, never
-while it sits idle. Nothing is downloaded until you choose **Update**, and a new version is put
-in place only when it carries this project's signature and is exactly the file that was signed.
-While you are sharing, updating leaves the op for a moment
-and rejoins it.
+**Updates.** Right-click the tray icon › **Check for updates**. The program asks GitHub for the
+newest release when you join an op (once a day, and again after an hour if that check failed) or
+when you click that line, never while it sits idle. The new version is not downloaded until you
+choose **Update**, and it is put in place only when it carries this project's signature and is
+exactly the file that was signed. While you are sharing, updating leaves the op for a moment and
+rejoins it. After an update the program keeps the version from before beside itself for 10 minutes
+(`versetak.old.exe`), then removes it.
 
 **When something does not work.** The board says why someone is "not in game": the game is not
-running, Game Telemetry is off, or the game was not found. The program also keeps a log on your
-PC (`%LOCALAPPDATA%\VerseTAK\versetak.log`) of what it did, without any passphrase or
-sign-in key. Tray icon › **Copy diagnostics** puts it on the clipboard for whoever is helping
-you.
+running, Game Telemetry is off, or the game was not found. The program also keeps a log on your PC
+(`%LOCALAPPDATA%\VerseTAK\versetak.log`) of what it did, without any passphrase or sign-in key.
+Tray icon › **Copy diagnostics** puts it on the clipboard for whoever is helping you. What it
+copies does hold your VerseTAK id, your Windows version and where the game is installed.
 
 To remove VerseTAK: quit it from its tray icon; open PowerShell in its folder and run
 `.\versetak.exe unregister` (that removes the `versetak://` link type it registered for your
-Windows user; starting the program again would register it again); then delete the file and
-the folder `%LOCALAPPDATA%\VerseTAK`.
+Windows user; starting the program again would register it again); then delete the file and the
+folder `%LOCALAPPDATA%\VerseTAK`. What is already on the hub stays: the usage log, and an org's
+records of ops you were in.
 
-Support and privacy contact: open an issue at
-<https://github.com/Deltawerks/versetak/issues>.
+To report a problem, open an issue at <https://github.com/Deltawerks/versetak/issues>. Questions
+about your data, or something of yours you want removed from the hub? Write to
+contact@deltawerks.com.
 
 ## Accounts and orgs
 
@@ -278,23 +299,24 @@ password.
   sign-in, the name and picture on that Google account. They are kept with your sign-in. VerseTAK
   shows your address to you alone, uses neither the name nor the picture, and puts none of the
   three where a board or an org can read it.
-- **Of the game, an account keeps only your callsign.** An org's record of an op holds more,
-  listed under Orgs below. Neither keeps health numbers, where you were or what you flew.
+- **Of the game, an account keeps only your callsign.** An org's record of an op holds more, listed
+  under Orgs below. Neither keeps health numbers, where you were or what you flew, but the title of
+  a contract in an org's record can name a place.
 
-**Orgs.** Anybody with an account can make an org, and members join by its invite link, which
-only the owner and the officers see. An org
-has an owner, officers and members. Org names are not checked against the game's org list, so
-its page says "not verified against the game's org list".
+**Orgs.** Anybody with an account can make an org, and members join by its invite link, which the
+owner and the officers can see and send. An org has an owner, officers and members. Org names are
+not checked against the game's org list, so its page says "not verified against the game's org
+list".
 
 - **Running an op for the org.** The owner or an officer can choose the org when they create an
   op. The board shows the org's tag beside the op's name.
 - **What the org keeps of that op:** its name and size, when it was, the last owner or officer who
-  held it, and who was in it, each with callsign, unit, role, what they led and for how long, and
-  which member of the org they are, if any. From the op's debrief it keeps how often each player
-  went down, died and came back up, how long they were down, and each squad's contracts, by the
-  title the game gives them, with how far each one got and whether it was quit or failed. Every
-  member of the org can read the records
-  of all its ops.
+  held it, and who was in it, each with callsign, the id VerseTAK made for them (the same from op
+  to op), unit, role, what they led and for how long, and which member of the org they are, if any.
+  From the op's debrief it keeps how often each player went down, died and came back up, how long
+  they were down, and each squad's contracts, by the title the game gives them, with how far each
+  one got and whether it was quit or failed. Every member of the org can read the records of all
+  its ops.
 - **How complete it is.** The record is written by the board of whoever holds the op, as long as
   they are the org's owner or an officer. Everyone that board saw in the op is listed, with or
   without an account. When the op is handed to another owner or officer of the org, their board
@@ -311,17 +333,18 @@ its page says "not verified against the game's org list".
   removed from the org, so that they can let them back in.
 
 **Deleting.** On your profile, press **Delete my account**. That removes your sign-in, your
-callsign, your own op lines and your place in every org. If you own an org, hand it over or
-delete it first. What stays: an org's records of the ops you were in keep your line (callsign,
-unit, role, what you led, time, your numbers from the debrief, and its tie to the account you
+callsign, your own op lines and your place in every org. End the ops you hold first: once your
+account is gone nobody can end them. If you own an org, hand it over or delete it first. What
+stays: an org's records of the ops you were in keep your line (callsign, the id VerseTAK made for
+you, unit, role, what you led, time, your numbers from the debrief, and its tie to the account you
 had), an org you were removed from keeps your callsign on its list of removed members, and the
 usage log stays. An org is deleted by its owner, and its roster and records go with it.
 
-## The official hub
+## The hub
 
-The official hub is a Firebase Realtime Database run by this project, shared by everyone
-using VerseTAK. A board loads the fast-changing numbers only for the people it shows in
-detail, and the program sends only what changed, which keeps a company-sized op light.
+There is one hub, shared by everyone using VerseTAK. A board loads the fast-changing numbers only
+for the people it shows in detail, and the program mostly sends only what changed, which keeps a
+company-sized op light.
 
 ## Licence
 
@@ -330,9 +353,9 @@ VerseTAK is free to use, and the download here is free. It comes under the
 sold, built into other products, modified or reverse engineered, and its source code is not
 published. To pass it on, share the link to this page.
 
-The program contains software from others, each under its own terms: Rust crates, the Rust
-standard library, Microsoft's WebView2 loader (for the overlay), and Cloud Imperium Games'
-`sc-telemetry-proto` crate from <https://github.com/cig-oss/starcitizen-sdk>, used under the
-Star Citizen Developer Terms and Licence. None of their files are in this repository; every
-download includes their licence texts and notices. See
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+The program contains software from others, each under its own terms: Rust crates, the Rust standard
+library, Microsoft's WebView2 loader (for the overlay), and Cloud Imperium Games'
+`sc-telemetry-proto` crate from <https://github.com/cig-oss/starcitizen-sdk>. The Star Citizen SDK
+comes under CIG's Star Citizen Developer Terms and Licence. Its licence text and its notice are in
+the download. No file of any of this software is in this repository; every download includes the
+licence texts and notices. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

@@ -8,10 +8,9 @@ under its own terms, and VerseTAK's licence does not limit what those terms allo
 
 VerseTAK reads the game's local telemetry through the `sc-telemetry-proto` crate from the
 Star Citizen SDK (<https://github.com/cig-oss/starcitizen-sdk>, revision
-`6142464dc436238ea2b69ba714de5605272742ea`). Its tests also use the SDK's `sc-telemetry-mock`
-crate. The SDK is published by Cloud Imperium Games under the **Star Citizen Developer Terms and
-Licence**, a source-available licence for free, non-commercial Star Citizen projects. It is not
-an open-source licence, and VerseTAK's own licence does not apply to it.
+`6142464dc436238ea2b69ba714de5605272742ea`). The Star Citizen SDK comes under CIG's **Star Citizen
+Developer Terms and Licence**. Its licence text and its notice are in the download. That is
+not an open-source licence, and VerseTAK's own licence does not apply to the SDK.
 
 None of the SDK's files are in this repository. A compiled
 `versetak.exe` contains code generated from the SDK's telemetry definitions, so every release
@@ -24,7 +23,7 @@ Games. Star Citizen is a trademark of Cloud Imperium Rights LLC.
 
 ## Rust crates
 
-The release builds of the VerseTAK programs link these crates. Licence expressions are the ones each crate
+The release build of the program links these crates. Licence expressions are the ones each crate
 declares. The licence texts the crates ship are collected in `THIRD-PARTY-LICENSES.txt` in every
 release download; that file is made from the licence files in each crate's source. For a crate that
 ships no licence file of its own, it holds the licence text from that crate's repository.
@@ -240,7 +239,9 @@ compiler that built the release.
 
 Every page of the site, the landing page included, loads the Orbitron and Roboto Condensed fonts
 (SIL Open Font License 1.1) from Google Fonts. The site loads the Firebase JavaScript SDK
-(Apache-2.0) from Google's CDN when an op is created or opened; the offline demo does not load it.
+(Apache-2.0) from Google's servers as soon as a page needs the hub: a board, your profile, an org's
+page, and the home page once it lists ops you had open or this browser has an account. The demo
+does not load it.
 
-The spoken "low health" alert (`web/sounds/low-health.mp3`) is a synthetic voice generated with
-ElevenLabs text-to-speech.
+The spoken low-health alert on the site is a synthetic voice generated with ElevenLabs
+text-to-speech.
