@@ -220,8 +220,8 @@ Nothing has to be pressed during play. Everything comes from the game.
 - **The usage log.** Whoever runs the hub can see who used it: your callsign and the id VerseTAK
   made for you, the op, when and for how long, the program's version, and how much data it took.
   Every open board or overlay is logged too, also when you only watch, with the player it shows as
-  YOU, and with your account if you are signed in. Other players cannot read the log. It has no end
-  date.
+  YOU, and with your account if you are signed in. Other players cannot read the log. Lines older than
+  about 30 days are deleted.
 - **The site.** Opening a board, your profile or an org's page signs your browser in to the hub. So
   does the home page, once it lists ops you had open or once this browser has an account. The
   sign-in is anonymous unless you have signed in to an account. A browser without an account writes
@@ -275,8 +275,8 @@ copies does hold your VerseTAK id, your Windows version and where the game is in
 To remove VerseTAK: quit it from its tray icon; open PowerShell in its folder and run
 `.\versetak.exe unregister` (that removes the `versetak://` link type it registered for your
 Windows user; starting the program again would register it again); then delete the file and the
-folder `%LOCALAPPDATA%\VerseTAK`. What is already on the hub stays: the usage log, and an org's
-records of ops you were in.
+folder `%LOCALAPPDATA%\VerseTAK`. What is already on the hub stays: an org's records of ops you
+were in, and the usage log for its 30 days.
 
 To report a problem, open an issue at <https://github.com/Deltawerks/versetak/issues>. Questions
 about your data, or something of yours you want removed from the hub? Write to
@@ -338,7 +338,7 @@ account is gone nobody can end them. If you own an org, hand it over or delete i
 stays: an org's records of the ops you were in keep your line (callsign, the id VerseTAK made for
 you, unit, role, what you led, time, your numbers from the debrief, and its tie to the account you
 had), an org you were removed from keeps your callsign on its list of removed members, and the
-usage log stays. An org is deleted by its owner, and its roster and records go with it.
+usage log stays for its 30 days. An org is deleted by its owner, and its roster and records go with it.
 
 ## The hub
 
