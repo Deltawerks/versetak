@@ -1,0 +1,2 @@
+# These are other people's texts: git keeps them byte for byte, line ends included.
+*.txt -text

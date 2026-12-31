@@ -1,0 +1,5 @@
+{
+  "api_key": "REPLACE_ME",
+  "database_url": "https://REPLACE_ME.firebaseio.com",
+  "view_url": "https://REPLACE_ME.web.app"
+}

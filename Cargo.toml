@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.2.16"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+vt-core = { path = "crates/vt-core" }
+vt-gamelog = { path = "crates/vt-gamelog" }
+vt-telemetry = { path = "crates/vt-telemetry" }
+prost = "0.14"
+base64 = "0.22"
+serde_json = "1"
+clap = { version = "4", features = ["derive"] }
+sc-telemetry-proto = { git = "https://github.com/cig-oss/starcitizen-sdk", rev = "6142464dc436238ea2b69ba714de5605272742ea" }
+sc-telemetry-mock = { git = "https://github.com/cig-oss/starcitizen-sdk", rev = "6142464dc436238ea2b69ba714de5605272742ea" }
+tonic = { version = "0.14", default-features = false }
+tokio = "1"
+tokio-stream = { version = "0.1", default-features = false }
+quick-xml = "0.43"
+vt-hub = { path = "crates/vt-hub" }
+windows-sys = "0.101"
+getrandom = "0.4"
+# Updates: who made them, and that they arrived whole.
+ed25519-dalek = "2"
+sha2 = "0.10"
+# native-tls is schannel on Windows: no C toolchain, and the system's own certificates.
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "system-proxy", "json", "form", "query"] }
+tempfile = "3"
+wiremock = "0.6"
+windows-registry = "0.101"
+# The overlay's page: Edge's WebView2 in a window of our own. Its loader is linked into the program.
+# `os-webview` is what makes it build; the Linux crates it names are never built on Windows.
+wry = { version = "0.58", default-features = false, features = ["os-webview"] }
+# The versions that `wry` uses.
+webview2-com = "0.39"
+raw-window-handle = "0.6"
+# Without its default feature it reads no Cargo.toml and brings one small crate.
+winresource = { version = "0.1", default-features = false }

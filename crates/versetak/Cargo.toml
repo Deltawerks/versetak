@@ -1,0 +1,64 @@
+[package]
+name = "versetak"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "VerseTAK team tracker"
+default-run = "versetak"
+
+# The library holds the modules, for the two programs in `src/bin` and the integration tests:
+# `versetak` is the tray program people download, `versetak-cli` the developer's console tool.
+
+[dependencies]
+vt-core = { workspace = true }
+vt-gamelog = { workspace = true }
+vt-hub = { workspace = true }
+vt-telemetry = { workspace = true }
+prost = { workspace = true }
+raw-window-handle = { workspace = true }
+base64 = { workspace = true }
+chrono = { workspace = true, features = ["clock"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+ed25519-dalek = { workspace = true }
+getrandom = { workspace = true }
+reqwest = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "signal", "sync", "net", "io-util"] }
+tokio-stream = { workspace = true }
+webview2-com = { workspace = true }
+windows-registry = { workspace = true }
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_DataExchange",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_WindowsProgramming",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+wry = { workspace = true }
+
+[build-dependencies]
+winresource = { workspace = true }
+
+[dev-dependencies]
+sc-telemetry-mock = { workspace = true }
+sc-telemetry-proto = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+wiremock = { workspace = true }

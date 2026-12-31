@@ -1,0 +1,24 @@
+target/
+# Release downloads are made here.
+/dist/
+# The built site (tools/Build-Site.ps1), and the tool that builds it (npm ci).
+/web-build/
+/node_modules/
+recordings/
+.superpowers/
+.firebase/
+generated-images/
+
+# Internal working notes stay on disk and out of the repository.
+# Only the user guide is published.
+/docs/*
+!/docs/guide.md
+
+# The official hub configuration is not published: a build from source brings its own
+# Firebase project (see DEVELOPING.md). Copy the example files and fill them in.
+/crates/vt-hub/hub.json
+/web/config.js
+/.claude/
+generated-sounds/
+# Pictures taken while working.
+/screenshots/

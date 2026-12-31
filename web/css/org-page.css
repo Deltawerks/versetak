@@ -1,0 +1,193 @@
+/* Match the board's instrument panels, with room for the log beside the roster. */
+.org-page .account-main {
+  margin-inline: auto;
+  max-width: 112rem;
+  padding-block: 1.75rem 3rem;
+  gap: 1.5rem;
+  font-size: 1.125rem;
+}
+.org-page-head, #org-page-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
+.org-page-head { width: 100%; justify-content: space-between; }
+.org-page-identity { min-width: 0; flex: 1 1 22rem; overflow-wrap: anywhere; }
+.org-page-head h1 { font-size: 2rem; }
+.org-page-tag { color: var(--cyan); }
+.org-page-note, #org-page-count { color: var(--text-muted); font-size: 1rem; }
+.org-page-note { margin-top: .375rem; }
+#org-page-summary { justify-content: space-between; }
+#org-page-summary .btn { min-height: 2.75rem; padding-inline: 1rem; font-size: .875rem; white-space: normal; }
+#org-page-in { grid-template-columns: minmax(0, 1fr) minmax(24rem, 32%); align-items: start; gap: 1.5rem; }
+.org-page-members { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+.org-page-part { --notch: .75rem; --gutter: 1.25rem; min-width: 0; padding: 0 var(--gutter) .5rem; container-type: inline-size; }
+.org-page-part .title {
+  margin-inline: calc(-1 * var(--gutter));
+  padding: .875rem var(--gutter);
+  color: var(--cyan-soft);
+  font-size: 1.0625rem;
+  background: linear-gradient(105deg, var(--cyan-tint), transparent);
+  border-bottom: var(--hair) solid var(--line-dim);
+  clip-path: polygon(.75rem 0, calc(100% - .75rem) 0, 100% .75rem, 100% 100%, 0 100%, 0 .75rem);
+}
+.org-page-part .title:focus-visible { outline-offset: -.25rem; }
+.org-page-part .help { font-size: 1rem; padding-block: .75rem .375rem; color: var(--text-muted); }
+.org-page-part .account-line { gap: .5rem; }
+.org-page-row, .org-page-op + .org-page-op { border-top: var(--hair) solid var(--line-dim); }
+.org-page .account-ask { padding: 1rem; gap: .75rem; background: var(--cyan-tint); overflow-wrap: anywhere; }
+.org-page .account-ask .org-question { font-size: 1.0625rem; }
+.org-page .account-ask .btn { white-space: normal; }
+.org-page .account-ask .account-line { justify-content: start; }
+.org-page .account-main :is(.btn, .quiet) { min-height: 2.25rem; font-size: .75rem; padding: .5rem .75rem; }
+
+/* Membership and officer controls. */
+#org-page-invite > .account-line { padding-block: .875rem .375rem; }
+.org-page-link {
+  min-width: 0;
+  flex: 1 1 7rem;
+  padding: .375rem .625rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  border: var(--hair) solid var(--line-dim);
+  user-select: all;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.org-page-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.75rem 4rem;
+  align-items: center;
+  gap: .5rem .875rem;
+  padding-block: .75rem;
+}
+.org-page-row:first-child { border-top: none; }
+.org-page-callsign { font-weight: 700; overflow-wrap: anywhere; }
+.org-page-role { color: var(--cyan); font: 700 .75rem/1.3 var(--font-display); text-transform: uppercase; letter-spacing: .06em; }
+.org-page-turnout { color: var(--text-muted); text-align: right; font-size: 1rem; }
+.org-page-row > .btn { grid-column: 2 / -1; justify-self: end; }
+.org-page-row > .account-line, .org-page-row > .account-ask { grid-column: 1 / -1; }
+.org-page-row > .account-line:not(:has(> :not([hidden]))) { display: none; }
+.org-page-row .org-page-remove { margin-left: auto; }
+.org-page.busy .org-page-remove { opacity: .75; cursor: default; }
+.org-page-members > .account-line { justify-content: end; }
+.org-page-members .quiet:hover { color: var(--crit); }
+#org-page-no-officer { border-top: var(--hair) solid var(--line-dim); }
+
+/* One summary per op. The detail fills the panel. */
+.org-page-op-open {
+  display: grid;
+  grid-template-columns: .625rem 5.5rem minmax(0, 1fr) 6rem 12rem;
+  align-items: center;
+  gap: .25rem .875rem;
+  width: 100%;
+  padding: .875rem .75rem;
+  text-align: left;
+}
+.org-page-op-open::before {
+  content: "";
+  display: block;
+  width: .5rem;
+  height: .5rem;
+  border: solid var(--cyan);
+  border-width: .125rem .125rem 0 0;
+  transform: rotate(45deg);
+}
+.org-page-op-open[aria-expanded="true"]::before { transform: rotate(135deg); }
+.org-page-op-open[aria-expanded="true"] { background: var(--cyan-tint); box-shadow: inset .1875rem 0 var(--cyan); }
+.org-page-op-open > * { min-width: 0; overflow-wrap: anywhere; }
+.org-page-op-open:is(:hover, :focus-visible) { background: var(--cyan-tint); }
+.org-page-op-day, .org-page-op-shape, .org-page-op-about { color: var(--text-muted); font-size: 1rem; }
+.org-page-op-shape { text-transform: uppercase; font-weight: 500; letter-spacing: .06em; }
+.org-page-op-name { font-weight: 700; font-size: 1.25rem; }
+.org-page-op-about { text-align: right; }
+.org-page-people {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 1.125rem .75rem;
+  gap: 1.25rem;
+  color: var(--text-muted);
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+.org-page-people .legend { font-size: .875rem; font-weight: 700; }
+.org-page-awards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
+.org-page-awards li { padding-left: .75rem; border-left: .125rem solid var(--line); font-size: .9375rem; }
+.org-page-awards strong { display: block; font-size: 1.0625rem; color: var(--text); }
+
+/* Keep performance numbers in fixed columns across fireteams. */
+.org-page-unit table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.org-page-unit :is(th, td) { padding: .375rem .25rem; font-weight: 400; text-align: center; }
+.org-page-unit thead th { font-weight: 500; text-transform: uppercase; font-size: .8125rem; letter-spacing: .075em; }
+.org-page-unit th:first-child { padding-left: 0; text-align: left; }
+.org-page-unit thead th:not(:first-child, :last-child) { width: 4.5rem; }
+.org-page-unit tr > :last-child { width: 7rem; padding-right: 0; text-align: right; }
+.org-page-unit tbody tr, .org-page-contract { border-top: var(--hair) solid var(--line-dim); }
+.org-page-unit tbody tr:hover, .org-page-contract:hover { background: var(--cyan-tint); }
+.org-page-crew { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: baseline; gap: 0 .75rem; }
+.org-page-crew > :first-child { color: var(--text); font-weight: 700; }
+.org-page-crew > :last-child { font-size: 1rem; }
+.org-page-crew > :empty { display: none; }
+.org-page-unit .downs { color: var(--warn); }
+.org-page-unit .deaths { color: var(--crit); }
+.org-page-unit .recoveries, .org-page-contract .done { color: var(--good); }
+
+/* Each squad retains its own contracts in the order recorded. */
+.org-page-contracts > ul > li + li { margin-top: 1rem; }
+.org-page-contracts h4 { margin: 0 0 .375rem; font-size: .875rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.org-page-contract { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; padding-block: .375rem; align-items: baseline; }
+.org-page-contract > :first-child { color: var(--text); }
+.org-page-contract > :last-child { text-align: right; font-size: 1rem; }
+.org-page-contract .progress { color: var(--cyan-soft); }
+/* Blue in every theme, also dimmed. */
+.org-page-contract .quit { color: var(--away); opacity: .85; }
+.org-page-contract .failed { color: var(--crit); }
+.org-page-drop { justify-self: start; }
+#org-page-drop { margin-block: .5rem; }
+
+@media (max-width: 1099px) {
+  #org-page-in { grid-template-columns: minmax(0, 1fr); }
+  .org-page-identity { flex-basis: 18rem; }
+}
+@media (max-width: 699px) {
+  .org-page .account-main { padding-block: 1.25rem 2rem; gap: 1rem; }
+  .org-page-head h1 { font-size: 1.5rem; }
+  #org-page-summary { width: 100%; gap: .75rem; }
+  #org-page-summary > div { display: flex; column-gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+  #org-page-summary .btn { width: 100%; }
+  .org-page-part { --gutter: .875rem; }
+  .org-page .account-main :is(.btn, .quiet) { min-height: 2.5rem; }
+}
+@container (max-width: 44rem) {
+  .org-page-awards ul:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 41rem) {
+  .org-page-crew { grid-template-columns: minmax(0, 1fr); }
+  .org-page-op-open { grid-template-columns: .625rem 5.25rem minmax(0, 1fr) 5.5rem 11rem; column-gap: .625rem; }
+}
+@container (max-width: 36rem) {
+  .org-page-op-open { grid-template-columns: .5rem auto 1fr auto; padding: .75rem .5rem; gap: .25rem .625rem; }
+  .org-page-op-name { grid-column: 2 / -1; grid-row: 1; }
+  .org-page-op-day { grid-column: 2; }
+  .org-page-op-about, .org-page-op-day, .org-page-op-shape { font-size: .9375rem; }
+  .org-page-people { padding-inline: 0; }
+  .org-page-unit thead th { font-size: .75rem; letter-spacing: 0; }
+  .org-page-unit thead th:not(:first-child, :last-child) { width: 3.5rem; }
+  .org-page-unit tr > :last-child { width: 5.5rem; }
+  .org-page-unit td { font-size: .9375rem; }
+  .org-page-awards ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 26rem) {
+  .org-page-op-open { grid-template-columns: .5rem 1fr auto; }
+  .org-page-op-about { grid-column: 2 / -1; text-align: left; }
+  .org-page-row { column-gap: .5rem; grid-template-columns: minmax(0, 1fr) 5.25rem 3.125rem; }
+  .org-page .org-page-row > .account-line > :is(.btn, .quiet) { padding-inline: .5rem; font-size: .6875rem; }
+  .org-page-link { flex-basis: 100%; }
+  .org-page-unit thead th:not(:first-child, :last-child) { width: 2.5rem; }
+  .org-page-unit thead th:nth-last-child(3) { width: 3.25rem; }
+  .org-page-unit tr > :last-child { width: 4.5rem; }
+  .org-page-unit :is(th, td) { padding-inline: .125rem; }
+  .org-page-crew > :last-child { font-size: .9375rem; }
+  .org-page-contract > :last-child { max-width: 7rem; }
+}
+@container (max-width: 19rem) {
+  .org-page-unit thead th:nth-last-child(3) { width: 2.5rem; }
+  .org-page-awards ul, .org-page-awards ul:has(> :nth-child(4)) { grid-template-columns: minmax(0, 1fr); }
+}

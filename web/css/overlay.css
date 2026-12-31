@@ -1,0 +1,128 @@
+/* The overlay view: lines on top of the game, in a window of 260 by 340. Between them there is nothing at all, so that the
+   game shows through. Nothing moves by itself: every frame drawn here is one more to lay over the game. */
+
+/* A dark colour scheme would give the page a dark ground of the browser's own. */
+:root[data-screen="overlay"] { background: transparent; color-scheme: light; overflow: hidden; }
+[data-screen="overlay"] body { background: transparent; pointer-events: none; user-select: none; }
+[data-screen="overlay"] body::after { content: none; }
+
+/* Keep the player's readings separate from the twelve squad slots. */
+#overlay-location, #overlay-network {
+  align-items: center;
+  width: min(16.25rem, 100%);
+  height: 1.625rem;
+  margin-bottom: .125rem;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border-top: .125rem solid var(--cyan);
+  color: var(--cyan-soft);
+  font: 700 .8125rem/1 var(--font-label);
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+#overlay-location {
+  display: flex;
+  padding-inline: .5rem;
+  gap: .375rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+#overlay-place { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#overlay-qt { flex: none; color: var(--cyan-soft); font: 700 .8125rem/1 var(--font-display); }
+#overlay-network { display: grid; grid-template-columns: 1.1fr 1fr; text-align: center; }
+#overlay-location:not([hidden]) + #overlay-network { border-top-color: var(--cyan-dim); }
+#overlay-network span + span { border-left: 1px solid var(--cyan-dim); }
+#overlay-network strong { font: 700 .875rem/1 var(--font-display); color: var(--text); }
+#overlay-network [data-tone="warn"] { color: var(--warn); }
+#overlay-network [data-tone="bad"] { color: var(--crit); }
+#overlay-network [data-tone="missing"] { color: var(--away); }
+/* 28 + 12 × 24 + 11 × 2 = 338 CSS pixels, leaving room for DPI rounding. */
+#overlay-location:not([hidden]) ~ .overlay:has(> :nth-child(12)) .overlay-line,
+#overlay-network:not([hidden]) + .overlay:has(> :nth-child(12)) .overlay-line,
+#overlay-location:not([hidden]) + #overlay-network:not([hidden]) + .overlay:has(> :nth-child(11)) .overlay-line {
+  height: 1.5rem;
+  min-height: 0;
+}
+/* With both bars, 12 × 21 + 11 × 2 + 56 = 330px in the 340px window. */
+#overlay-location:not([hidden]) + #overlay-network:not([hidden]) + .overlay:has(> :nth-child(12)) .overlay-line {
+  height: 1.3125rem;
+}
+
+/* The Windows client adds this frame only in Move overlay mode. Paint the entire
+   target, including space below the squad and between plates, even on 0.2.8. */
+[data-screen="overlay"] #versetak-outline {
+  display: grid;
+  align-content: center;
+  background: color-mix(in srgb, var(--cyan) 13%, transparent);
+  box-shadow: inset 0 0 0 .125rem var(--bg), inset 0 0 0 .25rem var(--gold-bright);
+}
+#versetak-outline::before, #versetak-outline::after {
+  margin: 0 .25rem;
+  padding: .5rem 0;
+  text-align: center;
+  font: 700 .9375rem/1.2 var(--font-label);
+  letter-spacing: .045em;
+  color: var(--bg);
+  background: var(--gold-bright);
+}
+#versetak-outline::before {
+  content: "✥   MOVE MODE   ·   DRAG ANYWHERE";
+  border-block: .125rem solid var(--bg);
+}
+#versetak-outline::after {
+  content: "Tray  ›  Move overlay again to lock";
+  background: var(--bg);
+  color: var(--text);
+  font-size: .875rem;
+  letter-spacing: .01em;
+}
+
+/* Twelve lines and the gaps between them are 334 high. */
+.overlay { display: flex; flex-direction: column; gap: .125rem; width: 16.25rem; max-width: 100%; }
+.overlay-line {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  height: 1.625rem;
+  padding: 0 .5rem;
+  background: var(--plate);
+  color: var(--fg);
+  font: 700 .8125rem/1.5 var(--font-display);
+  letter-spacing: .01em;
+  white-space: nowrap;
+  text-shadow: 0 0 .1875rem var(--bg), 0 0 .0625rem var(--bg);
+}
+.overlay-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.overlay-self .overlay-text { font: 700 .9375rem/1 var(--font-label); }
+.overlay-self:not([data-level="down"]) .overlay-text { color: var(--gold-bright); }
+.overlay-line .lead-star { color: inherit; }
+.overlay-line .lead-star svg { width: .875rem; height: .875rem; }
+.overlay-state { flex: none; }
+.overlay-line:is([data-level="up"], [data-level="low"], [data-level="critical"], [data-level="unknown"]) {
+  --fg: var(--cyan-soft);
+  box-shadow: inset .125rem 0 var(--line-bright);
+}
+.overlay-percent {
+  flex: none;
+  min-width: 2.5rem;
+  text-align: right;
+  font: 700 .9375rem/1 var(--font-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--state);
+}
+.overlay-line .hp { flex: none; width: 4.9375rem; height: .75rem; gap: .0625rem; }
+
+/* Solid: over a bright picture the red would turn pale. */
+.overlay-line[data-level="down"] { background: var(--crit); text-shadow: none; }
+/* Words, not a callsign: the narrow type has room for the whole sentence. */
+.overlay-line:is([data-level=""], [data-level="alarm"], [data-level="warning"]) { font: 700 1rem/1.5 var(--font-label); letter-spacing: .03em; }
+/* And with another font it goes to a second line rather than being cut. */
+.overlay-line[data-level=""] { height: auto; min-height: 1.625rem; white-space: normal; }
+.overlay-line[data-level="alarm"] { color: var(--crit); }
+.overlay-line[data-level="warning"] { color: var(--warn); }
+.overlay-line:is([data-level="dead"], [data-level="offline"], [data-level="notingame"]) > * { opacity: .85; }
+
+/* Without a connection: everyone as they last were. The plates stay, so that the lines can still be read over a bright picture. */
+/* The names turn blue before the dimming, as on the board, so that none of them reads as grey. */
+.overlay.lost .overlay-line:not([data-level="warning"], [data-level="down"], [data-level="dead"]) { --fg: var(--away); }
+.overlay.lost .overlay-line:not([data-level="warning"], [data-level="down"]) > * { opacity: .8; }
+.overlay.lost .overlay-line[data-level="down"] { background: var(--crit-pulse); }

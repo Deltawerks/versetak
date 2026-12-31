@@ -1,0 +1,10 @@
+# The programs people download start from any folder, often Downloads, and Windows looks for most
+# libraries in a program's own folder first. A file saved there must not become part of the program:
+# - The C runtime goes into the programs. Without this they would need VCRUNTIME140.dll, which not
+#   every PC has either.
+# - Windows' own libraries are looked for in its system folder only
+#   (0x800 is LOAD_LIBRARY_SEARCH_SYSTEM32).
+# Control Flow Guard makes Windows end a program whose calls are bent to somewhere else.
+# A release adds the flags of its target on the command line; Cargo puts them beside these.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static", "-C", "link-arg=/DEPENDENTLOADFLAG:0x800", "-C", "control-flow-guard"]

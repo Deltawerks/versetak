@@ -1,0 +1,274 @@
+{
+  "timeSeries": [
+    {
+      "metric": {
+        "type": "firebasedatabase.googleapis.com/network/sent_bytes_count"
+      },
+      "resource": {
+        "type": "firebase_namespace",
+        "labels": {
+          "location": "us-central1",
+          "table_name": "example-default-rtdb",
+          "project_id": "example-project"
+        }
+      },
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-12-24T22:48:49Z",
+            "endTime": "2026-12-24T23:48:49Z"
+          },
+          "value": {
+            "int64Value": "244427"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T21:48:49Z",
+            "endTime": "2026-12-24T22:48:49Z"
+          },
+          "value": {
+            "int64Value": "201813"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T20:48:49Z",
+            "endTime": "2026-12-24T21:48:49Z"
+          },
+          "value": {
+            "int64Value": "22642141"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T19:48:49Z",
+            "endTime": "2026-12-24T20:48:49Z"
+          },
+          "value": {
+            "int64Value": "20513678"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T17:48:49Z",
+            "endTime": "2026-12-24T18:48:49Z"
+          },
+          "value": {
+            "int64Value": "24655"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T16:48:49Z",
+            "endTime": "2026-12-24T17:48:49Z"
+          },
+          "value": {
+            "int64Value": "54516"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T08:48:49Z",
+            "endTime": "2026-12-24T09:48:49Z"
+          },
+          "value": {
+            "int64Value": "444310"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T07:48:49Z",
+            "endTime": "2026-12-24T08:48:49Z"
+          },
+          "value": {
+            "int64Value": "639983"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T06:48:49Z",
+            "endTime": "2026-12-24T07:48:49Z"
+          },
+          "value": {
+            "int64Value": "684177"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T05:48:49Z",
+            "endTime": "2026-12-24T06:48:49Z"
+          },
+          "value": {
+            "int64Value": "774324"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T04:48:49Z",
+            "endTime": "2026-12-24T05:48:49Z"
+          },
+          "value": {
+            "int64Value": "468563"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T23:48:49Z",
+            "endTime": "2026-12-24T00:48:49Z"
+          },
+          "value": {
+            "int64Value": "82560"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T18:48:49Z",
+            "endTime": "2026-12-23T19:48:49Z"
+          },
+          "value": {
+            "int64Value": "7642"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T16:48:49Z",
+            "endTime": "2026-12-23T17:48:49Z"
+          },
+          "value": {
+            "int64Value": "183988"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T15:48:49Z",
+            "endTime": "2026-12-23T16:48:49Z"
+          },
+          "value": {
+            "int64Value": "15336"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T14:48:49Z",
+            "endTime": "2026-12-23T15:48:49Z"
+          },
+          "value": {
+            "int64Value": "170520"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T13:48:49Z",
+            "endTime": "2026-12-23T14:48:49Z"
+          },
+          "value": {
+            "int64Value": "1541943"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T12:48:49Z",
+            "endTime": "2026-12-23T13:48:49Z"
+          },
+          "value": {
+            "int64Value": "2545100"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T11:48:49Z",
+            "endTime": "2026-12-23T12:48:49Z"
+          },
+          "value": {
+            "int64Value": "1744457"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T10:48:49Z",
+            "endTime": "2026-12-23T11:48:49Z"
+          },
+          "value": {
+            "int64Value": "3439385"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T09:48:49Z",
+            "endTime": "2026-12-23T10:48:49Z"
+          },
+          "value": {
+            "int64Value": "1027129"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T08:48:49Z",
+            "endTime": "2026-12-23T09:48:49Z"
+          },
+          "value": {
+            "int64Value": "199172"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T07:48:49Z",
+            "endTime": "2026-12-23T08:48:49Z"
+          },
+          "value": {
+            "int64Value": "981781"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T06:48:49Z",
+            "endTime": "2026-12-23T07:48:49Z"
+          },
+          "value": {
+            "int64Value": "8823347"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T05:48:49Z",
+            "endTime": "2026-12-23T06:48:49Z"
+          },
+          "value": {
+            "int64Value": "43468164"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T04:48:49Z",
+            "endTime": "2026-12-23T05:48:49Z"
+          },
+          "value": {
+            "int64Value": "6404814"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T03:48:49Z",
+            "endTime": "2026-12-23T04:48:49Z"
+          },
+          "value": {
+            "int64Value": "5298"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T02:48:49Z",
+            "endTime": "2026-12-23T03:48:49Z"
+          },
+          "value": {
+            "int64Value": "237478"
+          }
+        }
+      ]
+    }
+  ],
+  "unit": "By"
+}

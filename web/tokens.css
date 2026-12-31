@@ -1,0 +1,111 @@
+/* The site's own tokens. Every colour and font on the site is defined here and nowhere else.
+   These are the SIGNAL theme; the other themes at the end override the lines and labels, never a status colour or gold. */
+
+:root {
+  --bg: #000000;
+  --text: #e5e7eb;
+  --text-muted: #a8cfec;
+
+  --signal: #22d3ee;
+  --ice: #d9f1ff;
+  --night: #4f86ea;
+  --nova: #c4a0ff;
+  --ember: #ff9c65;
+  --cyan: var(--signal);
+  --cyan-soft: #67e8f9;
+  --line: #3b82f6;
+  --line-bright: #60a5fa;
+  /* Everyone who is away: drawn in this before the opacity, so that it stays blue and never reads as grey. */
+  --away: #60a5fa;
+
+  /* Gold marks "you" and nothing else. It is never a status colour. */
+  --gold: #cca866;
+  --gold-bright: #e5cb99;
+
+  --good: #34d399;
+  --warn: #fbbf24;
+  --crit: #f87171;
+  --on-status: #000000;
+
+  --font-display: 'Orbitron', 'Segoe UI', system-ui, sans-serif;
+  --font-label: 'Roboto Condensed', 'Segoe UI', system-ui, sans-serif;
+
+  /* Derived: dim lines, unlit pips, glows, faint fills. */
+  --line-dim: color-mix(in srgb, var(--line) 55%, transparent);
+  --line-glow: color-mix(in srgb, var(--line) 75%, transparent);
+  --gold-glow: color-mix(in srgb, var(--gold) 60%, transparent);
+  --cyan-tint: color-mix(in srgb, var(--cyan) 14%, transparent);
+
+  --cyan-dim: color-mix(in srgb, var(--cyan) 40%, transparent);
+  --good-dim: color-mix(in srgb, var(--good) 40%, transparent);
+  --warn-dim: color-mix(in srgb, var(--warn) 40%, transparent);
+  --crit-dim: color-mix(in srgb, var(--crit) 45%, transparent);
+  --on-status-dim: color-mix(in srgb, var(--on-status) 60%, transparent);
+
+  --cyan-glow: color-mix(in srgb, var(--cyan) 50%, transparent);
+  --good-glow: color-mix(in srgb, var(--good) 45%, transparent);
+  --warn-glow: color-mix(in srgb, var(--warn) 45%, transparent);
+  --crit-glow: color-mix(in srgb, var(--crit) 45%, transparent);
+
+  --warn-tint: color-mix(in srgb, var(--warn) 14%, transparent);
+  --crit-tint: color-mix(in srgb, var(--crit) 12%, transparent);
+  --crit-ebb: color-mix(in srgb, var(--crit) 58%, var(--bg));
+  --crit-pulse: color-mix(in srgb, var(--crit) 78%, var(--bg));
+  --on-status-tint: color-mix(in srgb, var(--on-status) 14%, transparent);
+  --scanline: color-mix(in srgb, var(--bg) 10%, transparent);
+  --backdrop: color-mix(in srgb, var(--bg) 70%, transparent);
+  /* Behind each line of the overlay, over any picture of the game. */
+  --plate: color-mix(in srgb, var(--bg) 75%, transparent);
+}
+
+/* White phosphor. */
+:root[data-theme="ice"] {
+  --text: #f4faff;
+  --text-muted: #b5defa;
+  --cyan: var(--ice);
+  --cyan-soft: #ffffff;
+  --line: #8fd0f7;
+  --line-bright: #c4e8ff;
+  --away: #74c0fc;
+}
+
+/* A dark room: dim cobalt, nothing glows. */
+:root[data-theme="night"] {
+  --text: #93b8f8;
+  --text-muted: #6d9bee;
+  --cyan: var(--night);
+  --cyan-soft: #82adf8;
+  --line: #2350b8;
+  --line-bright: #5a8cf0;
+  --away: #5a8cf0;
+
+  --line-glow: transparent;
+  --gold-glow: transparent;
+  --cyan-glow: transparent;
+  --good-glow: transparent;
+  --warn-glow: transparent;
+  --crit-glow: transparent;
+  --scanline: transparent;
+}
+
+/* Violet instruments. */
+:root[data-theme="nova"] {
+  --text: #f4efff;
+  --text-muted: #cbb9ef;
+  --cyan: var(--nova);
+  --cyan-soft: #e2caff;
+  --line: #9860ee;
+  --line-bright: #c695ff;
+  --away: #9bafff;
+}
+
+/* Copper instruments. */
+:root[data-theme="ember"] {
+  --text: #fff1e2;
+  --text-muted: #e7bfa8;
+  --cyan: var(--ember);
+  --cyan-soft: #ffcb99;
+  --line: #e16d3a;
+  --line-bright: #ffb078;
+  --away: #89b4e5;
+}

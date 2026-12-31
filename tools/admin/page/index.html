@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VerseTAK Hub Admin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <div class="screen">
+    <header>
+      <h1>VerseTAK Hub</h1>
+      <div class="now">
+        <p id="status" role="status">Reading the figures…</p>
+        <a href="#who">Who used how much ↓</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="figures" aria-label="Now">
+        <article class="tile hud" id="boards"><h2>Boards open</h2><div class="fill"></div></article>
+        <article class="tile hud" id="sharing"><h2>Sharing now</h2><div class="fill"></div></article>
+        <article class="tile hud" id="ops"><h2>Ops live</h2><div class="fill"></div></article>
+        <article class="tile hud" id="today"><h2>Today</h2><div class="fill"></div></article>
+        <article class="tile hud" id="month"><h2>This month</h2><div class="fill"></div></article>
+        <article class="tile hud" id="stored"><h2>Stored</h2><div class="fill"></div></article>
+      </section>
+
+      <section class="charts">
+        <article class="tile">
+          <h2>Downloads by hour <span>// last 48 hours, this PC's time</span></h2>
+          <h3>Open boards, the most in each hour</h3>
+          <div class="chart short" id="chart-boards"></div>
+          <h3>MB downloaded</h3>
+          <div class="chart" id="chart-hours"></div>
+        </article>
+        <article class="tile">
+          <h2>Downloads by day <span>// this month's billing days</span></h2>
+          <h3>MB downloaded<span id="free"></span></h3>
+          <div class="chart" id="chart-days"></div>
+        </article>
+      </section>
+
+      <section class="lower">
+        <article class="tile" id="cost">
+          <h2>What it costs <span>// one open board for one hour</span></h2>
+          <div class="fill"></div>
+        </article>
+        <article class="tile" id="live">
+          <h2>Live ops <span id="idle"></span></h2>
+          <div class="fill"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <section class="tile" id="who" aria-label="Who used how much">
+    <div class="top">
+      <h2>Who used how much <span id="who-span"></span></h2>
+      <div class="spans" role="group" aria-label="Span">
+        <button class="btn" type="button" data-span="today" aria-pressed="true">Today</button>
+        <button class="btn" type="button" data-span="week" aria-pressed="false">Seven days</button>
+        <button class="btn" type="button" data-span="month" aria-pressed="false">This month</button>
+      </div>
+    </div>
+    <div class="fill"></div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,175 @@
+{
+  "timeSeries": [
+    {
+      "metric": {
+        "type": "firebasedatabase.googleapis.com/network/active_connections"
+      },
+      "resource": {
+        "type": "firebase_namespace",
+        "labels": {
+          "project_id": "example-project",
+          "table_name": "example-default-rtdb",
+          "location": "us-central1"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-12-24T23:48:49Z",
+            "endTime": "2026-12-24T23:48:49Z"
+          },
+          "value": {
+            "int64Value": "3"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T22:48:49Z",
+            "endTime": "2026-12-24T22:48:49Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T21:48:49Z",
+            "endTime": "2026-12-24T21:48:49Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T20:48:49Z",
+            "endTime": "2026-12-24T20:48:49Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T05:48:49Z",
+            "endTime": "2026-12-24T05:48:49Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T17:48:49Z",
+            "endTime": "2026-12-23T17:48:49Z"
+          },
+          "value": {
+            "int64Value": "8"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T15:48:49Z",
+            "endTime": "2026-12-23T15:48:49Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T14:48:49Z",
+            "endTime": "2026-12-23T14:48:49Z"
+          },
+          "value": {
+            "int64Value": "3"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T12:48:49Z",
+            "endTime": "2026-12-23T12:48:49Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T11:48:49Z",
+            "endTime": "2026-12-23T11:48:49Z"
+          },
+          "value": {
+            "int64Value": "3"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T10:48:49Z",
+            "endTime": "2026-12-23T10:48:49Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T09:48:49Z",
+            "endTime": "2026-12-23T09:48:49Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T08:48:49Z",
+            "endTime": "2026-12-23T08:48:49Z"
+          },
+          "value": {
+            "int64Value": "3"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T07:48:49Z",
+            "endTime": "2026-12-23T07:48:49Z"
+          },
+          "value": {
+            "int64Value": "2"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T06:48:49Z",
+            "endTime": "2026-12-23T06:48:49Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T05:48:49Z",
+            "endTime": "2026-12-23T05:48:49Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T03:48:49Z",
+            "endTime": "2026-12-23T03:48:49Z"
+          },
+          "value": {
+            "int64Value": "1"
+          }
+        }
+      ]
+    }
+  ],
+  "unit": "1"
+}

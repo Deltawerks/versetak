@@ -1,0 +1,58 @@
+{
+  "timeSeries": [
+    {
+      "metric": {
+        "type": "firebasedatabase.googleapis.com/storage/total_bytes"
+      },
+      "resource": {
+        "type": "firebase_namespace",
+        "labels": {
+          "project_id": "example-project",
+          "location": "us-central1",
+          "table_name": "example-default-rtdb"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "INT64",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-12-24T15:48:49Z",
+            "endTime": "2026-12-24T15:48:49Z"
+          },
+          "value": {
+            "int64Value": "4520"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-24T07:48:49Z",
+            "endTime": "2026-12-24T07:48:49Z"
+          },
+          "value": {
+            "int64Value": "4876"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T22:48:49Z",
+            "endTime": "2026-12-23T22:48:49Z"
+          },
+          "value": {
+            "int64Value": "4107"
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-23T14:48:49Z",
+            "endTime": "2026-12-23T14:48:49Z"
+          },
+          "value": {
+            "int64Value": "3379"
+          }
+        }
+      ]
+    }
+  ],
+  "unit": "By"
+}

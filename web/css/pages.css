@@ -1,0 +1,65 @@
+/* The plain pages: how it works, get started, questions. Their header band, steps and footer are the landing page's
+   (landing.css), the band smaller. They scroll at any size. */
+
+/* Long pages: the bar shows how much there is. */
+:root { scrollbar-width: thin; scrollbar-color: var(--line) var(--bg); }
+
+.page { --edge-space: clamp(1rem, 4vw, 2.5rem); font-size: 1.25rem; line-height: 1.45; }
+.page-main { display: grid; gap: 3rem; max-width: 120rem; padding: 3rem var(--edge-space); }
+.page-head { display: grid; gap: .75rem; }
+.page-head h1 { font: 700 2.5rem/1.15 var(--font-display); }
+.page-head p { color: var(--text-muted); font-size: 1.4375rem; }
+.page .title { font-size: 1.5rem; }
+.page strong { font-weight: 700; }
+.page .steps { margin-top: 0; }
+.page .steps li { line-height: 1.45; }
+.page-end { display: flex; flex-wrap: wrap; gap: 1rem; }
+.page-end .btn { min-width: 14rem; min-height: 3rem; font-size: 1rem; }
+
+/* ---- how it works ---- */
+
+.view { display: grid; gap: 1.25rem 3rem; align-items: center; }
+.view img { display: block; width: 100%; height: auto; border: var(--hair) solid var(--line-dim); }
+.view > div { display: grid; gap: .75rem; }
+
+.page-note { display: grid; gap: .75rem; max-width: 60rem; }
+
+/* ---- get started ---- */
+
+.lists { display: grid; gap: 3rem 3.5rem; }
+.lists .title { margin-bottom: 1.25rem; }
+.watching { padding: 1.125rem 1.375rem; border: var(--hair) solid var(--line-dim); }
+
+/* ---- questions ---- */
+
+.question { display: grid; gap: .5rem 3rem; padding-top: 1.5rem; border-top: var(--hair) solid var(--line-dim); }
+.question h2 { color: var(--cyan); font: 700 1.1875rem/1.4 var(--font-display); }
+.question > div { display: grid; justify-items: start; gap: .875rem; max-width: 48rem; }
+.page-main:has(.question) { gap: 1.5rem; }
+
+/* ==== wide: as large as the landing page on a big window, but never too small to read ==== */
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  :root { font-size: clamp(16px, min(100vw / 120, 100vh / 67.5), 40px); }
+  .page .band { height: 14rem; }
+  /* From the top of the picture, so that the links stand in its empty sky. */
+  /* Never under the name: the picture starts to its right in a narrow window too. */
+  .page .band-picture { width: min(84%, calc(100% - 24rem)); object-position: 60% 0; }
+  .page .band-text { align-content: center; height: 100%; }
+  .page .band-mark { font-size: 4rem; }
+  /* Wide enough for a picture at its own size on a 1920 screen. */
+  .view { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); max-width: 99rem; }
+  .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lists .steps { grid-template-columns: minmax(0, 1fr); }
+  .lists section + section { padding-left: 3.5rem; border-left: var(--hair) solid var(--line-dim); }
+  .question { grid-template-columns: 31rem minmax(0, 1fr); }
+}
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .page { font-size: 1.125rem; }
+  .page-main { gap: 2.25rem; padding-block: 1.75rem 2.25rem; }
+  .page .band-text { padding-top: clamp(5.5rem, 24vw, 13rem); }
+  .page .band-picture { height: clamp(9rem, 36vw, 18rem); }
+  .page-head h1 { font-size: 1.75rem; }
+  .page-head p { font-size: 1.1875rem; }
+  .page .title { font-size: 1.1875rem; }
+}

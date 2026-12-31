@@ -1,0 +1,78 @@
+/* The fleet view: a tile per ship, and a band each for those in vehicles and those on foot. Everything in a tile is sized in --u, one rem among twelve tiles and
+   more among fewer. The boxes of the people and the line under them are the company's (echelon.css). */
+
+.fleet { min-width: 0; }
+.ship { --u: calc(1rem * var(--scale, 1)); position: relative; isolation: isolate; display: grid; align-content: start; grid-template: auto calc(1.875 * var(--u)) calc(1.25 * var(--u)) auto minmax(0, calc(6 * var(--u))) calc(1.5 * var(--u)) / minmax(0, 1fr); gap: calc(.3125 * var(--u)); padding: calc(.625 * var(--u)) calc(1 * var(--u)) calc(.5 * var(--u)); }
+
+/* A box is never much higher than wide, however few ships there are: what is left stays free under the last line. */
+.ship-head { display: flex; align-items: center; gap: calc(.5 * var(--u)); min-width: 0; line-height: 1.2; white-space: nowrap; }
+.ship-head .icon-slot { width: calc(1.375 * var(--u)); height: calc(1.375 * var(--u)); color: var(--cyan); }
+.ship-model { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-size: calc(1.4375 * var(--u)); font-weight: 700; }
+/* The owner tells two ships of a model apart, so the name gives way to it only down to a few letters. */
+.ship-owner { flex: 0 1000 auto; min-width: 5em; margin-left: auto; text-align: right; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); font-size: calc(1.0625 * var(--u)); letter-spacing: .04em; text-transform: uppercase; }
+.ship-owner:empty { display: none; }
+
+.ship-state { display: flex; align-items: center; min-width: 0; }
+.ship-alarms { display: flex; gap: calc(.5 * var(--u)); min-width: 0; }
+.ship-alarms .mark { height: calc(1.75 * var(--u)); padding-inline: calc(.75 * var(--u)); font: 800 calc(1.1875 * var(--u))/1 var(--font-display); }
+.ship-doing { display: flex; align-items: baseline; gap: calc(.375 * var(--u)); min-width: 0; color: var(--text); font-size: calc(1.1875 * var(--u)); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.ship-word { flex: none; font: 700 calc(1.125 * var(--u))/1.2 var(--font-display); letter-spacing: .04em; }
+.ship-doing[data-kind="quantum"] .ship-word { color: var(--cyan); text-shadow: 0 0 .5625rem var(--cyan-glow); }
+.ship-doing[data-kind="none"] .ship-word { color: var(--text-muted); font-weight: 500; }
+.ship-dest { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ship-time { flex: none; }
+.ship-faults { display: flex; align-items: center; gap: calc(.3125 * var(--u)); min-width: 0; overflow: hidden; }
+.ship-faults .mark { height: calc(1.25 * var(--u)); padding-inline: calc(.4375 * var(--u)); font-size: calc(.875 * var(--u)); letter-spacing: .02em; }
+
+.ship-gauges { display: grid; gap: calc(.25 * var(--u)); }
+.ship-gauges.unknown { visibility: hidden; }
+.ship-gauge { --tone: var(--cyan); --pip: var(--tone); --pip-dim: var(--cyan-dim); display: grid; grid-template-columns: calc(4.375 * var(--u)) minmax(0, 1fr) calc(3.25 * var(--u)); align-items: center; gap: calc(.5 * var(--u)); font-size: calc(1.0625 * var(--u)); line-height: 1.2; }
+.ship-gauge[data-tone="warn"] { --tone: var(--warn); --pip-dim: var(--warn-dim); }
+.ship-gauge[data-tone="bad"] { --tone: var(--crit); --pip-dim: var(--crit-dim); }
+.ship-bar { gap: calc(.125 * var(--u)); height: calc(.875 * var(--u)); }
+.ship-percent { color: var(--text); font-size: calc(1.1875 * var(--u)); font-weight: 700; text-align: right; }
+.ship-gauge:is([data-tone="warn"], [data-tone="bad"]) .ship-percent { color: var(--tone); }
+
+/* Room over the boxes for the marks of the pilot and the gunners. */
+.ship .people { --lift: calc(1.3125 * var(--u)); gap: var(--lift) calc(.4375 * var(--u)); padding: var(--lift) .25rem .25rem; }
+.ship .pip svg { bottom: calc(100% + .0625 * var(--u)); width: calc(1.25 * var(--u)); height: calc(1.25 * var(--u)); stroke-width: 2.5; }
+.ship .pip.you { outline-width: max(2px, .125rem); outline-offset: max(1px, .0625rem); }
+.ship .pip.you svg { bottom: calc(100% + .1875rem + .0625 * var(--u)); }
+.ship .tile-line { gap: calc(.375 * var(--u)); font-size: calc(1.125 * var(--u)); line-height: calc(1.5 * var(--u)); }
+.ship .exception-handle { font: 700 calc(1.0625 * var(--u))/1.4 var(--font-display); }
+
+.ship-rest { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; text-align: center; }
+.ship-rest-count { color: var(--cyan); font: 700 2.25rem/1.2 var(--font-display); letter-spacing: .04em; text-shadow: 0 0 .625rem var(--cyan-glow); }
+.ship-rest-alarm { color: var(--crit); font: 700 1.125rem/1.3 var(--font-display); text-shadow: 0 0 .5625rem var(--crit-glow); }
+.ship-rest-alarm:empty { display: none; }
+.ship-none { display: grid; place-items: center; min-height: 6rem; color: var(--text-muted); font: 500 1.25rem/1.3 var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---- in vehicles, on foot ---- */
+
+.foot { --notch: .75rem; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem; min-width: 0; padding: .5rem 1.25rem; }
+.foot-head { display: flex; align-items: baseline; gap: .75rem; white-space: nowrap; }
+.foot-label { color: var(--cyan); font: 700 1.125rem/1.2 var(--font-display); letter-spacing: .06em; }
+/* Wide enough for three digits, so that a number that grows moves no box. */
+.foot-number { min-width: 2.4em; color: var(--text); font: 700 1.625rem/1.2 var(--font-display); }
+.foot .people { --lift: .375rem; grid-template-columns: repeat(var(--columns), minmax(0, 3rem)); height: 100%; padding: .25rem; }
+.foot .pip.you { outline-width: max(2px, .125rem); outline-offset: max(1px, .0625rem); }
+.foot[data-rows="3"] .people { gap: .25rem .1875rem; }
+
+/* ==== SHELL ==== */
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .fleet { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); grid-auto-rows: 4.5rem; gap: .75rem; }
+  .ships { min-height: 0; display: grid; grid-template: repeat(var(--rows), minmax(0, 1fr)) / repeat(var(--columns), minmax(0, 1fr)); gap: .75rem; }
+  .ship.beyond { display: none; }
+}
+
+/* ==== STACK ==== */
+
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .fleet, .ships { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .ship { --u: 1rem; grid-template-rows: auto 1.875rem 1.25rem auto 4.25rem 1.5rem; }
+  .ship:has(.people[style*="--rows: 2"]) { grid-template-rows: auto 1.875rem 1.25rem auto 7rem 1.5rem; }
+  .ship-rest { display: none; }
+  .foot { grid-template-columns: minmax(0, 1fr); gap: .25rem; padding: .75rem 1rem; }
+  .foot .people { grid-template: none / repeat(auto-fill, minmax(1.25rem, 1fr)); grid-auto-rows: 1.5rem; height: auto; }
+}

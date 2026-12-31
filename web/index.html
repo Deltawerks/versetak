@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>VerseTAK: see your whole team at a glance</title>
+  <meta name="description" content="A second-screen board for Star Citizen squads, platoons and companies. Health, who is down, where everyone is, the mission and the ride, live from the game.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VerseTAK">
+  <meta property="og:url" content="https://versetak-app.web.app/">
+  <meta property="og:title" content="VerseTAK: see your whole team at a glance">
+  <meta property="og:description" content="A second-screen board for Star Citizen squads, platoons and companies. Health, who is down, where everyone is, the mission and the ride, live from the game.">
+  <meta property="og:image" content="https://versetak-app.web.app/img/splash.jpg">
+  <meta property="og:image:width" content="1800">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Six armoured soldiers at night, a health bar floating over each of them; one bar is red.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VerseTAK: see your whole team at a glance">
+  <meta name="twitter:description" content="A second-screen board for Star Citizen squads, platoons and companies.">
+  <meta name="twitter:image" content="https://versetak-app.web.app/img/splash.jpg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <!-- The overlay lies on top of the game: its page is see-through from the first moment, before app.js has loaded -->
+  <script src="first.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Roboto+Condensed:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/squad.css">
+  <link rel="stylesheet" href="css/echelon.css">
+  <link rel="stylesheet" href="css/fleet.css">
+  <link rel="stylesheet" href="css/dialogs.css">
+  <link rel="stylesheet" href="css/account.css">
+  <link rel="stylesheet" href="css/org-page.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+
+  <!-- Over every page of the demo, see show() in app.js. The way out has no hash, so that the page loads anew -->
+  <section id="demo-band" class="demo-band" aria-label="Demo" hidden>
+    <p class="demo-text"><span class="demo-tag">DEMO</span> · a made-up team, nothing here is live</p>
+    <a class="btn small" href="./">Exit demo</a>
+  </section>
+
+  <!-- The landing page -->
+  <div id="landing" class="landing" hidden>
+    <section id="my-ops" class="my-ops" aria-labelledby="my-ops-title" hidden>
+      <h2 class="title" id="my-ops-title">Your ops</h2>
+      <ul id="my-ops-list" class="my-ops-list"></ul>
+    </section>
+
+    <header class="band">
+      <nav class="band-links" aria-label="VerseTAK">
+        <a href="how.html">HOW IT WORKS</a>
+        <a href="start.html">GET STARTED</a>
+        <a href="faq.html">FAQ</a>
+        <a href="#account" data-account>PROFILE</a>
+      </nav>
+      <picture>
+        <source media="(max-width: 699px)" srcset="img/splash-1200.webp" width="1200" height="400">
+        <img class="band-picture" src="img/splash.webp" width="2400" height="800" alt="" loading="lazy">
+      </picture>
+      <div class="band-text">
+        <div class="band-name">
+          <h1 class="band-mark" data-app-name>VerseTAK</h1>
+          <span class="beta">BETA</span>
+        </div>
+        <div id="band-pips"></div>
+        <p class="band-line">See your whole team at a glance.</p>
+        <p class="band-more">A second-screen board for Star Citizen squads, platoons and companies. Health, who is down, where everyone is, the mission and the ride, live from the game.</p>
+        <a class="btn see-demo" href="#demo=platoon">See a demo</a>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <section aria-labelledby="setup-title">
+        <form id="setup" class="setup" autocomplete="off">
+          <div class="setup-what">
+            <h2 class="title" id="setup-title">Create an op</h2>
+            <label class="setup-part"><span class="legend">What are you forming?</span>
+              <select id="setup-shape" class="field select">
+                <option value="squad">Squad</option>
+                <option value="platoon">Platoon</option>
+                <option value="company">Company</option>
+              </select></label>
+            <label class="setup-part"><span class="legend">Op name</span>
+              <input id="setup-name" class="field" type="text" maxlength="40" placeholder="optional" spellcheck="false"></label>
+            <label id="setup-for" class="setup-part" hidden><span class="legend">Run it for</span>
+              <select id="setup-org" class="field select"></select></label>
+            <p id="setup-org-note" class="setup-note" role="status"></p>
+            <div class="setup-counts">
+              <div id="setup-platoons" class="setup-part" role="group" aria-labelledby="setup-platoons-label" hidden>
+                <span id="setup-platoons-label" class="legend">Platoons</span>
+                <div class="stepper">
+                  <button id="setup-platoons-less" class="btn" type="button" aria-label="One platoon less">−</button>
+                  <output id="setup-platoons-count" class="stepper-count"></output>
+                  <button id="setup-platoons-more" class="btn" type="button" aria-label="One platoon more">+</button>
+                </div>
+              </div>
+              <div id="setup-squads" class="setup-part" role="group" aria-labelledby="setup-squads-label" hidden>
+                <span id="setup-squads-label" class="legend"></span>
+                <div class="stepper">
+                  <button id="setup-squads-less" class="btn" type="button" aria-label="One squad less">−</button>
+                  <output id="setup-squads-count" class="stepper-count"></output>
+                  <button id="setup-squads-more" class="btn" type="button" aria-label="One squad more">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="setup-who">
+            <p class="setup-help">Name each squad and, if you like, say what it does: HEAVY WEAPONS, RECON, MEDICAL.</p>
+            <div id="setup-units" class="setup-units"></div>
+            <div class="setup-end">
+              <button id="setup-create" class="btn primary" type="submit">Create</button>
+              <p id="setup-error" class="error" role="alert"></p>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <div class="landing-low">
+        <section aria-labelledby="code-title">
+          <h2 class="title" id="code-title">Have a code?</h2>
+          <form id="code-form" class="code-form" autocomplete="off">
+            <input id="code-field" class="field" type="text" placeholder="XXXX-XXXX-XXXX" maxlength="40" autocapitalize="characters" spellcheck="false" aria-label="Op code" aria-describedby="code-error">
+            <button class="btn" type="submit">Open</button>
+            <p id="code-error" class="error" role="alert"></p>
+          </form>
+        </section>
+        <section class="first" aria-labelledby="first-title">
+          <h2 class="title" id="first-title">First time?</h2>
+          <ol class="steps">
+            <li><span class="step-number">1 ·</span><p>In the game, turn on Game Telemetry (Options › Comms, FOIP, VR &amp; Head Tracking), then restart the game.</p></li>
+            <li><span class="step-number">2 ·</span><div><p>Get the program and start it once. If Windows asks: More info › Run anyway. The program is signed by DeltaWerks LLC.</p>
+              <a class="btn small" href="https://github.com/Deltawerks/versetak/releases/latest" target="_blank" rel="noopener">Get the program</a></div></li>
+            <li><span class="step-number">3 ·</span><p>Open your invite link, press SHARE MY STATUS, then Join.</p></li>
+          </ol>
+        </section>
+      </div>
+    </main>
+
+    <footer class="landing-foot">
+      <button id="landing-about" class="quiet" type="button" aria-haspopup="dialog">About</button>
+      <a class="quiet" href="https://github.com/Deltawerks/versetak" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+  </div>
+
+  <!-- The account. Everything in it starts hidden: what shows depends on what the hub says of this browser -->
+  <div id="account" class="account" hidden>
+    <header class="account-top">
+      <div class="account-origin">
+        <a class="wordmark" href="#" data-home data-app-name>VerseTAK</a>
+        <a class="btn" data-back-board hidden><span aria-hidden="true"></span>Back to board</a>
+      </div>
+      <nav class="band-links" aria-label="VerseTAK">
+        <a href="how.html">HOW IT WORKS</a>
+        <a href="start.html">GET STARTED</a>
+        <a href="faq.html">FAQ</a>
+        <a href="#" data-home>CREATE OR JOIN AN OP</a>
+        <a href="#account" data-account aria-current="page">PROFILE</a>
+      </nav>
+    </header>
+    <main class="account-main">
+      <h1>My profile</h1>
+
+      <div id="account-wait" class="account-wait" hidden>
+        <p id="account-wait-text" role="status"></p>
+        <div class="account-line">
+          <button id="account-retry" class="btn" type="button" hidden>Try again</button>
+          <button id="account-leave" class="btn" type="button" hidden>Sign out</button>
+        </div>
+      </div>
+
+      <section id="account-out" class="account-out" aria-label="Sign in" hidden>
+        <p>Keep a record of the ops you share your status in, and join your org.<br>You can use VerseTAK without one.</p>
+        <button id="account-google" class="btn primary" type="button">Continue with Google</button>
+        <form id="account-form" class="account-form" novalidate>
+          <p class="help">or with email</p>
+          <label><span class="legend">Email</span>
+            <input id="account-email" class="field" type="email" autocomplete="username" spellcheck="false" autocapitalize="none" maxlength="254" aria-describedby="account-error"></label>
+          <label><span class="legend">Password</span>
+            <input id="account-password" class="field" type="password" autocomplete="current-password" aria-describedby="account-error"></label>
+          <div class="account-line">
+            <button id="account-sign-up" class="btn" type="button">Create account</button>
+            <button id="account-sign-in" class="btn" type="submit">Sign in</button>
+            <button id="account-forgot" class="quiet" type="button">Forgot your password?</button>
+          </div>
+        </form>
+      </section>
+
+      <div id="account-in" class="account-in" hidden>
+        <div id="profile-card" class="profile-card" hidden>
+          <div><span class="legend">Callsign</span><strong id="profile-callsign"></strong></div>
+          <div class="account-line">
+            <span id="profile-summary"></span>
+            <button id="profile-edit" class="btn" type="button" aria-expanded="false" aria-controls="account-settings">Edit profile</button>
+          </div>
+        </div>
+        <p id="account-new" hidden>One more thing: what is your callsign?</p>
+        <div id="account-settings" class="account-head" hidden>
+          <form id="account-name-form" class="account-name-form" autocomplete="off">
+            <label><span class="legend">Callsign</span>
+              <input id="account-name" class="field" type="text" maxlength="40" spellcheck="false" aria-describedby="account-error"></label>
+            <button class="btn" type="submit">Save</button>
+          </form>
+          <div class="account-line">
+            <span id="account-how" class="account-how"></span>
+            <button id="account-sign-out" class="btn" type="button">Sign out</button>
+          </div>
+        </div>
+        <div id="account-record" class="account-record" hidden>
+          <section aria-labelledby="account-orgs-title">
+            <div class="account-line account-orgs-head">
+              <h2 class="title" id="account-orgs-title">Org affiliations</h2>
+              <button id="account-make" class="btn" type="button">Make an org</button>
+            </div>
+            <form id="account-org-form" class="account-form" aria-label="Make an org" autocomplete="off" novalidate hidden>
+              <label><span class="legend">Name</span>
+                <input id="account-org-name" class="field" type="text" maxlength="40" spellcheck="false" aria-describedby="account-error"></label>
+              <label><span class="legend">Tag</span>
+                <input id="account-org-tag" class="field account-org-tag-field" type="text" maxlength="6" spellcheck="false" autocapitalize="characters" aria-describedby="account-error"></label>
+              <div class="account-line">
+                <button class="btn primary" type="submit">Make it</button>
+                <button id="account-org-cancel" class="btn" type="button">Cancel</button>
+              </div>
+            </form>
+            <ul id="account-orgs"></ul>
+            <p id="account-orgs-note" class="error" role="status"></p>
+            <button id="account-orgs-retry" class="btn account-orgs-retry" type="button" hidden>Try again</button>
+            <p class="help">Have an invite link? Open it and press JOIN.</p>
+          </section>
+          <section aria-labelledby="account-ops-title">
+            <h2 class="title" id="account-ops-title">Op history</h2>
+            <ul id="account-ops"></ul>
+            <p id="account-no-ops" class="help">Ops show here when you share your status from a browser where you are signed in.</p>
+          </section>
+        </div>
+        <button id="account-delete" class="quiet" type="button">Delete my account</button>
+      </div>
+
+      <!-- What cannot be taken back is asked once. The button that changes nothing has the focus and comes first -->
+      <form id="account-ask" class="account-ask" aria-labelledby="account-question" hidden>
+        <p id="account-question" class="org-question"></p>
+        <p id="account-more" class="account-more"></p>
+        <label id="account-again-box" class="account-again-box" hidden><span class="legend">Password</span>
+          <input id="account-again" class="field" type="password" autocomplete="current-password"></label>
+        <div class="account-line">
+          <button id="account-no" class="btn" type="button" aria-describedby="account-question account-more">Cancel</button>
+          <button id="account-yes" class="btn" type="submit"></button>
+        </div>
+      </form>
+
+      <div class="account-said">
+        <p id="account-error" class="error" role="alert"></p>
+        <button id="account-use" class="btn" type="button" hidden>Sign in to it</button>
+        <p id="account-news" class="account-news" role="status"></p>
+      </div>
+
+      <details class="account-keeps">
+        <summary>What an account keeps</summary>
+        <p>An account is optional. It keeps your sign-in, your callsign, the orgs you are in, and one line for each op you shared your status in from a browser where you were signed in: its name and size, the org it was run for, your unit, your role and what you led, and when. No other player sees those lines. Members of an org you are in see your callsign, your role there, when you joined, and the org's record of every op run for it, which lists everyone the holder's board saw in the op. That record keeps the op's name and size, when it was, the last owner or officer who held it, and each player's callsign, the id VerseTAK made for them (the same from op to op), unit, role, what they led and for how long, and which member of the org they are, if any. Whoever runs the hub can see all of it, including your sign-in address and, for a Google sign-in, the name and picture on that Google account. Of the game, an account keeps only your callsign. An org's record of an op also keeps, from its debrief, how often each player went down, died and came back up, how long they were down, and each squad's contracts, by the title the game gives them, with how far each one got and whether it was quit or failed. Neither keeps health numbers, where you were or what you flew, but the title of a contract in an org's record can name a place. You can delete your account here at any time, unless you own an org: hand it over or delete it first. After that, an org still keeps its records of the ops you were in, and your callsign on its removed list if you were removed.</p>
+      </details>
+    </main>
+  </div>
+
+  <dialog id="board-signup" class="dialog" aria-labelledby="signup-title">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <h2 class="title" id="signup-title">Create account or sign in</h2>
+        <button id="signup-close" class="btn small" type="button">Close</button>
+      </div>
+      <div id="signup-content"></div>
+    </div>
+  </dialog>
+
+  <!-- An org: its roster and ops for those who are in it, and the way in for whoever has an invite link -->
+  <div id="org-page" class="account org-page" hidden>
+    <header class="account-top">
+      <div class="account-origin">
+        <a class="wordmark" href="#" data-home data-app-name>VerseTAK</a>
+        <a class="btn" data-back-board hidden><span aria-hidden="true"></span>Back to board</a>
+      </div>
+      <nav class="band-links" aria-label="VerseTAK">
+        <a href="how.html">HOW IT WORKS</a>
+        <a href="start.html">GET STARTED</a>
+        <a href="faq.html">FAQ</a>
+        <a href="#" data-home>CREATE OR JOIN AN OP</a>
+        <a href="#account" data-account>PROFILE</a>
+      </nav>
+    </header>
+    <main class="account-main">
+      <div id="org-page-wait" class="account-wait" hidden>
+        <p id="org-page-wait-text" role="status"></p>
+        <button id="org-page-retry" class="btn" type="button" hidden>Try again</button>
+      </div>
+
+      <div id="org-page-out" class="account-wait" hidden>
+        <div role="status"><h1>You are not in this org.</h1></div>
+        <button id="org-page-to-account" class="btn" type="button">My profile</button>
+      </div>
+
+      <div id="org-page-head" class="org-page-head" hidden>
+        <div class="org-page-identity">
+          <h1><span id="org-page-tag" class="org-page-tag"></span> <span id="org-page-name"></span></h1>
+          <p class="org-page-note">Not verified against the game's org list</p>
+        </div>
+        <div id="org-page-summary" hidden>
+          <div><strong id="org-page-role"></strong><p id="org-page-count"></p></div>
+          <button id="org-page-start" class="btn primary" type="button" hidden>Start an op for this org</button>
+        </div>
+      </div>
+
+      <section id="org-page-join" class="account-wait" aria-labelledby="org-page-join-text" hidden>
+        <p id="org-page-join-text"></p>
+        <button id="org-page-join-yes" class="btn primary" type="button">Join</button>
+        <div id="org-page-need" class="account-wait" hidden>
+          <p>You need an account to join an org.</p>
+          <button id="org-page-account" class="btn primary" type="button">Create account or sign in</button>
+        </div>
+      </section>
+
+      <div id="org-page-in" class="account-in" hidden>
+        <section class="org-page-part frame" aria-labelledby="org-page-ops-title">
+          <span class="edge" aria-hidden="true"></span>
+          <h2 class="title" id="org-page-ops-title" tabindex="-1">Op history</h2>
+          <ul id="org-page-ops"></ul>
+          <p id="org-page-no-ops" class="help">No ops yet.</p>
+          <button id="org-page-drop" class="btn org-page-drop" type="button" hidden>Drop the oldest</button>
+        </section>
+        <div class="org-page-members">
+          <section id="org-page-invite" class="org-page-part frame" aria-labelledby="org-page-invite-title" hidden>
+            <span class="edge" aria-hidden="true"></span>
+            <h2 class="title" id="org-page-invite-title">Invite link</h2>
+            <div class="account-line">
+              <p id="org-page-link" class="org-page-link"></p>
+              <button id="org-page-copy" class="btn" type="button">Copy</button>
+              <button id="org-page-new-link" class="btn" type="button">New link</button>
+            </div>
+          </section>
+          <section class="org-page-part frame" aria-labelledby="org-page-roster-title">
+            <span class="edge" aria-hidden="true"></span>
+            <h2 class="title" id="org-page-roster-title" tabindex="-1">Roster</h2>
+            <ul id="org-page-roster"></ul>
+            <p id="org-page-no-officer" class="help" hidden>To hand the org over, make somebody an officer first.</p>
+          </section>
+          <section id="org-page-removed" class="org-page-part frame" aria-labelledby="org-page-removed-title" hidden>
+            <span class="edge" aria-hidden="true"></span>
+            <h2 class="title" id="org-page-removed-title">Removed</h2>
+            <ul id="org-page-removed-list"></ul>
+          </section>
+          <div class="account-line">
+            <button id="org-page-leave" class="quiet" type="button">Leave this org</button>
+            <button id="org-page-delete" class="quiet" type="button">Delete this org</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="org-page-ask" class="account-ask" aria-labelledby="org-page-question" hidden>
+        <p id="org-page-question" class="org-question"></p>
+        <p id="org-page-more" class="account-more"></p>
+        <div class="account-line">
+          <button id="org-page-no" class="btn" type="button" aria-describedby="org-page-question">Cancel</button>
+          <button id="org-page-yes" class="btn" type="submit"></button>
+        </div>
+      </form>
+
+      <p id="org-page-error" class="error" role="alert"></p>
+    </main>
+  </div>
+
+  <!-- Connecting, no such op, op ended -->
+  <main id="message" class="frame notice" hidden>
+    <span class="edge"></span>
+    <h1 class="title" data-app-name>VerseTAK</h1>
+    <p id="message-text" role="status"></p>
+    <p id="message-actions">
+      <button id="message-retry" class="btn" type="button">Try again</button>
+      <button id="message-debrief" class="btn" type="button" aria-haspopup="dialog" hidden>Debrief</button>
+      <a class="btn" href="#" data-home>Start page</a>
+    </p>
+  </main>
+
+  <!-- The overlay: the player's squad in a window on top of the game -->
+  <div id="overlay-location" hidden>
+    <span id="overlay-place"></span>
+    <strong id="overlay-qt" hidden></strong>
+  </div>
+  <div id="overlay-network" hidden>
+    <span>SERVER <strong id="overlay-server"></strong> FPS</span>
+    <span>PING <strong id="overlay-ping"></strong> ms</span>
+  </div>
+  <ul id="overlay" class="overlay" hidden></ul>
+
+  <!-- The board of an op -->
+  <div id="board" class="board" hidden>
+    <header class="top">
+      <a id="wordmark" class="wordmark" href="#" title="Top of this op" data-app-name>VerseTAK</a>
+      <div class="op">
+        <button id="up" class="btn small up" type="button" hidden><span id="up-icon" class="icon-slot"></span><span id="up-label" class="up-label"></span></button>
+        <h1 class="op-title" id="op-title"></h1>
+        <nav id="trail" class="trail" aria-label="Where you are looking" hidden><ol id="trail-list"></ol></nav>
+      </div>
+      <div class="link">
+        <div class="link-main">
+          <p class="shard"><span class="label">Shard</span> <span id="shard"></span></p>
+          <p id="server" class="reading" hidden><span class="label">Server</span> <span id="server-value"></span></p>
+        </div>
+        <p id="ping" class="reading" hidden><span class="label">Ping</span> <span id="ping-value"></span></p>
+      </div>
+      <div id="top-how" class="top-how" hidden>
+        <button id="how-open" class="btn" type="button" aria-haspopup="dialog">How to join</button>
+      </div>
+      <div class="top-offer">
+        <button id="share" class="btn primary" type="button">Share my status</button>
+      </div>
+      <p class="upcount" id="upcount"></p>
+      <p id="own-chip" class="own-chip" hidden><span class="own-chip-tag">You</span> <span id="own-chip-state" class="own-chip-state"></span><button id="own-chip-offer" class="own-chip-state own-chip-offer" type="button" hidden>No squad</button> <span id="own-chip-number" class="own-chip-number"></span></p>
+      <div class="top-actions">
+        <p id="sound-locked" class="sound-locked" hidden>Tap to arm sound</p>
+        <button id="invite-open" class="btn" type="button" aria-haspopup="dialog" title="Invite players to this op">Invite</button>
+        <button id="org-open" class="btn" type="button" aria-haspopup="dialog" title="Party members, roles and org invitations">Party</button>
+        <button id="end-open" class="btn" type="button" aria-haspopup="dialog" hidden>End op</button>
+        <button id="debrief-open" class="btn" type="button" aria-haspopup="dialog">Debrief</button>
+        <button id="gear" class="btn gear" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog"></button>
+      </div>
+    </header>
+
+    <p id="stale" class="stale-banner" role="status"></p>
+    <section id="party-inbox" class="pick-band party-inbox" aria-label="Org invitations" hidden>
+      <p id="party-offer" role="status"></p>
+      <a class="btn" id="party-review">Review invite</a>
+      <button type="button" class="btn" id="party-dismiss">Dismiss</button>
+    </section>
+
+    <section id="hand-band" class="pick-band hand-band" aria-labelledby="hand-text" hidden>
+      <p id="hand-text" class="hand-text"></p>
+      <button id="hand-take" class="btn primary" type="button">Take it</button>
+      <button id="hand-later" class="btn" type="button">Not now</button>
+    </section>
+
+    <main id="live">
+      <div class="overview">
+        <div class="view-switch" role="group" aria-label="Op views">
+          <button id="board-open" type="button" aria-controls="view-squad" title="Squad health and status">Board</button>
+          <button id="vitals-open" type="button" aria-controls="view-squad" title="Squad vital signs">Vitals</button>
+          <button id="fleet-open" type="button" aria-controls="fleet" title="Everyone by the ship they are in">Fleet</button>
+        </div>
+        <section id="strip" class="frame strip" aria-labelledby="mission-title" hidden>
+          <span class="edge"></span>
+          <h2 class="title" id="mission-title">Mission</h2>
+          <div class="mission-contract">
+            <p id="mission-name" class="mission-name"></p>
+            <p id="mission-giver" class="mission-giver"></p>
+          </div>
+          <p id="mission-objective" class="mission-objective"></p>
+          <div id="mission-progress" class="mission-progress">
+            <div id="mission-steps" class="pips step-pips" aria-hidden="true"></div>
+            <span id="mission-count"></span>
+          </div>
+          <p id="mission-time" class="mission-time"><span id="mission-time-text" aria-hidden="true"></span><span id="mission-time-words" class="visually-hidden"></span></p>
+          <div id="mission-crew" class="tally">
+            <p id="mission-on" class="tally-count"></p>
+            <p id="mission-off" class="tally-missing"></p>
+          </div>
+        </section>
+
+        <section id="op-summary" class="frame echelon-strip" aria-label="At a glance" hidden>
+          <span class="edge"></span>
+          <div id="echelon-strip" class="echelon-line"></div>
+        </section>
+        <nav id="board-account" aria-label="My profile and orgs" hidden>
+          <button id="board-create" class="btn" type="button" aria-haspopup="dialog" hidden>Create account</button>
+          <button id="board-sign-in" class="btn" type="button" aria-haspopup="dialog" hidden>Sign in</button>
+          <a id="board-orgs" class="btn" href="#account">My orgs</a>
+          <button id="board-choose" class="btn" type="button" aria-haspopup="dialog" hidden>My orgs</button>
+          <a id="board-profile" class="btn" href="#account" title="My callsign, affiliations and op history">Profile</a>
+        </nav>
+      </div>
+      <div id="view-squad" class="view" hidden>
+        <section class="frame own" id="own" aria-label="You">
+          <span class="edge"></span>
+          <span class="brackets"></span>
+          <div id="own-watching" class="joining">
+            <p id="own-notice" class="joining-notice"></p>
+            <h2 class="title joining-title">Join this op</h2>
+            <div data-steps></div>
+            <div class="joining-foot">
+              <p id="own-hint"></p>
+              <button id="pick-row" class="btn small" type="button">Already sharing? Pick my row</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="squad-panel" class="frame squad-panel" aria-labelledby="squad-window-title">
+          <span class="edge"></span>
+          <h2 class="visually-hidden" id="squad-window-title">Squad // most urgent first</h2>
+          <div class="squad-head" id="squad-head">
+            <div class="squad-columns for-board"><span>Callsign</span><span>Role</span><span>Health</span><span title="Warnings for oxygen, radiation, temperature, injuries, intoxication, food and water">Status</span><span>Pulse</span><span>Where</span></div>
+            <div class="squad-columns for-vitals"><span>Callsign</span><span>State</span><span>HP %</span><span>O2 %</span><span>Pulse</span><span>Temp °C</span><span>Rad</span><span>Tox</span><span>Food %</span><span>Water %</span><span>Inj</span><span>Where</span></div>
+          </div>
+          <div id="squads" class="squads" role="group" aria-labelledby="squad-window-title" tabindex="0"></div>
+        </section>
+
+        <section class="frame vehicle" aria-labelledby="vehicle-title">
+          <span class="edge"></span>
+          <div id="vehicle-line" class="vehicle-line">
+            <h2 class="title" id="vehicle-title">Vehicle</h2>
+            <div id="vehicle-ship" class="vehicle-ship">
+              <span id="vehicle-icon" class="icon-slot"></span>
+              <p id="vehicle-model" class="vehicle-model"></p>
+              <p id="vehicle-owner" class="vehicle-owner"></p>
+            </div>
+            <div id="vehicle-aboard" class="tally">
+              <p id="vehicle-count" class="tally-count"></p>
+              <p id="vehicle-at" class="tally-at"></p>
+              <p id="vehicle-missing" class="tally-missing"></p>
+              <p id="vehicle-away" class="tally-away"></p>
+            </div>
+            <p id="ride-alarms" class="ride-chips ride-alarms" hidden></p>
+            <p id="ride-hull" class="ride-part"><span class="ride-label">Hull</span> <span id="ride-hull-value" class="ride-number"></span></p>
+            <p id="ride-shields" class="ride-part"><span class="ride-label">Shields</span> <span id="ride-shields-value" class="ride-number"></span><span id="ride-faces" class="faces" role="img" hidden></span></p>
+            <div id="ride-flight" class="ride-slot ride-flight">
+              <div id="ride-fuel" class="ride-part ride-fuel">
+                <p id="ride-h2" class="ride-part" title="Hydrogen fuel"><span class="ride-label">H2</span> <span id="ride-h2-value" class="ride-number"></span></p>
+                <p id="ride-qf" class="ride-part" title="Quantum fuel"><span class="ride-label">QF</span> <span id="ride-qf-value" class="ride-number"></span></p>
+              </div>
+              <p id="ride-quantum" class="ride-part ride-quantum"><span id="ride-quantum-label" class="ride-label"></span> <span id="ride-quantum-dest" class="ride-name"></span> <span id="ride-quantum-time" class="ride-time"></span></p>
+            </div>
+            <p id="ride-cm" class="ride-part" hidden><span class="ride-label">CM</span> <span id="ride-cm-value" class="ride-number"></span></p>
+            <p id="ride-chips" class="ride-chips" hidden><span id="ride-mode" class="mark activity" title="The ship's mode"></span><span id="ride-landed" class="mark activity">Landed</span></p>
+            <div id="ride-crew" class="ride-slot ride-crew">
+              <p id="ride-pilot" class="ride-part ride-pilot"><span class="ride-label">Pilot</span> <span id="ride-pilot-name" class="ride-name"></span> <span id="ride-pilot-away" class="ride-away">Away</span></p>
+              <p id="ride-gunners" class="ride-part ride-gunners"><span class="ride-label">Gunners</span> <span id="ride-gunners-names" class="ride-name"></span></p>
+            </div>
+          </div>
+          <div id="ride-drop" class="ride-drop" hidden>
+            <h3 class="title">Drop readiness</h3>
+            <span id="drop-landed" class="mark" hidden>Landed</span>
+            <span id="drop-alt" title="Height above terrain"></span>
+            <span id="drop-speed" title="Vehicle speed"></span>
+            <span id="drop-vsi" title="Vertical speed"></span>
+            <span id="drop-gear"></span>
+            <span id="drop-doors" title="Doors of the whole ship, not one door."></span>
+          </div>
+        </section>
+      </div>
+
+      <div id="view-echelon" class="view" hidden>
+        <section id="pick-band" class="pick-band" aria-label="Pick your squad" hidden></section>
+        <div id="company" class="company" hidden></div>
+        <ul id="platoon" class="platoon" hidden></ul>
+        <div id="fleet" class="fleet" hidden></div>
+        <section class="frame ticker" aria-label="Casualties">
+          <span class="edge"></span>
+          <div id="ticker" class="ticker-line"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="invite" class="dialog wide" aria-labelledby="invite-title">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <h2 class="title" id="invite-title">Invite to party</h2>
+        <button class="btn small" type="button" data-close>Close</button>
+      </div>
+      <div class="invite-what">
+        <p id="invite-op" class="invite-op"></p>
+        <p id="invite-code" class="invite-code"></p>
+        <button id="invite-all" class="btn primary" type="button">Copy all</button>
+        <div id="invite-platoons" class="invite-platoons" hidden></div>
+      </div>
+      <p id="invite-help" class="help"></p>
+      <div id="invite-groups" class="invite-groups"></div>
+      <ul id="invite-general"></ul>
+      <div class="invite-steps">
+        <p class="help">Someone new? Send them how to join, too.</p>
+        <button id="invite-steps" class="btn small" type="button">Copy steps</button>
+      </div>
+      <p class="invite-closing">Closing this page does not stop anything. To stop sharing press STOP SHARING on your gaming PC, or right-click the V by the clock › Leave op. On a phone or another PC the button cannot stop it. Whoever holds the op ends it with END OP.</p>
+    </div>
+  </dialog>
+
+  <dialog id="my-orgs" class="dialog" aria-labelledby="my-orgs-title">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <h2 class="title" id="my-orgs-title">My orgs</h2>
+        <button class="btn small" type="button" data-close>Close</button>
+      </div>
+      <nav id="my-org-list" aria-label="Open an org"></nav>
+    </div>
+  </dialog>
+  <dialog id="org" class="dialog org" aria-labelledby="org-title">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <h2 class="title" id="org-title">Party</h2>
+        <p class="help org-help">Change your own role. Squad leaders can also set their squad’s roles. Whoever holds the op appoints leaders.</p>
+        <button class="btn small" type="button" data-close>Close</button>
+      </div>
+      <div class="org-body">
+        <section class="org-side" aria-labelledby="org-units-title">
+          <div class="org-op"><label class="legend" for="org-op">Op name</label>
+            <input id="org-op" class="field" type="text" maxlength="40" placeholder="no name" spellcheck="false" autocomplete="off"></div>
+          <div id="org-hand" class="org-hand" hidden>
+            <p id="org-hand-text" class="org-hand-text"></p>
+            <p id="org-hand-who" class="org-hand-who" hidden></p>
+            <p id="org-hand-where" class="org-hand-who" hidden></p>
+            <p id="org-hand-twins" class="org-hand-twins" hidden></p>
+            <button id="org-hand-yes" class="btn small primary" type="button">Hand over</button>
+            <button id="org-hand-no" class="btn small" type="button">Cancel</button>
+            <button id="org-withdraw" class="btn small" type="button">Withdraw</button>
+          </div>
+          <p id="org-commander" class="org-holder"></p>
+          <h3 class="legend" id="org-units-title">Units</h3>
+          <ul id="org-units" class="org-units"></ul>
+        </section>
+        <section class="org-side" aria-labelledby="org-people-title">
+          <h3 class="legend" id="org-people-title">Party members</h3>
+          <div id="party-tools" class="party-tools" hidden>
+            <button id="party-create" class="btn small" type="button" aria-haspopup="dialog" hidden>Create account</button>
+            <button id="party-sign-in" class="btn small" type="button" aria-haspopup="dialog" hidden>Sign in</button>
+            <label for="party-org" class="legend" id="party-label">Invite to org</label>
+            <select class="field select" id="party-org"></select>
+            <a class="btn small" id="party-open" href="#account">Open org</a>
+            <button id="party-pair" class="btn small" type="button" hidden>Share my status</button>
+            <p id="party-pair-note" class="help" hidden></p>
+            <p class="help" id="party-note" role="status"></p>
+            <input id="party-link" class="field" aria-label="Copy this org invite link" readonly hidden>
+          </div>
+          <ul id="org-people" class="org-people"></ul>
+          <p id="org-nobody" class="help" hidden>Nobody is sharing yet. Press INVITE and send the links.</p>
+        </section>
+      </div>
+      <div class="dialog-actions org-foot">
+        <button id="org-end" class="btn danger" type="button" hidden>End the op</button>
+        <!-- The question stands where END THE OP was, and CANCEL, which has the focus, before YES, END IT: Tab leads there -->
+        <div id="org-confirm" class="org-confirm" role="group" aria-labelledby="org-question" hidden>
+          <p id="org-question" class="org-question">End this op for everyone?</p>
+          <button id="org-cancel" class="btn" type="button" aria-describedby="org-question">Cancel</button>
+          <button id="org-really" class="btn danger" type="button">Yes, end it</button>
+        </div>
+        <p id="org-note" class="error"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="debrief" class="dialog debrief" aria-labelledby="debrief-title">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <h2 class="title" id="debrief-title">Debrief</h2>
+        <div class="dialog-actions">
+          <button id="debrief-copy" class="btn small primary" type="button">Copy as text</button>
+          <button class="btn small" type="button" data-close>Close</button>
+        </div>
+      </div>
+      <p id="debrief-since" class="debrief-since"></p>
+      <div class="debrief-body">
+        <section class="debrief-side" aria-labelledby="debrief-people-title">
+          <h3 class="legend" id="debrief-people-title">Casualties</h3>
+          <table id="debrief-table" class="debrief-table">
+            <thead><tr><th scope="col">Callsign</th><th scope="col">Squad</th><th scope="col">Downs</th><th scope="col">Time down</th><th scope="col">Deaths</th><th scope="col">Lowest</th></tr></thead>
+            <tbody id="debrief-rows"></tbody>
+          </table>
+          <p id="debrief-nobody" class="help">Nobody went down.</p>
+        </section>
+        <section class="debrief-side" aria-labelledby="debrief-events-title">
+          <h3 class="legend" id="debrief-events-title">Timeline</h3>
+          <ol id="debrief-events" class="debrief-events"></ol>
+          <p id="debrief-cut" class="help" hidden></p>
+          <p id="debrief-nothing" class="help">Nothing has happened yet.</p>
+        </section>
+      </div>
+      <p class="help">Built from what this screen saw. Open the board before the fight to capture all of it.</p>
+    </div>
+  </dialog>
+
+  <!-- How to join: stands in your panel and in the dialog -->
+  <template id="join-steps">
+    <ol class="joining-steps">
+      <li><span class="step-number">1</span><p>In the game: Options › Comms, FOIP, VR &amp; Head Tracking › Game Telemetry = Yes. Then restart the game.</p></li>
+      <li><span class="step-number">2</span><p>Get VerseTAK and start it once.</p>
+        <a class="btn small" href="https://github.com/Deltawerks/versetak/releases/latest" target="_blank" rel="noopener">Get the program</a></li>
+      <li><span class="step-number">3</span><p>Press SHARE MY STATUS, then Join.</p>
+        <button data-share class="btn small primary" type="button">Share my status</button></li>
+    </ol>
+  </template>
+
+  <dialog id="how" class="dialog" aria-labelledby="how-title">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <h2 class="title" id="how-title">How to join</h2>
+        <button class="btn small" type="button" data-close>Close</button>
+      </div>
+      <div data-steps></div>
+    </div>
+  </dialog>
+
+  <dialog id="waiting" class="dialog" aria-labelledby="waiting-title">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <h2 class="waiting-title" id="waiting-title"><span class="waiting-pips pips" id="waiting-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="waiting-title-text">Waiting for VerseTAK on this PC…</span></h2>
+      <p id="waiting-first">First time? Game Telemetry must be on in the game (then restart the game), and VerseTAK must be running.</p>
+      <p id="waiting-help" class="help">Your browser asks to open VerseTAK: allow it. Then VerseTAK asks to join: press Join.</p>
+      <div id="waiting-again" class="waiting-again">
+        <p>If your browser did not ask, press this.</p>
+        <a id="waiting-open" class="btn" href="#" target="_blank" rel="noopener">Open VerseTAK</a>
+      </div>
+      <div id="waiting-late" class="waiting-late">
+        <p id="waiting-late-text">Nothing happened? VerseTAK is not running yet. Start versetak.exe (look for the V by the clock), then press SHARE MY STATUS again.</p>
+        <a class="btn" href="https://github.com/Deltawerks/versetak/releases/latest" target="_blank" rel="noopener">Get the program</a>
+      </div>
+      <p id="waiting-note" class="waiting-note" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="pick" class="dialog" aria-labelledby="pick-title">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <h2 class="title" id="pick-title">Pick your squad</h2>
+        <button class="btn small" type="button" data-close>Later</button>
+      </div>
+      <div id="pick-groups" class="pick-groups"></div>
+    </div>
+  </dialog>
+
+  <dialog id="person" class="dialog person" aria-labelledby="person-name">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <div class="person-who">
+          <h2 id="person-name" class="person-name"></h2>
+          <span id="person-you" class="you-tag">You</span>
+        </div>
+        <button class="btn small" type="button" data-close>Close</button>
+      </div>
+      <p id="person-gone" class="person-gone" role="status" hidden></p>
+      <div id="person-duty" class="person-duty">
+        <span id="person-stars" class="person-stars"></span>
+        <span id="person-lead" class="person-lead"></span>
+        <button id="person-role" class="role" type="button"></button>
+        <span id="person-squad" class="person-squad"></span>
+        <button id="person-show" class="person-show" type="button">Show squad</button>
+      </div>
+      <div id="person-columns" class="person-columns">
+        <div id="person-left" class="person-column">
+          <section id="person-state" class="person-state" aria-label="State"></section>
+          <section id="person-body-part" class="person-part"></section>
+          <section id="person-injuries-part" class="person-part"></section>
+          <section id="person-around-part" class="person-part"></section>
+        </div>
+        <div id="person-right" class="person-column">
+          <section id="person-where-part" class="person-part"></section>
+          <section id="person-mission-part" class="person-part"></section>
+          <section id="person-ship-part" class="person-part"></section>
+          <section id="person-program-part" class="person-part"></section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="role" class="dialog" aria-labelledby="role-title role-who">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <div class="role-top">
+          <h2 class="title" id="role-title">Role</h2>
+          <p id="role-who" class="role-who"></p>
+        </div>
+        <button class="btn small" type="button" data-close>Close</button>
+      </div>
+      <button id="role-lead" class="btn role-lead" type="button"><span id="role-lead-icon" class="icon-slot"></span><span id="role-lead-text" class="role-label"></span></button>
+      <p id="role-lead-note" class="help" hidden></p>
+      <div id="role-grid" class="role-grid"></div>
+    </div>
+  </dialog>
+
+  <dialog id="switch" class="dialog" aria-labelledby="switch-text">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <h2 class="waiting-title" id="switch-text"></h2>
+      <div class="dialog-actions">
+        <button id="switch-yes" class="btn" type="button">Switch</button>
+        <button class="btn" type="button" data-close>Stay as I am</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="settings" class="dialog" aria-labelledby="settings-title">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <h2 class="title" id="settings-title">Settings</h2>
+        <button class="btn small" type="button" data-close>Close</button>
+      </div>
+
+      <fieldset>
+        <legend class="legend">Theme · Board &amp; overlay</legend>
+        <p class="help">Your overlay takes its theme from the board you pressed SHARE MY STATUS on.</p>
+        <div class="choices theme-choices">
+          <label class="btn"><input class="visually-hidden" type="radio" name="theme" value="signal"><i aria-hidden="true"></i>Signal</label>
+          <label class="btn"><input class="visually-hidden" type="radio" name="theme" value="ice"><i aria-hidden="true"></i>Ice</label>
+          <label class="btn"><input class="visually-hidden" type="radio" name="theme" value="night"><i aria-hidden="true"></i>Night</label>
+          <label class="btn"><input class="visually-hidden" type="radio" name="theme" value="nova"><i aria-hidden="true"></i>Nova</label>
+          <label class="btn"><input class="visually-hidden" type="radio" name="theme" value="ember"><i aria-hidden="true"></i>Ember</label>
+        </div>
+        <label class="check"><input id="overlay-self" type="checkbox">Show myself in overlay</label>
+        <p class="help">Works on the board you pressed SHARE MY STATUS on.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend class="legend">Squad layout</legend>
+        <div class="choices">
+          <label class="btn"><input class="visually-hidden" type="radio" name="layout" value="board">Board</label>
+          <label class="btn"><input class="visually-hidden" type="radio" name="layout" value="vitals">Vitals</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="legend">My low-health alert</legend>
+        <div class="setting">
+          <label class="check"><input id="alert-on" type="checkbox">Say it when my health is</label>
+          <label class="below">below <input id="alert-below" class="field" type="number" min="5" max="95" step="1" inputmode="numeric"> %</label>
+          <button id="alert-test" class="btn small" type="button">Test</button>
+        </div>
+        <p id="alert-note" class="error" role="status"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend class="legend">Squad alert tones</legend>
+        <div class="setting">
+          <label class="check"><input id="tones-on" type="checkbox">Low-health beep and shuffled DOWN sounds</label>
+          <button id="down-test" class="btn small" type="button">Test down</button>
+        </div>
+        <p id="down-note" class="error" role="status"></p>
+      </fieldset>
+
+      <div class="dialog-actions">
+        <button id="about-open" class="btn small" type="button" aria-haspopup="dialog">About</button>
+        <a class="quiet home-link" href="#" data-home>Home page: start or open another op</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="about" class="dialog" aria-labelledby="about-title">
+    <div class="frame dialog-panel">
+      <p class="visually-hidden announce" aria-live="polite"></p>
+      <span class="edge"></span>
+      <div class="dialog-top">
+        <h2 class="title" id="about-title">About <span data-app-name>VerseTAK</span></h2>
+        <button class="btn small" type="button" data-close>Close</button>
+      </div>
+      <p>Each member's program shares, while it is sharing: callsign; state (up, low, critical, down, dead) and when it last changed; health, blood oxygen and heart rate; body temperature, radiation, food, water and intoxication level; injuries, with the body part, how bad they are and when they happened; place names, server shard and whether you are in an armistice zone; the temperature, air, gravity and pressure around you; on foot, EVA or seated, the crew seat, the seat's name and what you operate from it (such as a turret or a mining laser); ship channel (the ship's model and its owner's name); vehicle type; the contract you track (title, giver, objective, progress, deadline, and the game's id for it); and the contract you last quit or failed, also one from before you joined (its title, when, and which of the two).</p>
+      <p>When you fly or drive: the vehicle's name, hull, shields and their faces, fuel, countermeasures, warning lights, mode, whether it has landed, and quantum travel (state, destination, arrival time). From the ship's pilot, near the ground, with the gear out and after landing, also height above the ground, speed, climb or descent, gear and doors.</p>
+      <p>With them go the program's version; whether the game is running and, when it is not connected, why; whether the game is at its menu or loading; which install of the game it reads (LIVE, PTU, HOTFIX); which link you joined by; and an id that VerseTAK made for you, the same from op to op, with a mark while that id is new. Only if you turned on the game's Debug Info setting: the server's frame rate and your ping. Your board also saves in the op which row is yours, with an id for your browser (your account's id if you are signed in), your colour theme and overlay setting. Anyone with the op's link can see all of this.</p>
+      <p>Never shared: money, crime stat, inventory, map coordinates, anything else about other players, your files. Sharing starts when you join an op and stops when you leave it or quit the program.</p>
+      <p>Closing this page does not stop anything. To stop sharing press STOP SHARING on your gaming PC, or right-click the V by the clock › Leave op. On a phone or another PC the button cannot stop it. Whoever holds the op ends it with END OP.</p>
+      <p>The list of your ops on the home page is kept in this browser only. So is the debrief of an op you had open, with the callsigns in it, so that a new tab goes on where the last one was. It goes the next time you open the site once it is a day old, and at once when you take the op off your list or sign out, unless its board is still open in another tab. A tab that had the board open can keep its own copy until you close the tab.</p>
+      <p>The hub is a Google Firebase database. Whoever runs the hub can read everything on it, your live status included. They also have a usage log: your callsign and your VerseTAK id, the op, when and for how long, the program's version and how much data it took. Every open board or overlay is logged too, also when you only watch, and with your account if you are signed in. Other players cannot read the log. Lines older than about 30 days are deleted.</p>
+      <p>An account is optional. It keeps your sign-in, your callsign, the orgs you are in, and one line for each op you shared your status in from a browser where you were signed in. No other player sees those lines; whoever runs the hub can see all that an account keeps. When an op is run for an org, the org keeps a record of it, written by the board of the owner or officer who holds the op: everyone that board saw in the op is listed, with or without an account. That record keeps the op's name and size, when it was, the last owner or officer who held it, and each player's callsign, the id VerseTAK made for them (the same from op to op), unit, role, what they led and for how long, and which member of the org they are, if any. Every member of the org can read the records of all its ops. Of the game, an account keeps only your callsign. An org's record of an op also keeps, from its debrief, how often each player went down, died and came back up, how long they were down, and each squad's contracts, by the title the game gives them, with how far each one got and whether it was quit or failed. Neither keeps health numbers, where you were or what you flew, but the title of a contract in an org's record can name a place. You can delete your account from your profile at any time, unless you own an org: hand it over or delete it first. After that, an org still keeps its records of the ops you were in, and your callsign on its removed list if you were removed.</p>
+      <p>VerseTAK is made by DeltaWerks LLC, who also run the hub. VerseTAK was built with the help of AI coding tools.</p>
+      <p><span data-app-name>VerseTAK</span> is an independent fan project, neither endorsed nor supported by RSI or Cloud Imperium Games.</p>
+      <p>VerseTAK is not affiliated with the TAK Product Center or any TAK product.</p>
+      <p><a href="https://github.com/Deltawerks/versetak/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a> · <a href="https://github.com/Deltawerks/versetak/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">Third-party notices</a></p>
+      <a class="quiet home-link" href="#" data-home>Home page: start or open another op</a>
+    </div>
+  </dialog>
+
+  <p id="toast" class="toast" popover="manual"></p>
+  <p id="announce" class="visually-hidden announce" aria-live="polite"></p>
+</body>
+</html>

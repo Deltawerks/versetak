@@ -1,0 +1,54 @@
+{
+  "database": {
+    "rules": "database.rules.json"
+  },
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "VerseTAK",
+        "supportEmail": "contact@deltawerks.com",
+        "authorizedRedirectUris": [
+          "https://versetak-app.firebaseapp.com/__/auth/handler",
+          "https://versetak-app.web.app/__/auth/handler"
+        ]
+      }
+    }
+  },
+  "hosting": {
+    "site": "versetak-app",
+    "public": "web-build",
+    "predeploy": ["pwsh -NoProfile -File tools/Build-Site.ps1 -RequireConfig"],
+    "ignore": ["**/.*"],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          { "key": "X-Frame-Options", "value": "DENY" },
+          { "key": "Referrer-Policy", "value": "no-referrer" },
+          { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+          { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
+          { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'none'; script-src 'self' https://www.gstatic.com https://apis.google.com https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; frame-src https://versetak-app.firebaseapp.com https://*.firebaseio.com https://*.firebasedatabase.app versetak:; base-uri 'none'; form-action 'self'; object-src 'none'; frame-ancestors 'none'" }
+        ]
+      },
+      {
+        "source": "/@(index|how|start|faq).html",
+        "headers": [
+          { "key": "X-Frame-Options", "value": "DENY" },
+          { "key": "Referrer-Policy", "value": "no-referrer" },
+          { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+          { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
+          { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'none'; script-src 'self' https://www.gstatic.com https://apis.google.com https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; frame-src https://versetak-app.firebaseapp.com https://*.firebaseio.com https://*.firebasedatabase.app versetak:; base-uri 'none'; form-action 'self'; object-src 'none'; frame-ancestors 'none'" }
+        ]
+      }
+    ]
+  }
+}

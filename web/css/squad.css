@@ -1,0 +1,667 @@
+/* The squad view: the mission strip, your panel, the squad window with its blocks and rows, the ride bar. */
+
+/* ---- levels: a member's level sets these, and every part below draws with them ---- */
+
+.row, .vitals-row, .own, .member, .own-chip, .person, .overlay-line {
+  --fg: var(--text);
+  --fg-muted: var(--text-muted);
+  --accent: var(--cyan);
+  --trace: var(--cyan);
+  --cell-line: var(--line-dim);
+  --state: var(--good);
+  --state-dim: var(--good-dim);
+  --state-glow: var(--good-glow);
+  --on-state: var(--on-status);
+}
+[data-level="low"] { --state: var(--warn); --state-dim: var(--warn-dim); --state-glow: var(--warn-glow); }
+[data-level="critical"] { --state: var(--crit); --state-dim: var(--crit-dim); --state-glow: var(--crit-glow); }
+[data-level="unknown"] { --state: var(--cyan); --state-dim: var(--cyan-dim); --state-glow: var(--cyan-glow); }
+[data-level="dead"] {
+  --state: var(--crit); --state-dim: var(--crit-dim); --state-glow: transparent;
+  --fg: var(--crit); --fg-muted: var(--crit); --accent: var(--crit);
+}
+[data-level="offline"], [data-level="notingame"] {
+  --state: var(--away); --state-dim: var(--line-dim); --state-glow: transparent;
+  --fg: var(--away); --fg-muted: var(--away); --accent: var(--away);
+}
+[data-level="down"] {
+  --state: var(--on-status); --state-dim: var(--on-status-dim); --state-glow: transparent; --on-state: var(--crit);
+  --fg: var(--on-status); --fg-muted: var(--on-status); --accent: var(--on-status); --trace: var(--on-status); --cell-line: var(--on-status-dim);
+}
+[data-level="down"] :focus-visible { outline-color: var(--on-status); }
+[data-level="down"] .btn { --ring: var(--on-status); color: var(--on-status); }
+[data-level="down"] .btn:is(:hover, :focus-visible) { --fill: var(--on-status-tint); }
+:is(.row, .vitals-row, .person-state)[data-level="down"], .own[data-level="down"]::before { background: var(--crit); animation: pulse 2.4s ease-in-out infinite alternate; }
+@keyframes pulse { to { background-color: var(--crit-pulse); } }
+
+:is(.row, .vitals-row):is([data-level="dead"], [data-level="offline"], [data-level="notingame"]) > *,
+.own:is([data-level="dead"], [data-level="offline"], [data-level="notingame"]) .own-grid { opacity: .75; }
+
+/* ---- small parts, for any view (views/parts.js) ---- */
+
+/* A tag: a small notched label. Calm by default; a tone or a kind gives it another colour. */
+.mark {
+  --cut: .3125rem;
+  --tone: var(--text-muted);
+  --rim: var(--line-dim);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 1.375rem;
+  padding: 0 .5rem;
+  background: var(--rim);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  color: var(--tone);
+  font: 700 .9375rem/1 var(--font-label);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* The inside, one line smaller all round: what is left of the background is the outline. */
+.mark::before {
+  content: "";
+  position: absolute;
+  inset: var(--hair);
+  z-index: -1;
+  background: linear-gradient(var(--fill, transparent), var(--fill, transparent)), var(--bg);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+.mark[data-tone="warn"] { --tone: var(--warn); --rim: var(--warn); --fill: var(--warn-tint); }
+.mark[data-tone="bad"] { --tone: var(--on-status); --rim: var(--crit); --fill: var(--crit); }
+/* What someone operates: not a status, so it has the colour of plain words that matter. */
+.activity { --tone: var(--accent); }
+[data-level="down"] .activity { --rim: var(--on-status); --fill: var(--crit); }
+.marks { display: flex; flex-wrap: wrap; align-items: center; gap: .3125rem .375rem; }
+
+.ready { justify-content: center; }
+.ready:is([data-kind="SPOOLING"], [data-kind="QUANTUM"]) { --tone: var(--cyan); --rim: var(--cyan-dim); }
+.ready[data-kind="SPLIT"] { --tone: var(--warn); --rim: var(--warn); }
+
+/* Any number of cells. */
+.hp, .step-pips { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+
+/* A count, who is nearly in it and who is missing from it: ON IT 7/8, ABOARD 4/6 AT THE SHIP 1. */
+.tally { display: flex; align-items: baseline; gap: .125rem .75rem; min-width: 0; }
+.tally-count { flex: none; color: var(--text); font: 700 1.125rem/1.2 var(--font-display); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.tally-missing { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-weight: 500; letter-spacing: .03em; text-transform: uppercase; }
+.tally-at { flex: none; color: var(--cyan-soft); font-weight: 700; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.tally-at:empty, .tally-missing:empty, .tally-away:empty { display: none; }
+.tally-away { flex: none; margin-left: -.375rem; color: var(--away); font-weight: 500; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.tally-missing:empty + .tally-away { margin-left: 0; }
+.tally-missing.complete { color: var(--good); font-weight: 700; text-shadow: 0 0 .5625rem var(--good-glow); }
+
+/* ---- mission strip ---- */
+
+.mission-contract { display: flex; align-items: baseline; gap: .75rem; min-width: 0; }
+.mission-name, .mission-giver, .mission-objective { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mission-name { color: var(--text); font-size: 1.25rem; font-weight: 700; }
+.mission-giver { color: var(--text-muted); letter-spacing: .02em; }
+.mission-objective { color: var(--text); font-size: 1.125rem; font-weight: 500; }
+.mission-progress { flex: none; color: var(--cyan); font: 700 1.125rem/1.2 var(--font-display); }
+.step-pips { --pip: var(--cyan); --pip-dim: var(--cyan-dim); grid-auto-columns: .75rem; height: 1.125rem; }
+.step-pips:empty { display: none; }
+.mission-time { flex: none; min-width: 2.9em; color: var(--text); font-size: 1.25rem; font-weight: 700; text-align: right; text-transform: uppercase; }
+.mission-time.late { color: var(--warn); text-shadow: 0 0 .5625rem var(--warn-glow); }
+.mission-giver:empty { display: none; }
+/* Blue before the dimming, so that it never reads as grey. */
+.strip.idle > :not(.edge) { opacity: .75; }
+.strip.idle :is(.title, .mission-name) { color: var(--away); font-weight: 500; text-shadow: none; }
+
+/* ---- parts shared by your panel and the rows ---- */
+
+/* The profile square. Its outline is the member's level. */
+.avatar { --notch: .5rem; --stroke: max(1px, .125rem); --ring: var(--state); position: relative; flex: none; width: 3.5rem; height: 3.5rem; color: var(--fg-muted); }
+.avatar .icon-slot { display: grid; place-items: end center; width: 100%; height: 100%; }
+.avatar svg { width: 86%; height: 86%; }
+
+.callsign { display: flex; align-items: center; gap: .375rem; min-width: 0; }
+/* Whoever leads: a mark beside the callsign, in the colour of the row's other icons, never a status. */
+.lead-star { display: inline-flex; flex: none; color: var(--fg-muted); }
+.lead-star svg { display: block; width: 1.125rem; height: 1.125rem; }
+/* Several stand closer, so that they leave room for the name. */
+.lead-star svg:not(:only-child) { width: .875rem; height: .875rem; }
+.handle { min-width: 0; overflow: hidden; color: var(--fg); font: 700 1.125rem/1.2 var(--font-display); letter-spacing: .01em; }
+.tag { color: var(--state); font: 700 1.0625rem/1.15 var(--font-display); letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 0 .5625rem var(--state-glow); }
+.pct { flex: none; width: 3.15em; text-align: right; white-space: nowrap; color: var(--state); font: 800 1.75rem/1 var(--font-display); text-shadow: 0 0 .5625rem var(--state-glow); }
+.role { display: flex; align-items: center; gap: .625rem; padding: 0; color: var(--fg-muted); text-align: left; }
+.role:disabled { cursor: default; opacity: 1; }
+.role:enabled:is(:hover, :focus-visible) { background: var(--cyan-tint); color: var(--cyan-soft); }
+[data-level="down"] .role:enabled:is(:hover, :focus-visible) { background: var(--on-status-tint); color: var(--on-status); }
+.role-label { font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
+
+.clock { color: var(--state); white-space: nowrap; font: 700 .9375rem/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.clock-time { display: inline-block; margin-left: .1em; font-size: 2.125rem; font-weight: 800; letter-spacing: 0; }
+.clock-time i { display: inline-block; width: .85em; font-style: normal; text-align: center; }
+.clock-time .colon { width: .35em; }
+
+.pulse .icon-slot { width: 1.25rem; height: 1.25rem; color: var(--accent); }
+.hr { flex: none; width: 2.5em; text-align: right; color: var(--fg); font: 700 1.125rem/1 var(--font-display); }
+.trace { display: block; flex: 1; width: 0; min-width: 0; height: 2.25rem; overflow: visible; }
+.trace polyline { fill: none; stroke: var(--trace); stroke-width: max(1px, .125rem); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+.where-main { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-muted); }
+.where-main:empty, .where-main:has(> span):not(:has(> span:not(:empty))) { display: none; }
+.where-kind { color: var(--accent); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.where-kind.elsewhere { color: var(--fg); }
+.where-second { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-muted); font-size: .9375rem; line-height: 1.2; letter-spacing: .02em; }
+.where-second:empty { display: none; }
+
+/* Oxygen under the health bar: thin, so that health stays the first thing seen. */
+.air { --tone: var(--accent); --pip-dim: var(--cyan-dim); display: flex; align-items: center; gap: .5rem; min-width: 0; color: var(--tone); font: 700 .875rem/1 var(--font-display); }
+.air .pips { --pip: var(--tone); flex: 1; min-width: 0; height: .5rem; }
+.air-value { flex: none; width: 3.4em; text-align: right; }
+.air[data-tone="warn"] { --tone: var(--warn); --pip-dim: var(--warn-dim); }
+.air[data-tone="bad"] { --tone: var(--crit); --pip-dim: var(--crit-dim); }
+/* Blue, not the red of the level: that would say that the oxygen is bad. */
+[data-level="dead"] .air, .air.none { --tone: var(--away); --pip-dim: var(--line-dim); }
+[data-level="down"] .air { --tone: var(--on-status); --pip-dim: var(--on-status-dim); }
+.air.none { opacity: .55; }
+
+/* A callsign is a button that looks like the text it is. */
+.name { padding: 0; text-align: left; }
+.name:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+/* ---- your panel ---- */
+
+.own { --notch: 1.375rem; }
+.own::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+/* The gold ring is masked down to its four corners. */
+.brackets::before {
+  --ring: var(--gold);
+  --stroke: max(2px, .1875rem);
+  --arm: 2.875rem;
+  --dot: linear-gradient(var(--bg), var(--bg));
+  mask: var(--dot) 0 0, var(--dot) 100% 0, var(--dot) 0 100%, var(--dot) 100% 100%;
+  mask-size: var(--arm) var(--arm);
+  mask-repeat: no-repeat;
+}
+.own-grid { display: grid; }
+.identity { grid-area: id; display: flex; align-items: center; gap: 1.25rem; min-width: 0; }
+.own .avatar { --notch: .875rem; width: 6.5rem; height: 6.5rem; }
+.names { min-width: 0; }
+.own-heading { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.own-quantum { color: var(--accent); font: 700 1rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.you-tag {
+  display: inline-block;
+  padding: .1875rem 1.25rem .1875rem .625rem;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  clip-path: polygon(0 0, calc(100% - .6875rem) 0, 100% 50%, calc(100% - .6875rem) 100%, 0 100%);
+  color: var(--on-status);
+  font: 800 .875rem/1.2 var(--font-display);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.own .handle { display: block; max-width: 100%; font-size: 2.375rem; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
+.duty { display: flex; align-items: center; gap: .75rem; }
+.seat { --tone: var(--fg-muted); }
+.lead { gap: .3125rem; }
+.lead .icon-slot { width: .9375rem; height: .9375rem; }
+[data-level="down"] .seat { --rim: var(--on-status); --fill: var(--crit); }
+.own .role { min-height: 2rem; margin-left: -.375rem; padding: 0 .375rem; font-size: 1.125rem; }
+
+.vitals { grid-area: vitals; display: grid; align-content: center; align-items: center; min-width: 0; }
+.own .tag { grid-area: tag; align-self: stretch; display: grid; place-items: center; padding: .5rem .375rem; background: var(--state); color: var(--on-state); font-size: 1.25rem; text-align: center; text-shadow: none; }
+.own .pct { grid-area: pct; width: 3em; font-size: 4.625rem; }
+.own .hp { grid-area: pips; }
+.under { container: under / inline-size; grid-area: under; display: flex; gap: .375rem 1.25rem; min-width: 0; }
+.gauges { flex: 1; display: flex; gap: .5rem 1.5rem; min-width: 0; }
+.gauge { flex: 1; display: flex; align-items: center; gap: .625rem; min-width: 0; color: var(--accent); font: 700 1.0625rem/1 var(--font-display); }
+.gauge .pips { --pip: var(--accent); --pip-dim: var(--cyan-dim); flex: 1; min-width: 0; height: .875rem; }
+[data-level="down"] .gauge .pips { --pip-dim: var(--on-status-dim); }
+[data-level="dead"] .gauge .pips { --pip-dim: var(--crit-dim); }
+.gauge-value { flex: none; width: 3.4em; text-align: right; }
+.label + .gauge-value { width: 2.2em; }
+
+.own[data-level="down"] .under { flex-direction: column-reverse; }
+/* The red plate stops short of the outline, so the gold stays on black. */
+.own[data-level="down"]::before { inset: .4375rem; }
+.own[data-level="down"] .you-tag { background: var(--on-status); color: var(--gold-bright); }
+
+.marks-line { grid-area: marks; display: flex; align-items: center; gap: .375rem; min-width: 0; }
+.marks-line .marks { min-width: 0; }
+.marks-more { flex: none; color: var(--fg-muted); font-weight: 700; }
+.marks-more:empty { display: none; }
+
+/* Your body in numbers, two rows of them; the colours are those of the VITALS layout. */
+.readout { grid-area: readout; align-self: center; display: grid; grid-template-columns: repeat(var(--columns, 1), 5.25rem); gap: .375rem; }
+.readout-cell { display: grid; align-content: center; justify-items: end; gap: .3125rem; height: 3.125rem; padding: 0 .4375rem; border: var(--hair) solid var(--cell-line); }
+.readout-cell .vital-label { color: var(--accent); font: 500 .8125rem/1 var(--font-label); letter-spacing: .04em; white-space: nowrap; }
+.readout-cell .vital-value { font-size: 1.25rem; }
+.readout-cell::after { --size: .5rem; }
+
+.here { grid-area: here; align-self: center; min-width: 0; }
+.here-first { display: flex; align-items: center; gap: .625rem; min-width: 0; color: var(--accent); }
+.here-first .icon-slot { width: 1.875rem; height: 1.875rem; }
+/* The ship has the first line to itself; its owner is short enough for the chip beside it. */
+.here-second { display: flex; align-items: center; gap: .625rem; min-width: 0; }
+.here-second .where-second { min-width: 0; }
+.own .where-main { min-width: 0; color: var(--fg); font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: .03em; }
+.own .where-second { margin-top: .25rem; font-size: 1.125rem; }
+.own .where-second.owner { font-size: 1rem; }
+.own .where-main, .own .where-second { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
+.own :is(.where-main, .where-second):empty { display: none; }
+.owner { text-transform: uppercase; }
+.surroundings { margin-top: .25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-muted); font-size: 1.0625rem; font-weight: 700; line-height: 1.2; }
+.surroundings > [data-tone="warn"] { color: var(--warn); }
+.surroundings > * + *::before { content: " · "; color: var(--fg-muted); }
+[data-level="down"] .surroundings > [data-tone="warn"] { color: var(--on-status); }
+/* With a third line the two above it have one each, so that the panel keeps its height. */
+.own .here:has(.surroundings:not([hidden])) :is(.where-main, .where-second) { -webkit-line-clamp: 1; }
+/* Nothing comes from your game: why, or what to do, stands over the numbers, which keep their room, so that the panel keeps its height. */
+.advice { color: var(--text); font-weight: 500; line-height: 1.3; }
+.advice:empty { display: none; }
+.advised :is(.pct, .hp, .under, .marks-line) { visibility: hidden; }
+.own .own-grid.advised { opacity: 1; }
+.advised :is(.identity, .tag, .here) { opacity: .75; }
+/* Nobody is marked as you yet: how to join. */
+.joining { position: relative; display: grid; }
+.joining-notice { color: var(--text); font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+.joining-notice:empty { display: none; }
+.joining-steps { display: grid; gap: 1rem; }
+.joining-steps li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: start; gap: .5rem; min-width: 0; font-size: 1.125rem; line-height: 1.3; }
+.joining-steps .btn { grid-column: 2; justify-self: start; }
+.joining-foot { display: flex; align-items: center; color: var(--text-muted); }
+.joining-foot p:empty { display: none; }
+.own .claim { grid-area: claim; justify-self: end; }
+/* In the line of NOT YOU?, which is always there. */
+.own .offer { grid-area: claim; justify-self: start; max-width: calc(100% - 7.5rem); overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- squad window ---- */
+
+.squad-head { color: var(--cyan); font: 500 .875rem/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; text-shadow: 0 0 .5625rem var(--cyan-glow); }
+.squad-bar { display: flex; align-items: center; gap: .25rem .875rem; width: 100%; min-height: var(--bar-height); padding: .375rem 1.125rem; background: var(--bg); color: var(--cyan); font: 700 1.0625rem/1.2 var(--font-display); letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+.squad-bar:is(:hover, :focus-visible) { color: var(--cyan-soft); }
+.squad-bar:focus-visible, :is(.row, .vitals-row) :focus-visible, .squads:focus-visible { outline-offset: calc(max(2px, .1875rem) * -1); }
+.squad-bar .icon-slot { width: 1.25rem; height: 1.25rem; }
+.squad-bar[aria-expanded="false"] .chevron { transform: rotate(-90deg); }
+.squad-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.squad-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: 500 1.0625rem/1.2 var(--font-label); letter-spacing: .06em; }
+.squad-title:empty { display: none; }
+.squad-count { flex: none; color: var(--text); letter-spacing: .04em; }
+.squad-down { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--crit); font: 700 1.0625rem/1.2 var(--font-label); letter-spacing: .05em; text-shadow: 0 0 .5625rem var(--crit-glow); }
+.squad-down:empty { display: none; }
+.squad-bar :is(.ready, .alert) { margin-left: auto; }
+.squad-bar .alert:not([hidden]) + .ready { margin-left: 0; }
+.squad-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: 500 1.0625rem/1.2 var(--font-label); letter-spacing: .05em; }
+.squad-summary:empty { display: none; }
+
+/* Hidden words inside a row stay inside it, so they cannot stretch the page. */
+:is(.row, .vitals-row) { position: relative; display: grid; border-top: var(--hair) solid var(--line-dim); }
+.meter { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .375rem; }
+.health-track { display: flex; align-items: center; gap: .75rem; }
+.health-track .hp { flex: 1; min-width: 0; }
+.health-track:has(.hp[hidden])::before, .health-track:has(.hp[hidden])::after {
+  content: "";
+  flex: 1;
+  border-top: var(--hair) solid var(--state-dim);
+}
+.health-track .clock { display: flex; align-items: center; gap: .5rem; font-size: 1.125rem; }
+.health-track .clock-time { margin: 0; font-size: 1.75rem; }
+.row:is([data-level="dead"], [data-level="down"]) .tag { font-size: 1.375rem; font-weight: 800; }
+.where { color: var(--fg-muted); }
+.where-lines { flex: 1; min-width: 0; }
+/* The chip stands right after the words. */
+.where-lines:has(+ .activity:not([hidden])) { flex: 0 1 auto; }
+.where .claim { flex: none; margin-left: auto; }
+.where-station { min-width: 0; line-height: 1.2; }
+.station-duty { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.station-name { color: var(--fg); font-size: .9375rem; }
+
+/* ---- the VITALS layout ---- */
+
+.squad-panel:not([data-layout="vitals"]) .for-vitals, .squad-panel[data-layout="vitals"] .for-board { display: none; }
+
+.vitals-row .you-tag { flex: none; font-size: .75rem; }
+.vitals-row .role-label, .vitals-row .clock-label { display: none; }
+.vitals-row .clock-time { margin: 0; font-size: 1.375rem; }
+/* Loud only when something is wrong: a colour of its own, and a filled corner for whoever cannot tell the colours apart. */
+.vital { position: relative; color: var(--fg); }
+.vital-value { font: 700 1.625rem/1 var(--font-display); }
+.vital[data-tone="warn"] { --tone: var(--warn); --tone-glow: var(--warn-glow); }
+.vital[data-tone="bad"] { --tone: var(--crit); --tone-glow: var(--crit-glow); }
+[data-level="down"] .vital { --tone: var(--on-status); --tone-glow: transparent; }
+/* What is dimmed below is plain blue first: the text colours turn grey. */
+[data-level="dead"] .vital, .vital.none { color: var(--away); }
+[data-level="down"] .vital.none { color: var(--on-status); }
+.vital:is([data-tone="warn"], [data-tone="bad"]) { color: var(--tone); text-shadow: 0 0 .5625rem var(--tone-glow); }
+.vital:is([data-tone="warn"], [data-tone="bad"])::after { content: ""; position: absolute; top: 0; right: 0; width: var(--size, .75rem); height: var(--size, .75rem); background: var(--tone); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+/* On a desktop the numbers have no box of their own to dim. */
+.vitals-row:is([data-level="dead"], [data-level="offline"], [data-level="notingame"]) .numbers { opacity: 1; }
+.vitals-row:is([data-level="dead"], [data-level="offline"], [data-level="notingame"]) .vital { opacity: .75; }
+.vital.none .vital-value { opacity: .55; }
+
+/* ---- ride bar ---- */
+
+.vehicle-line { display: flex; }
+.ride-drop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .375rem 1.25rem;
+  padding: .5rem 0;
+  border-top: var(--hair) solid var(--line-dim);
+  color: var(--text);
+  font: 700 1.125rem/1.2 var(--font-label);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.ride-drop .title { font-size: 1rem; color: var(--cyan); }
+.ride-drop > span:empty { display: none; }
+.ride-drop > span { white-space: nowrap; }
+.ride-drop [data-tone="warn"] { color: var(--warn); }
+#drop-landed { --tone: var(--good); --rim: var(--good-dim); }
+.vehicle-line > :empty { display: none; }
+.vehicle-ship { display: flex; align-items: center; gap: .625rem; min-width: 0; }
+.vehicle-ship .icon-slot { color: var(--cyan); }
+.vehicle-model { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-size: 1.375rem; font-weight: 700; }
+.vehicle-owner { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); letter-spacing: .04em; text-transform: uppercase; }
+.vehicle-owner:empty { display: none; }
+.ride-part { color: var(--text); font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
+.ride-label { color: var(--cyan); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.ride-name { overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+.ride-name:empty { display: none; }
+/* Wide enough for 100%, so that a hit does not move what stands after it. */
+.ride-number { display: inline-block; min-width: 2.35em; }
+[data-tone="warn"] .ride-number { color: var(--warn); text-shadow: 0 0 .5625rem var(--warn-glow); }
+[data-tone="bad"] .ride-number { color: var(--crit); text-shadow: 0 0 .5625rem var(--crit-glow); }
+.ride-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; min-width: 0; }
+/* They pulse like the row of someone who is down. */
+.mark.urgent::before { background: var(--crit); animation: pulse 1.1s ease-in-out infinite alternate; }
+/* The faces stand around the ship as seen from above. */
+.faces { display: inline-grid; grid-template: ".     front ." .3125rem "left  .     right" 1.125rem ".     back  ." .3125rem / .3125rem 1.125rem .3125rem; gap: .1875rem; margin-left: .5rem; vertical-align: middle; }
+.face { background: linear-gradient(var(--to, to right), var(--text) var(--fill), var(--line-dim) var(--fill)); }
+.face.front { grid-area: front; }
+.face.back { grid-area: back; }
+.face.left { --to: to top; grid-area: left; }
+.face.right { --to: to top; grid-area: right; }
+.ride-fuel { display: flex; gap: .75rem; }
+.ride-quantum .ride-name { text-transform: none; }
+.ride-away { color: var(--away); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+
+/* ==== SHELL ==== */
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .own { min-height: 9.25rem; display: grid; align-items: center; }
+  /* The bar takes what the rest leaves: your name, the readout with as many columns as it has, and where you are. */
+  .own-grid { grid-template: "id vitals readout here" 1fr "id vitals readout claim" auto / fit-content(31rem) minmax(0, 1fr) auto 17.5rem; gap: .25rem 1.75rem; min-height: 9.25rem; padding: 1.125rem 1.5rem; }
+  /* One line, so that a long name cannot make the panel taller. */
+  .own .where-second.owner { -webkit-line-clamp: 1; }
+  .own .here:has(.surroundings:not([hidden])) .here-first .icon-slot { width: 1.5rem; height: 1.5rem; }
+  .own .here:has(.surroundings:not([hidden])) :is(.where-second, .surroundings) { margin-top: .125rem; }
+  .joining { grid-template: auto auto / auto minmax(0, 1fr); align-content: center; gap: .625rem 1.75rem; min-height: 9.25rem; padding: 1.75rem 1.75rem .5rem; }
+  .joining-title { grid-row: 1 / -1; align-self: center; width: min-content; font-size: 1.625rem; }
+  /* In the free room over the steps, so that they stay where they are when it comes and goes. */
+  .joining-notice { position: absolute; top: .6875rem; left: 8.5rem; }
+  .joining .joining-steps { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+  .joining .joining-steps li { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .875rem; font-size: 1.25rem; }
+  .joining .joining-steps .btn { grid-column: auto; }
+  .joining-foot { gap: 1.25rem; font-size: 1.125rem; }
+  .advice { grid-area: 1 / 2 / -1 / -1; align-self: center; font-size: 1.375rem; }
+  /* The line for the marks is kept free when there are none, so that nothing moves when one appears. */
+  .vitals { grid-template: "tag pct pips" auto "tag pct under" auto "tag pct marks" 1.375rem / 8.5rem auto minmax(0, 1fr); gap: .4375rem 1.125rem; }
+  /* One line, and what does not fit is cut off whole: the number after it says how many. */
+  .marks-line { height: 1.375rem; }
+  .marks-line .marks { height: 100%; overflow: hidden; }
+  /* Beside a long name: the ticks stand closer and get their room before the trace does, so that they end before their number. */
+  @container under (max-width: 22rem) {
+    .gauge .pips { gap: .0625rem; }
+    .gauge:first-child { flex: 0 0 11rem; }
+  }
+  /* When the readout is full there is less room here: the ticks and the trace go, the numbers stay. */
+  @container under (max-width: 17rem) {
+    .gauges { justify-content: space-between; gap: .75rem; }
+    .gauge, .gauge:first-child { flex: none; gap: .375rem; font-size: .9375rem; }
+    .gauge :is(.gauge-value, .label + .gauge-value) { width: auto; }
+    .gauge :is(.pips, .trace) { display: none; }
+  }
+  .own .hp { height: 3rem; }
+  .gauge .trace { height: 1.75rem; }
+  .gauge:last-child { flex-grow: 1.2; }
+  .own-seat { justify-content: center; min-width: 4.875rem; }
+  .own[data-level="down"] .hp { height: 1.375rem; }
+  /* Nobody who is down has marks: the clock takes their line. */
+  .own[data-level="down"] .vitals { grid-template-areas: "tag pct pips" "tag pct under"; grid-template-rows: auto auto; row-gap: .375rem; }
+  .own[data-level="down"] .marks-line { display: none; }
+
+  .own, .strip, .vehicle { flex: none; }
+  .strip, .vehicle-line { display: flex; align-items: center; gap: 1.125rem; }
+  .strip { --notch: .75rem; height: 2.75rem; padding: 0 1.375rem; }
+  .strip > :not(.edge) + *, .vehicle-line > * + * { padding-left: 1.125rem; border-left: var(--hair) solid var(--line-dim); }
+  .strip > .title, .vehicle-line > .title { flex: none; }
+  .mission-contract { flex: 0 1 auto; max-width: 38%; }
+  .mission-name { flex: 0 1 auto; }
+  .mission-giver { flex: 0 1000 auto; font-size: .9375rem; }
+  /* It takes the slack, and keeps its place when it is empty: what follows stays at the right end. */
+  .mission-objective { flex: 1 1 0; min-width: 18rem; }
+  .strip > .mission-objective:empty { border-left-color: transparent; }
+  /* Room for hours, so that the pips stay where they are. */
+  .mission-time { min-width: 5rem; }
+  .strip.idle .mission-contract { max-width: none; }
+  /* A fixed share: names coming and going do not move the numbers. */
+  .strip .tally { flex: none; width: 29.5rem; }
+  .strip .tally-count { min-width: 8rem; }
+  .squad-panel { flex: 1; --cols: 17rem 9.5rem minmax(0, 1fr) 8.5rem 14rem minmax(0, 1.15fr); --vitals-cols: 21rem 10rem repeat(8, 7rem) 4.5rem minmax(0, 1fr); display: flex; flex-direction: column; min-height: 0; }
+  .squad-columns, .row { display: grid; grid-template-columns: var(--cols); }
+  .for-vitals, .vitals-row { display: grid; grid-template-columns: var(--vitals-cols); }
+  .squad-head { flex: none; border-bottom: var(--hair) solid var(--line-dim); }
+  .squad-columns > * { padding: .625rem 1rem; white-space: nowrap; }
+  .squad-columns > * + *, .cell + .cell { border-left: var(--hair) solid var(--cell-line, var(--line-dim)); }
+  .squads { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; scroll-padding-top: var(--bar-height); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, var(--notch) 100%, 0 calc(100% - var(--notch))); }
+  .squad-head[hidden] + .squads { clip-path: none; }
+  .squad-line { display: contents; }
+  /* The least important gives way first. */
+  .squad-title, .squad-summary { flex-shrink: 20; }
+  .squad-block h3 { position: sticky; top: 0; z-index: 1; }
+  .squad-body { border-bottom: var(--hair) solid var(--line-dim); }
+
+  .row { height: 4.5rem; }
+  .where-lines:has(.where-station:not([hidden])) {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: .75rem;
+    align-items: center;
+  }
+  .where-station { grid-area: 1 / 2 / 3 / 3; padding-left: .875rem; border-left: var(--hair) solid var(--cell-line); }
+  .where-station span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .vitals-row { height: 4.5rem; }
+  /* The icon looks as it did, but the button is as high as the row and at least 40px wide. */
+  .vitals-row .cell.who { padding-block: 0; padding-left: 0; }
+  .vitals-row .role { align-self: stretch; justify-content: center; width: max(3rem, 40px); margin-right: -.75rem; }
+  .numbers { display: contents; }
+  .for-vitals > :nth-child(n + 3):nth-child(-n + 11) { padding-inline: 0 .75rem; text-align: right; letter-spacing: .04em; }
+  .cell.vital { justify-content: flex-end; padding-inline: .25rem .875rem; border-left: var(--hair) solid var(--cell-line); }
+  .cell .vital-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vitals-row .state { flex-direction: column; align-items: flex-start; justify-content: center; gap: .25rem; }
+  .vitals-row .where { border-left: var(--hair) solid var(--cell-line); }
+  .cell { display: flex; align-items: center; gap: .75rem; min-width: 0; padding: .25rem 1rem; }
+  .cell.who { padding-left: .75rem; }
+  .cell.hazards { padding: .25rem .375rem; }
+  .cell.hazards .marks { gap: .125rem .25rem; }
+  .cell.hazards .mark { padding-inline: .3125rem; letter-spacing: .02em; }
+  :is(.row, .vitals-row) .handle { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+  .row[data-level="down"] .handle { font-size: 1.25rem; }
+
+  .vehicle { --notch: .75rem; padding: 0 1.375rem; }
+  .vehicle-line { height: 3rem; gap: .75rem; overflow: hidden; }
+  .vehicle-line > * + * { padding-left: .75rem; }
+  .vehicle-ship { flex: 0 1 auto; max-width: 26rem; }
+  /* The names take what is left. Everything after them has a fixed width and stays at the right end. */
+  .vehicle-line .tally { flex: 1 1 0; }
+  .vehicle-line > .ride-part, .ride-slot { flex: none; }
+  /* Alarms are the last to be cut. */
+  .vehicle-line > .ride-chips { flex: 0 0 auto; flex-wrap: nowrap; }
+  .vehicle-line:not(.measuring) .dropped { display: none; }
+  .vehicle-line.measuring > * { flex: none; }
+  .ride-slot { display: flex; gap: 1rem; min-width: 0; }
+  .ride-flight { width: 17rem; }
+  .ride-crew { width: 20.5rem; }
+  .tight .ride-flight { width: auto; max-width: 17rem; }
+  .tight .ride-crew { width: auto; max-width: 20.5rem; }
+  .ride-quantum, .ride-pilot, .ride-gunners { display: flex; gap: .375rem; min-width: 0; }
+  .ride-slot .ride-name { min-width: 0; }
+  .ride-label, .ride-time, .ride-away { flex: none; }
+  .ride-pilot { flex: none; max-width: 60%; }
+  .ride-pilot.unclear { max-width: 100%; }
+  .ride-fuel { flex: none; }
+  .ride-fuel.dropped { display: none; }
+  .measuring > .ride-part { flex: none; }
+  .measuring > .ride-fuel.dropped { display: flex; }
+}
+
+/* An ultrawide window has room for the fuel beside a destination, and for more names. */
+@media (min-width: 1000px) and (min-aspect-ratio: 2/1) {
+  .ride-flight { width: 29rem; }
+  .ride-crew { width: 30rem; }
+  .tight .ride-flight { max-width: 29rem; }
+  .tight .ride-crew { max-width: 30rem; }
+}
+
+/* ==== STACK ==== */
+
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .strip { --notch: .75rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-rows: 1.5rem 1.375rem; align-items: center; gap: .5rem .75rem; padding: .75rem 1rem; }
+  .strip .title { font-size: 1rem; }
+  /* Two lines: what it is and how long, then the objective, how far and who is on it. */
+  .mission-contract { grid-area: 1 / 2 / auto / -1; }
+  .strip:has(.mission-time:not([hidden])) .mission-contract { padding-right: 4rem; }
+  .mission-time { grid-area: 1 / 4; justify-self: end; }
+  .mission-objective { grid-area: 2 / 1 / auto / span 2; font-size: 1rem; }
+  .mission-progress { grid-area: 2 / 3; }
+  .strip .tally { grid-area: 2 / 4; width: 27rem; }
+  .strip .tally-count { min-width: 7.25rem; }
+  .step-pips { grid-auto-columns: .5rem; gap: .125rem; }
+  .mission-name { font-size: 1.0625rem; }
+  .mission-giver { display: none; }
+  .own-grid { grid-template: "id" auto "vitals" auto "readout" auto "here" auto "claim" auto / minmax(0, 1fr); gap: .875rem; padding: 1rem; }
+  .identity { gap: .875rem; }
+  .own .avatar { width: 5.5rem; height: 5.5rem; }
+  .own .handle { font-size: 1.375rem; }
+  .own .role { min-height: 2.5rem; }
+  .duty { flex-wrap: wrap; row-gap: 0; }
+  .vitals { grid-template: "tag pct" auto "pips pips" auto "under under" auto "marks marks" minmax(1.375rem, auto) / minmax(0, 1fr) auto; gap: .625rem 1rem; }
+  .own .pct { font-size: 2.875rem; }
+  .own .hp { height: 2.25rem; }
+  .gauges { flex-direction: column; }
+  .advice { grid-area: 2 / 1 / -1 / -1; align-self: start; font-size: 1.0625rem; }
+  /* As high with a reason in it as without. */
+  .here-first { min-height: 1.875rem; }
+  .joining { gap: 1rem; padding: 1.125rem 1rem; }
+  .joining-foot { flex-direction: column; align-items: flex-start; gap: .625rem; }
+  .own[data-level="down"] .hp { height: 1.5rem; }
+
+  .squad-head { display: none; }
+  /* A card: who, how and where, then the eight numbers four by two, each under its name. */
+  .vitals-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .375rem .75rem; padding: .625rem .875rem .75rem; }
+  .vitals-row .who { display: flex; align-items: center; gap: .625rem; min-width: 0; }
+  .vitals-row .role { width: 2.5rem; min-height: 2.5rem; justify-content: center; }
+  .vitals-row .handle { font-size: 1rem; white-space: nowrap; text-overflow: ellipsis; }
+  .vitals-row .state { display: flex; align-items: baseline; gap: .625rem; }
+  .vitals-row .where { grid-area: auto / 1 / auto / -1; grid-row: 2; }
+  .numbers { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--hair); }
+  .cell.vital { display: grid; justify-items: end; gap: .25rem; padding: .375rem .625rem; border: var(--hair) solid var(--cell-line); }
+  .cell .vital-label { color: var(--accent); font: 500 .8125rem/1 var(--font-label); letter-spacing: .06em; }
+  .cell .vital-value { font-size: 1.375rem; }
+  /* A line of its own under the eight, and only for whoever is hurt. */
+  .cell.injury { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+  .cell.injury.none { display: none; }
+  /* One line of cells, however narrow; more than five take a second. */
+  .readout { grid-template-columns: repeat(min(var(--cells, 1), 5), minmax(0, 1fr)); align-self: auto; }
+  /* They keep their room when nothing comes from your game: the line of readings, and a second line for where you are. */
+  .readout { min-height: 3.125rem; }
+  .here { min-height: 3.5rem; }
+  .readout-cell { gap: .375rem; padding: 0 .375rem; }
+  .readout-cell .vital-label { font-size: .75rem; letter-spacing: 0; }
+  .readout-cell .vital-value { font-size: 1.0625rem; }
+  .own-seat.unknown { display: none; }
+  /* Always two lines, also when there is nothing on the second. */
+  .squad-bar { flex-direction: column; align-items: stretch; padding-block: .625rem; }
+  .squad-line { display: flex; align-items: center; gap: .875rem; min-width: 0; min-height: 1.375rem; }
+  .row {
+    grid-template: "avatar handle pct pulse" auto "meter meter meter meter" auto "role where where where" auto / 2.75rem minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: .125rem .625rem;
+    padding: .625rem .875rem;
+  }
+  .who, .health { display: contents; }
+  /* An element with display: contents cannot be dimmed, so its children are. */
+  .row:is([data-level="dead"], [data-level="offline"], [data-level="notingame"]) :is(.avatar, .callsign, .pct, .meter) { opacity: .75; }
+  .row .avatar { grid-area: avatar; width: 2.75rem; height: 2.75rem; }
+  .row .callsign { grid-area: handle; }
+  .row .handle { font-size: .9375rem; white-space: nowrap; text-overflow: ellipsis; }
+  .row .tag { font-size: .875rem; }
+  .row .pct { grid-area: pct; width: 3.05em; font-size: 1.1875rem; }
+  .row .pulse { grid-area: pulse; display: flex; align-items: center; gap: .125rem; }
+  .pulse .icon-slot { width: 1rem; height: 1rem; }
+  .pulse .trace { display: none; }
+  .hr { width: 2.1em; font-size: 1rem; }
+  /* Both lines in the height that health had alone. */
+  .meter { grid-area: meter; gap: .125rem; margin-top: .125rem; }
+  .meter .hp { height: .75rem; }
+  .health-track { gap: .5rem; }
+  .health-track .clock { font-size: .9375rem; }
+  .health-track .clock-time { font-size: 1.375rem; }
+  .air { gap: .375rem; height: .625rem; font-size: .75rem; }
+  .air .pips { height: .375rem; }
+  .row .role { grid-area: role; justify-content: center; width: 2.75rem; height: 2.5rem; }
+  .row .role-label { display: none; }
+  .where { grid-area: where; display: flex; align-items: center; gap: .625rem; min-width: 0; }
+  /* The tags take the right end of the last line, without widening the columns above it. */
+  .row .hazards { grid-area: 3 / 3 / auto / span 2; width: 0; min-width: 100%; }
+  .row .hazards:has(.mark) ~ .where { grid-column: 2; }
+  .row .marks { flex-wrap: nowrap; justify-content: end; gap: .25rem; }
+  .row .mark { padding: 0 .3125rem; font-size: .8125rem; letter-spacing: 0; }
+
+  .vehicle { padding: .875rem 1rem; }
+  .ride-drop { margin-top: .625rem; padding-bottom: 0; font-size: 1rem; }
+  .where-station { font-size: .875rem; overflow-wrap: anywhere; }
+  .station-duty { margin-right: .25rem; }
+  .vehicle-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .375rem 1.25rem; }
+  .vehicle-line > * { max-width: 100%; }
+  .vehicle-line > :is(.title, .vehicle-ship, .tally) { flex: 1 0 100%; }
+  .vehicle-line .tally { flex-wrap: wrap; }
+  .vehicle-line .tally-count { flex-basis: 100%; white-space: normal; }
+  .vehicle-line .tally-away { margin-left: 0; }
+  .ride-slot { display: contents; }
+  .vehicle-line .tally-missing { white-space: normal; }
+  .vehicle-line .ride-part { min-width: 0; max-width: 100%; }
+  .ride-quantum, .ride-pilot, .ride-gunners { overflow: hidden; text-overflow: ellipsis; }
+  .vehicle-ship { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .125rem .625rem; }
+  .vehicle-ship:has(.icon-slot:empty) { grid-template-columns: minmax(0, 1fr); }
+  .vehicle-owner { grid-column: 1 / -1; }
+}
+@media (max-width: 359px) {
+  /* NOT IN GAME on two lines is no higher than the percent beside it. */
+  .own .tag { padding-block: .25rem; font-size: 1rem; }
+  .cell.vital { padding-inline: .25rem .375rem; }
+  .cell .vital-value { font-size: 1.125rem; }
+  .readout { gap: .1875rem; }
+  .readout-cell { padding: 0 .1875rem; }
+  .readout-cell .vital-label { font-size: .6875rem; }
+  .readout-cell .vital-value { font-size: .9375rem; }
+}
+/* Room for where someone is on the first line of their card. */
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  @media (min-width: 700px) {
+    .vitals-row { grid-template-columns: minmax(0, 1fr) 10rem minmax(0, 1fr); }
+    .vitals-row .where { grid-area: 1 / 3; }
+  }
+}
+@media (max-width: 699px) {
+  .strip .tally { width: auto; }
+  .strip .tally-count { text-align: right; }
+  .strip .tally-missing { display: none; }
+}
+@media (pointer: coarse) {
+  .own .role { min-height: 40px; }
+}
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) and (pointer: coarse) {
+  /* Buttons of 40px can need more than the usual height: enough for your numbers and for the steps, so that both are as high. */
+  .own, .own-grid, .joining { min-height: max(9.25rem, 6.9rem + 40px, 3rem + 80px); }
+  .joining { padding-block: 2.125rem .1875rem; }
+  .squad-head { display: grid; align-items: center; min-height: 44px; }
+}
+/* A sentence stands in place of the pilot. */
+.ride-pilot.unclear .ride-label { display: none; }

@@ -1,0 +1,135 @@
+/* The landing page: the header band, the setup of an op, a code, the first steps. The plain pages (pages.css) share its band. */
+
+.landing { --edge-space: 2.5rem; }
+
+/* ---- the ops this browser has opened ---- */
+
+.my-ops { display: flex; align-items: center; gap: .75rem 2rem; padding: 1.125rem var(--edge-space); border-bottom: var(--hair) solid var(--cyan); background: var(--cyan-tint); }
+.my-ops .title { flex: none; }
+.my-ops-list { flex: 1; display: flex; gap: 1rem; min-width: 0; }
+.my-op { flex: 0 1 24rem; display: flex; gap: .25rem; min-width: 0; }
+.my-op-open { flex: 1; flex-direction: column; align-items: flex-start; gap: .25rem; min-width: 0; min-height: 3.5rem; }
+.my-op-open > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.my-op-name { font-size: 1.125rem; }
+.my-op-about { font: 500 1rem/1.2 var(--font-label); letter-spacing: .02em; text-transform: none; }
+.my-op-forget { flex: none; width: 2.5rem; min-height: 3.5rem; padding: 0; font-size: 1.25rem; }
+
+/* ---- the band: the picture stands at the right, and fades into the page where the words are ---- */
+
+.band { position: relative; isolation: isolate; overflow: hidden; border-bottom: var(--hair) solid var(--line); }
+.band-picture { position: absolute; z-index: -1; object-fit: cover; }
+.band-mark { color: var(--cyan-soft); font: 800 5.5rem/1 var(--font-display); letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 0 1.75rem var(--cyan-glow); }
+.band-name { display: flex; align-items: center; gap: 1.25rem; }
+.beta { flex: none; padding: .375rem .625rem; border: var(--hair) solid var(--cyan); background: var(--backdrop); color: var(--cyan); font: 700 1.125rem/1 var(--font-display); letter-spacing: .1em; }
+.band-links { display: flex; flex-wrap: wrap; gap: .25rem 2.25rem; }
+.band-links a { color: var(--cyan-soft); font: 700 1.0625rem/1.5 var(--font-display); letter-spacing: .08em; text-decoration: none; text-underline-offset: .375rem; white-space: nowrap; }
+.band-links a:is(:hover, :focus-visible, [aria-current]) { color: var(--text); text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: .125rem; }
+.band-pips { --pip: var(--cyan); grid-template-columns: repeat(8, 1.125rem); height: 1.125rem; filter: drop-shadow(0 0 .375rem var(--cyan-glow)); }
+.band-pips i { border-color: var(--pip); background: var(--pip); }
+.band-line { font: 700 1.9375rem/1.2 var(--font-display); }
+.band-more { color: var(--text-muted); font-size: 1.4375rem; line-height: 1.4; }
+/* On the plain pages as well. */
+.see-demo { justify-self: start; }
+
+/* ---- the setup ---- */
+
+.landing .title { font-size: 1.5rem; }
+/* An org's page leads here: the heading does not touch the edge. */
+#setup-title { scroll-margin-top: 1rem; }
+.setup .legend { display: block; margin-bottom: .5rem; }
+.setup .field { width: 100%; min-height: 2.75rem; font-size: 1.25rem; text-transform: uppercase; }
+.setup .select { color: var(--cyan); font: 700 1.25rem/1.2 var(--font-display); letter-spacing: .04em; padding-left: .75rem; }
+.setup-what { display: grid; align-content: start; gap: 1.125rem; min-width: 0; }
+.setup-part { display: block; min-width: 0; }
+.setup-counts { display: flex; flex-wrap: wrap; gap: 1.125rem 1.75rem; }
+.setup-counts:not(:has(> :not([hidden]))) { display: none; }
+.stepper { display: flex; align-items: center; }
+.stepper .btn { width: 2.75rem; min-height: 2.75rem; padding: 0; font-size: 1.5rem; }
+.stepper-count { width: 3.5rem; color: var(--text); font: 700 1.625rem/1 var(--font-display); text-align: center; }
+.setup-help { color: var(--text-muted); font-size: 1.25rem; }
+.setup-note { color: var(--text); font-size: 1.25rem; font-weight: 700; }
+.setup-note:empty { display: none; }
+/* The list is the one thing here that scrolls, and its bar says so. */
+.setup-units { display: grid; align-content: start; gap: 1.125rem 2rem; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.setup-group { min-width: 0; }
+.setup-group ul { display: grid; gap: .5rem 2rem; }
+.setup-squad { display: grid; gap: .5rem; min-width: 0; }
+.setup .setup-name { color: var(--cyan); font: 700 1.125rem/1.2 var(--font-display); }
+.setup-end { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.setup-end .btn { min-width: 14rem; min-height: 3rem; font-size: 1.125rem; }
+.landing .error { font-size: 1.25rem; }
+
+/* ---- a code, the first steps, the footer ---- */
+
+.code-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; margin-top: 1rem; }
+.code-form .field { min-height: 3.25rem; color: var(--cyan); font: 700 1.375rem/1.2 var(--font-display); letter-spacing: .03em; text-transform: uppercase; }
+.code-form .btn { min-height: 3.25rem; padding: .5rem 1.5rem; font-size: 1rem; }
+.code-form .error { grid-column: 1 / -1; }
+.steps { display: grid; gap: 1.25rem 2.25rem; margin-top: 1rem; }
+.steps li { display: grid; grid-template-columns: 2.125rem minmax(0, 1fr); gap: .5rem; font-size: 1.25rem; line-height: 1.35; }
+.step-number { color: var(--cyan); font: 700 1.5rem/1.15 var(--font-display); white-space: nowrap; text-shadow: 0 0 .625rem var(--cyan-glow); }
+.steps .btn { margin-top: .75rem; }
+.landing-foot { display: flex; gap: 2rem; }
+.quiet { padding: 0; color: var(--text-muted); font: 500 1.0625rem/1.5 var(--font-display); letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+.quiet:is(:hover, :focus-visible) { color: var(--cyan-soft); }
+
+/* ==== SHELL: one screen; the band takes the height the rest leaves ==== */
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .landing { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  .band { flex: 1 1 0; min-height: 0; max-height: 34rem; display: flex; align-items: center; }
+  .band-picture { top: 0; right: 0; width: 84%; height: 100%; object-position: 60% 24%; mask-image: linear-gradient(90deg, transparent, var(--bg) 26%); }
+  .band-links { position: absolute; top: 1.5rem; right: var(--edge-space); text-shadow: 0 0 .5rem var(--bg), 0 0 .25rem var(--bg); }
+  .band-text { display: grid; gap: 1.125rem; width: 41rem; padding-left: var(--edge-space); }
+  .band-more { max-width: 36rem; }
+  .landing-main { flex: none; display: grid; gap: 2rem; margin-block: auto; padding: 1.75rem var(--edge-space) 0; }
+  .landing-foot { padding: 1.25rem var(--edge-space); }
+  .landing-low { display: grid; grid-template-columns: 31rem minmax(0, 1fr); gap: 3.5rem; }
+  .first { padding-left: 3.5rem; border-left: var(--hair) solid var(--line-dim); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* As high for a company as for a squad: nothing moves when another one is chosen. */
+  .setup { display: grid; grid-template-columns: 31rem minmax(0, 1fr); gap: 3.5rem; height: 20.5rem; }
+  /* Room for RUN IT FOR, and for the line under it. The band gives it. */
+  .setup:has(#setup-for:not([hidden])) { height: 24rem; }
+  .setup:has(#setup-org-note:not(:empty)) { height: 28.5rem; }
+  /* Then the band has no room for this one, and whoever is in an org knows the board. */
+  .landing:has(#setup-for:not([hidden])) .see-demo { display: none; }
+  .setup-who { display: flex; flex-direction: column; gap: .875rem; min-width: 0; min-height: 0; padding-left: 3.5rem; border-left: var(--hair) solid var(--line-dim); }
+  .setup-who > :not(.setup-units) { flex: none; }
+  .setup .setup-units .field { min-height: 2.5rem; padding-block: .25rem; }
+  .setup-squad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .setup-units[data-groups="1"] ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .setup-units:not([data-groups="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: .75rem; }}
+
+/* ==== STACK ==== */
+
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .my-ops { flex-direction: column; align-items: stretch; padding-block: 1.25rem; }
+  .my-ops-list { flex-direction: column; gap: .75rem; }
+  .my-op { flex: none; }
+  .landing { --edge-space: clamp(1rem, 4vw, 2.5rem); }
+  /* The links have a row of their own; the picture and the words share the one below it. */
+  .band { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .band > * { min-width: 0; }
+  .band-links { gap: 0 1.375rem; padding: .375rem var(--edge-space); }
+  .band-links a { display: inline-flex; align-items: center; min-height: 2.5rem; font-size: .875rem; letter-spacing: .06em; }
+  .band picture { display: contents; }
+  .band-picture { grid-area: 2 / 1; top: 0; left: 0; width: 100%; height: clamp(14rem, 56vw, 29rem); object-position: 38% 50%; mask-image: linear-gradient(0deg, transparent, var(--bg) 45%); }
+  .band-text { grid-area: 2 / 1; display: grid; gap: .75rem; padding: clamp(11rem, 46vw, 24rem) var(--edge-space) 1.5rem; }
+  .band-name { gap: .75rem; }
+  .band-mark { font-size: clamp(1.75rem, 9.5vw, 5rem); }
+  .beta { padding: .3125rem .5rem; font-size: .8125rem; }
+  .band-line { font-size: 1.375rem; }
+  .band-more { font-size: 1.125rem; }
+  .landing-main { display: grid; gap: 2.25rem; padding: 1.75rem var(--edge-space); }
+  .landing .title { font-size: 1.1875rem; }
+  .landing-low { display: grid; gap: 2.25rem; }
+  .steps li, .landing .error { font-size: 1.125rem; }
+  .landing-foot { padding: 0 var(--edge-space) 1.5rem; }
+  .quiet { min-height: 2.5rem; display: inline-flex; align-items: center; }
+  .setup, .setup-who { display: grid; gap: 1.25rem; min-width: 0; }
+  .setup .field { font-size: 1.125rem; }
+  .setup-units { max-height: 26rem; }
+  .code-form .field { font-size: 1.0625rem; }
+}

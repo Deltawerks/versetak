@@ -1,0 +1,10 @@
+[package]
+name = "vt-gamelog"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Turns Star Citizen Game.log lines into VerseTAK log events."
+
+[dependencies]
+vt-core = { workspace = true }
+chrono = { workspace = true }

@@ -1,0 +1,21 @@
+[package]
+name = "vt-telemetry"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Reads Star Citizen's local telemetry stream and turns its responses into VerseTAK frames."
+
+[dependencies]
+vt-core = { workspace = true }
+sc-telemetry-proto = { workspace = true }
+tonic = { workspace = true, features = ["channel"] }
+tokio-stream = { workspace = true }
+quick-xml = { workspace = true }
+tokio = { workspace = true, features = ["time"] }
+
+[dev-dependencies]
+sc-telemetry-mock = { workspace = true }
+sc-telemetry-proto = { workspace = true, features = ["server"] }
+tonic = { workspace = true, features = ["channel", "codegen", "server", "router"] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "net", "sync", "time"] }
+tokio-stream = { workspace = true, features = ["net"] }

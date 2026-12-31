@@ -1,0 +1,324 @@
+/* The platoon and company views, and your chip in the top bar. A person is one pip in a company and a compact row in a platoon. */
+
+/* ---- the pip: one person ---- */
+
+.pip { padding: 0; --fill: transparent; --rim: var(--good); position: relative; display: block; min-width: 0; border: max(1px, .125rem) solid var(--rim); background: var(--fill); }
+.pip[data-level="up"] { --fill: var(--good); }
+.pip[data-level="low"] { --fill: var(--warn); --rim: var(--warn); }
+.pip[data-level="critical"] { --fill: var(--crit); --rim: var(--crit); }
+.pip[data-level="down"] { --fill: var(--crit); --rim: var(--crit); animation: pip-down 1.1s ease-in-out infinite alternate; }
+.pip[data-level="dead"] { --fill: var(--bg); --rim: var(--crit-dim); }
+.pip:is([data-level="offline"], [data-level="notingame"]) { --rim: var(--line-dim); }
+.pip[data-level="unknown"] { --rim: var(--cyan-dim); }
+/* As full as their health, from the bottom: a fifth of the height for each step. */
+.pip[data-fill] { --part: 0%; background: linear-gradient(0deg, var(--fill) var(--part), var(--bg) 0); }
+.pip[data-fill="1"] { --part: 20%; }
+.pip[data-fill="2"] { --part: 40%; }
+.pip[data-fill="3"] { --part: 60%; }
+.pip[data-fill="4"] { --part: 80%; }
+.pip[data-fill="5"] { --part: 100%; }
+@keyframes pip-down { to { background-color: var(--crit-ebb); } }
+/* Someone down differs from someone critical in shape too: a black bar across, for whoever sees no pulse. */
+.pip[data-level="down"]::before { content: ""; position: absolute; inset: 44% 22%; background: var(--on-status); }
+.pip-tip { position: fixed; z-index: 4; max-width: calc(100vw - .5rem); padding: .375rem .75rem; overflow: hidden; text-overflow: ellipsis; transform: translate(-50%, -100%); border: var(--hair) solid var(--cyan); background: var(--bg); color: var(--text); font-weight: 700; white-space: nowrap; pointer-events: none; }
+/* You: gold, with a black gap, so that it never touches the state colour. */
+.pip.you { outline: max(2px, .1875rem) solid var(--gold); outline-offset: max(2px, .125rem); }
+.pip:focus-visible, .pip.you:focus-visible { outline: max(2px, .1875rem) solid var(--line-bright); }
+
+/* Room over the row for the leader's chevron. */
+.people { --lift: 1.125rem; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); gap: var(--lift) .5rem; min-height: 0; padding: var(--lift) .25rem .25rem; }
+.pip svg { position: absolute; bottom: calc(100% + .25rem); left: 50%; width: 1.5rem; height: .875rem; transform: translateX(-50%); color: var(--text); stroke-width: 4; }
+.pip.you svg { bottom: calc(100% + .375rem); }
+
+/* ---- the head of a tile or card ---- */
+
+.unit-head { display: grid; grid-template-columns: minmax(0, 1fr) auto 8.5rem auto; align-items: center; gap: .875rem; }
+/* The readiness stands elsewhere in a tile that has no room for it here. */
+.unit-head:not(:has(> .unit-ready)) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.unit-names { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.unit-open { display: flex; align-items: baseline; gap: 0 .875rem; min-width: 0; text-transform: uppercase; }
+:is(.unit-join, .unit-yours) { flex: none; }
+/* The way in, at the end of a head: lit with the head, which can be pressed as a whole. */
+.unit-go { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; color: var(--cyan); }
+.unit-go .icon-slot { transform: rotate(-90deg); }
+:is(.unit-head, .platoon-head, .tile):hover .unit-go { color: var(--cyan-soft); }
+.unit-go:focus-visible { outline: 0; }
+
+/* ---- the way into a squad, while you are in none ---- */
+
+.pick-band { flex: none; display: flex; align-items: center; gap: .75rem 1.375rem; min-width: 0; padding: .625rem 1.375rem; border: var(--hair) solid var(--cyan); background: var(--cyan-tint); }
+.pick-band .title { flex: none; }
+.hand-band { position: relative; z-index: 1; }
+.hand-text { flex: 0 1 auto; min-width: 0; margin-right: auto; overflow-wrap: anywhere; color: var(--text); font-size: 1.25rem; font-weight: 700; }
+.pick-band-squads { flex: 1; display: flex; flex-wrap: wrap; gap: .75rem; min-width: 0; }
+.pick-band .btn { min-width: 0; max-width: 100%; font-size: 1rem; }
+.pick-band-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pick-band-strength { flex: none; white-space: pre; }
+.unit-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cyan); font: 700 1.5rem/1.2 var(--font-display); letter-spacing: .04em; text-shadow: 0 0 .625rem var(--cyan-glow); }
+.unit-title { flex: 0 1000000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: 500 1.125rem/1.2 var(--font-label); letter-spacing: .06em; }
+.unit-title:empty { display: none; }
+.unit-strength { color: var(--text); font: 700 1.625rem/1.2 var(--font-display); text-align: right; white-space: nowrap; }
+.unit-ready { display: flex; justify-content: flex-end; }
+/* The edge says it first: red and pulsing, red, amber, or the normal line. */
+.tile, .squad-card, .ship { --notch: .875rem; min-width: 0; }
+:is(.tile, .squad-card, .ship) > .edge::before { --stroke: var(--edge-width, var(--hair)); }
+:is(.tile, .squad-card)[data-tone="low"] { --edge: var(--warn); --edge-width: max(2px, .125rem); }
+:is(.tile, .squad-card)[data-tone="critical"] { --edge: var(--crit); --edge-width: max(2px, .1875rem); }
+:is(.tile, .squad-card, .ship)[data-tone="down"] { --edge: var(--crit); --edge-width: max(3px, .3125rem); background: var(--crit-tint); }
+[data-tone="down"] > .edge { animation: edge-down 1.1s ease-in-out infinite alternate; }
+@keyframes edge-down { to { opacity: .5; } }
+
+/* ---- the strip ---- */
+
+.echelon-strip, .ticker { --notch: .75rem; flex: none; }
+.echelon-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.5rem; }
+.echelon-line .label, .platoon-leader .label, .card-leader .label { color: var(--cyan); font: 500 1.0625rem/1.2 var(--font-label); letter-spacing: .08em; text-transform: uppercase; }
+.echelon-number { white-space: nowrap; }
+.echelon-value { margin-left: .25rem; color: var(--text); font: 700 1.75rem/1.2 var(--font-display); }
+.echelon-number.alarm :is(.label, .echelon-value) { color: var(--crit); text-shadow: 0 0 .625rem var(--crit-glow); }
+.echelon-number.alarm .label { font-weight: 700; }
+.echelon-shards { color: var(--warn); font: 700 1.25rem/1.2 var(--font-display); text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 .5625rem var(--warn-glow); }
+.echelon-leader { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.echelon-handle { color: var(--text); font: 700 1.25rem/1.2 var(--font-display); }
+.unknown { visibility: hidden; }
+
+/* ---- the ticker ---- */
+
+.ticker-line { display: flex; align-items: center; gap: 1rem; height: 3rem; padding: 0 1.375rem; }
+.ticker:has(.alarm) { --edge: var(--crit); }
+.ticker-none { color: var(--text-muted); font: 500 1.125rem/1.2 var(--font-display); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.ticker-label { flex: none; padding: .25rem .75rem; background: var(--crit); color: var(--on-status); font: 800 1.25rem/1.2 var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.ticker-list { flex: 1; display: grid; grid-template-columns: repeat(var(--slots, 1), minmax(0, 1fr)); min-width: 0; }
+.ticker-entry { display: flex; align-items: baseline; gap: .375rem; min-width: 0; padding: 0 .875rem; white-space: nowrap; }
+.ticker-entry + .ticker-entry { border-left: var(--hair) solid var(--line-dim); }
+.ticker-handle { flex: none; max-width: 55%; overflow: hidden; text-overflow: ellipsis; color: var(--crit); font: 700 1.1875rem/1.2 var(--font-display); }
+.ticker-rest { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-weight: 500; }
+.ticker-rest:not(:empty)::before { content: "· "; }
+.ticker-time { flex: none; color: var(--crit); font-size: 1.25rem; font-weight: 700; }
+.ticker-time:not(:empty)::before { content: "· "; }
+.ticker-more { flex: none; width: 2.75rem; color: var(--crit); font: 700 1.25rem/1.2 var(--font-display); text-align: right; }
+.ticker-dead { flex: none; min-width: 7rem; color: var(--crit); opacity: .8; font: 700 1.125rem/1.2 var(--font-display); letter-spacing: .04em; text-align: right; text-transform: uppercase; white-space: nowrap; }
+
+/* ---- the company ---- */
+
+.platoon-panel { min-width: 0; container-type: inline-size; }
+.platoon-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 1.25rem; padding: .25rem .5rem .375rem; border-bottom: var(--hair) solid var(--line); text-transform: uppercase; cursor: pointer; }
+.platoon-head:is(:hover, :has(:focus-visible)) { background: var(--cyan-tint); }
+.platoon-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cyan); font: 700 1.375rem/1.3 var(--font-display); letter-spacing: .06em; text-shadow: 0 0 .625rem var(--cyan-glow); }
+.platoon-leader { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.platoon-handle { color: var(--text); font: 700 1.0625rem/1.3 var(--font-display); }
+.platoon-strength { color: var(--text); font: 700 1.5rem/1.3 var(--font-display); }
+
+.tile { display: grid; grid-template-rows: auto minmax(0, 1fr) 1.75rem; gap: .125rem; padding: .75rem 1.25rem .625rem; cursor: pointer; }
+.tile.loose { grid-template: auto / auto minmax(0, 1fr); align-items: center; gap: 1.25rem; height: 4.5rem; padding-block: .25rem .5rem; cursor: default; }
+.tile.loose .unit-head { grid-template-columns: auto auto; }
+.tile.loose .unit-ready { display: none; }
+/* The tile is as wide as the company, and one person in it is still a pip and not a bar. */
+.tile.loose .people { height: 100%; --lift: .75rem; grid-template-columns: repeat(var(--columns), minmax(0, 3rem)); }
+.tile.loose .unit-name { font-size: 1.125rem; color: var(--text-muted); text-shadow: none; }
+.tile:not(.loose):is(:hover, :has(.unit-go:focus-visible)):not([data-tone="down"]) { background: var(--cyan-tint); }
+.tile:has(.unit-go:focus-visible), :is(.unit-head, .platoon-head):has(.unit-go:focus-visible) { outline: max(2px, .1875rem) solid var(--line-bright); outline-offset: calc(max(2px, .1875rem) * -1); }
+
+.tile-line { display: flex; align-items: center; gap: .5rem; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 1.3125rem; line-height: 1.75rem; }
+.exception { display: flex; align-items: center; gap: .5rem; min-width: 0; color: var(--crit); font-weight: 700; }
+/* They grow from nothing up to what they need, so a short name is whole before a long one gets more than half. */
+.exception { flex: 1 1 0; max-width: max-content; }
+.exception + .exception:not([hidden])::before { content: "·"; color: var(--text-muted); }
+.exception-tag { flex: none; letter-spacing: .04em; text-transform: uppercase; }
+.exception-handle { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); font: 700 1.1875rem/1.4 var(--font-display); }
+/* Wide enough for 59:59, so that a running clock moves nothing. */
+.exception-time:not(:empty) { flex: none; min-width: 2.6em; }
+.exception-more:empty { display: none; }
+.exception-more { flex: none; margin-left: auto; color: var(--crit); font-weight: 700; }
+.tile-line .unit-ready { flex: none; }
+.tile-calm { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); font-size: 1.125rem; }
+.tile-calm:empty { display: none; }
+
+/* ---- the platoon ---- */
+
+.squad-card { display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); align-content: start; }
+.squad-card .unit-head { padding: .75rem 1.125rem .375rem; cursor: pointer; }
+.squad-card:not(.loose) .unit-head:is(:hover, :has(.unit-go:focus-visible)) { background: var(--cyan-tint); }
+.card-order { display: grid; grid-template-columns: auto minmax(0, 1fr) 2.75rem; align-items: baseline; gap: .875rem; min-height: 2rem; padding: 0 1.125rem .5rem; border-bottom: var(--hair) solid var(--line-dim); white-space: nowrap; }
+.card-leader { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-weight: 700; }
+.card-objective { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); }
+.card-count { color: var(--cyan); font: 700 1.0625rem/1.2 var(--font-display); text-align: right; }
+
+/* Who has no room in the card. */
+.card-more { display: flex; align-items: center; min-height: 1.375rem; padding: 0 1.125rem; color: var(--text); font: 700 1rem/1.2 var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+.card-more.alarm { color: var(--crit); text-shadow: 0 0 .5625rem var(--crit-glow); }
+
+/* Every row is as high as the next, also of someone down: nobody moves when a state changes. */
+.member { position: relative; display: grid; grid-template: 1.75rem 1.5rem / 1.5rem minmax(0, 1fr) minmax(8.5rem, 38%); align-content: center; align-items: center; gap: 0 .75rem; height: var(--row, 3.75rem); padding: 0 1.125rem; border-bottom: var(--hair) solid var(--line-dim); color: var(--fg-muted); }
+.member > .icon-slot { grid-row: 1 / span 2; }
+.member-callsign { display: flex; align-items: center; gap: .375rem; min-width: 0; }
+.member-handle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--state); font: 700 1.125rem/1.3 var(--font-display); letter-spacing: .01em; text-shadow: 0 0 .5625rem var(--state-glow); }
+.member-meter { grid-column: 3; min-width: 0; }
+.member .hp { height: 1.125rem; }
+.member-place { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.member-where { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.member .marks { grid-column: 3; grid-row: 2; flex-wrap: nowrap; justify-content: flex-end; }
+.member .mark { height: 1.25rem; font-size: .875rem; }
+/* Someone not in game has no marks, and the reason needs the room. */
+.member[data-level="notingame"] .member-place { grid-column: 2 / -1; }
+.member:is([data-level="dead"], [data-level="offline"], [data-level="notingame"]) > * { opacity: .75; }
+.member[data-level="down"] { background: var(--crit); animation: pulse 1.1s ease-in-out infinite alternate; }
+.member[data-level="down"] .member-meter { grid-row: 1 / span 2; }
+.member-clock { display: flex; align-items: baseline; justify-content: flex-end; gap: .5rem; color: var(--on-status); font: 800 1.125rem/1 var(--font-display); text-transform: uppercase; }
+.member-time { font: 700 1.875rem/1 var(--font-label); }
+/* You: a gold bar at the left edge. */
+.member.you::before { content: ""; position: absolute; inset: 0 auto 0 .4375rem; width: max(3px, .25rem); background: var(--gold); }
+/* Their health is not loaded, so there is no bar to show; the clock of someone down is. */
+.squad-card.loose .member:not(.you) .hp { display: none; }
+.squad-card.loose .unit-name { font-size: 1.125rem; color: var(--text-muted); text-shadow: none; }
+
+/* ---- narrow tiles and panels: many squads, or a phone ---- */
+
+.tile, .squad-card { container-type: inline-size; }
+@container (max-width: 38rem) {
+  .unit-open { flex-direction: column; align-items: stretch; }
+  .unit-name { font-size: 1.25rem; }
+  .unit-title { flex: none; font-size: 1rem; }
+  .unit-strength { font-size: 1.375rem; }
+  .tile-line { gap: .375rem; font-size: 1.1875rem; }
+  .exception { gap: .375rem; }
+  .exception-handle { font: 700 1.1875rem/1.4 var(--font-label); }
+}
+@container (max-width: 30rem) {
+  /* JOIN and YOURS go under the name, which would not be left enough beside them. */
+  .unit-names { flex-wrap: wrap; gap: .375rem .75rem; }
+  .unit-names .unit-open { flex: 1 0 100%; max-width: 100%; }
+  .platoon-head { gap: .75rem; }
+  .platoon-name { font-size: 1.125rem; }
+  .platoon-handle { font: 700 1.125rem/1.3 var(--font-label); }
+}
+
+/* ---- your chip in the top bar ---- */
+
+.own-chip { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) 3.5rem; align-items: center; gap: .625rem; flex: none; width: 17rem; height: 2.5rem; padding-right: .75rem; border: max(2px, .125rem) solid var(--gold); text-transform: uppercase; white-space: nowrap; }
+.own-chip-tag { align-self: stretch; display: grid; place-items: center; padding: 0 .625rem; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); color: var(--on-status); font: 800 .875rem/1 var(--font-display); letter-spacing: .1em; }
+.own-chip-state { overflow: hidden; text-overflow: ellipsis; color: var(--state); font: 700 1rem/1 var(--font-display); }
+/* The whole chip can be pressed. */
+.own-chip-offer { padding: .25rem 0; text-align: left; text-decoration: underline; text-underline-offset: .25em; text-transform: inherit; }
+.own-chip-offer::after { content: ""; position: absolute; inset: 0; }
+.own-chip:has(.own-chip-offer:is(:hover, :focus-visible)) { background: var(--cyan-tint); }
+.own-chip-offer:focus-visible { outline: 0; }
+.own-chip:has(:focus-visible) { outline: max(2px, .1875rem) solid var(--line-bright); outline-offset: .125rem; }
+.own-chip-number { color: var(--state); font-size: 1.375rem; font-weight: 700; text-align: right; }
+.own-chip[data-level="down"], .own-chip[data-level="down"]:has(.own-chip-offer:is(:hover, :focus-visible)) { background: var(--crit); }
+
+/* ==== SHELL ==== */
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .top > .own-chip { padding-left: 0; border-left: max(2px, .125rem) solid var(--gold); }
+  .echelon-line { display: flex; align-items: center; gap: 1.5rem; height: 3.5rem; padding: 0 1.375rem; }
+  .echelon-name { flex: 0 1 auto; max-width: 34rem; }
+  .echelon-numbers { flex: none; display: flex; }
+  /* Fixed widths: a number that grows moves none of the others. */
+  .echelon-number { width: 9rem; padding-left: 1.5rem; border-left: var(--hair) solid var(--line-dim); }
+  .echelon-number:first-child { width: 18.5rem; }
+  .echelon-shards { flex: none; width: 9rem; }
+  .echelon-leader { flex: 1 1 0; text-align: right; }
+
+  #view-echelon { gap: .75rem; }
+  .company, .platoon { flex: 1; min-height: 0; display: grid; grid-template: repeat(var(--rows), minmax(0, 1fr)) / repeat(var(--columns), minmax(0, 1fr)); grid-auto-rows: auto; }
+  .company { gap: .75rem 1.5rem; }
+  /* Members without a squad stand in a band under the panels. */
+  .company > .tile.loose { grid-column: 1 / -1; }
+  .platoon-panel { display: flex; flex-direction: column; gap: .75rem; min-height: 0; }
+  .tiles { flex: 1; min-height: 0; display: grid; grid-template: repeat(var(--tile-rows), minmax(0, 1fr)) / repeat(var(--tile-columns), minmax(0, 1fr)); gap: .75rem; }
+
+  /* Two columns of tiles, or panels of half the height: the readiness stands before the last line, and the rest where the tile has room for it. */
+  .company[data-rows="2"] .platoon-panel { gap: .5rem; }
+  .company:not([data-tile="wide"]) .tiles { gap: .5rem; }
+  .company:not([data-tile="wide"]) .tile:not(.loose) { gap: 0 .5rem; padding: .5rem .875rem; }
+  /* So low that the pips stand beside the name. */
+  .company[data-tile="flat"] .tile:not(.loose) { grid-template: "name name people" 1.375rem "strength title people" minmax(0, 1fr) "line line line" 1.5rem / auto minmax(0, 1fr) minmax(0, 54%); align-items: center; padding: .3125rem .75rem; }
+  .company[data-tile="flat"] .tile:not(.loose) :is(.unit-head, .unit-names, .unit-open) { display: contents; }
+  .company[data-tile="flat"] .tile:not(.loose) .unit-name { grid-area: name; font-size: 1rem; letter-spacing: .01em; }
+  .company[data-tile="flat"] .tile:not(.loose) .unit-title { grid-area: title; font-size: 1rem; letter-spacing: .02em; }
+  .company[data-tile="flat"] .tile:not(.loose) .unit-strength { grid-area: strength; font-size: 1.0625rem; }
+  /* The whole tile opens the squad; its chevron shows for whoever is about to. */
+  .company[data-tile="flat"] .tile:not(.loose) .unit-go { grid-area: name; justify-self: end; width: 1.25rem; height: 1.25rem; background: var(--bg); }
+  .company[data-tile="flat"] .tile:not(.loose):not(:hover) .unit-go:not(:focus-visible) { opacity: 0; }
+  /* What is called out about the squad is worth more than what the squad is. */
+  .company[data-tile="flat"] .tile .alert { grid-area: title; justify-self: start; height: 1.25rem; padding-inline: .25rem; font-size: .8125rem; letter-spacing: 0; }
+  .company[data-tile="flat"] .unit-open:has(~ .alert:not([hidden])) .unit-title { display: none; }
+  .company[data-tile="flat"] .tile-line { grid-area: line; line-height: 1.5rem; }
+  .company:not([data-tile="wide"]) .tile-line { gap: .375rem; font-size: 1.125rem; }
+  .company:not([data-tile="wide"]) .tile-line .mark { height: 1.25rem; padding-inline: .375rem; font-size: .875rem; letter-spacing: .02em; }
+  .company:not([data-tile="wide"]) .exception-handle { font-size: 1.125rem; }
+  .company[data-tile="flat"] .tile:not(.loose) > .people { grid-area: people; align-self: stretch; --lift: .6875rem; column-gap: .25rem; padding-inline: .125rem; }
+  .company[data-tile="flat"] .tile:not(.loose) .pip svg { width: 1.125rem; height: .5625rem; bottom: calc(100% + .125rem); }
+  /* Your outline stays close, so that the leader's mark over it is whole. */
+  .company[data-tile="flat"] .tile:not(.loose) .pip.you { outline-width: max(2px, .125rem); outline-offset: max(1px, .0625rem); }
+  .company[data-tile="flat"] .tile:not(.loose) .pip.you svg { bottom: calc(100% + .25rem); }
+  .platoon { gap: .75rem; }
+  /* Two rows of cards: the same rows of people, closer together. */
+  .platoon.two-rows .squad-card:not(.loose) .unit-head { grid-template-columns: minmax(0, 1fr) auto 7.25rem auto; gap: .5rem; padding-block: .375rem 0; }
+  .platoon.two-rows .squad-card:not(.loose) .unit-names { flex-wrap: nowrap; }
+  .platoon.two-rows .squad-card:not(.loose) .unit-open { flex: 0 1 auto; line-height: 1.2; }
+  .platoon.two-rows .card-order { min-height: 1.5rem; padding-bottom: .125rem; }
+  .platoon.two-rows .squad-card:not(.loose) { --row: 2.125rem; }
+  .platoon.two-rows .squad-card:not(.loose) .member { grid-template-rows: 1.0625rem 1rem; }
+  .platoon.two-rows .squad-card:not(.loose) .member-handle { font-size: 1rem; line-height: 1.0625rem; }
+  .platoon.two-rows .squad-card:not(.loose) :is(.member-where, .member-place) { font-size: .9375rem; line-height: 1rem; }
+  .platoon.two-rows .squad-card:not(.loose) .member .hp { height: .6875rem; }
+  .platoon.two-rows .squad-card:not(.loose) .member .mark { height: .9375rem; font-size: .8125rem; }
+  .platoon.two-rows .squad-card:not(.loose) .member-time { font-size: 1.5rem; }
+  .card-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  /* Only whole rows, and under them the line that says how many more there are. */
+  .card-list.cut { height: calc(var(--shown) * var(--row, 3.75rem)); scroll-snap-type: y mandatory; }
+  .card-list.cut .member { scroll-snap-align: start; }
+  .squad-card:has(> .cut) { grid-template-rows: auto auto auto minmax(0, 1fr); }
+  /* Members without a squad stand in a band under the cards. */
+  .squad-card.loose { grid-column: 1 / -1; grid-template: minmax(0, 1fr) / auto minmax(0, 1fr); align-items: center; }
+  .squad-card.loose .unit-head { grid-template-columns: auto auto; cursor: default; }
+  .squad-card.loose .unit-ready { display: none; }
+  .squad-card.loose .card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); height: 3.75rem; }
+  .squad-card.loose .member { grid-template-columns: 1.5rem minmax(0, 1fr) auto; }
+  .squad-card.loose .member.you { grid-template-columns: 1.5rem minmax(0, 1fr) 6rem; }
+  .squad-card.loose .member { border-bottom: 0; }
+}
+
+/* ==== STACK ==== */
+
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .own-chip { order: 3; flex: 1 0 15rem; }
+  .echelon-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; padding: .875rem 1rem; }
+  .echelon-name { font-size: 1.125rem; }
+  .echelon-numbers { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: 1.7fr repeat(3, 1fr); gap: .5rem; }
+  .echelon-number { display: grid; }
+  .echelon-value { font-size: 1.375rem; }
+  .echelon-line .label { font-size: .875rem; }
+  .echelon-leader { grid-column: 1; grid-row: 3; }
+  .echelon-shards { grid-column: 2; grid-row: 1; font-size: 1rem; }
+  .echelon-handle { font-size: 1rem; }
+
+  .company, .platoon, .tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .company { gap: 1.375rem; }
+  .tiles { margin-top: .75rem; }
+  .platoon-head { min-height: 2.75rem; gap: .75rem; }
+  .platoon-name, .platoon-strength { font-size: 1.125rem; }
+  .platoon-handle { font-size: .9375rem; }
+  .tile { grid-template-rows: auto 4.25rem 1.75rem; padding-inline: 1rem; }
+  .tile:has(.people[style*="--rows: 2"]):not(.loose) { grid-template-rows: auto 7rem 1.75rem; }
+  .people { gap: var(--lift) .3125rem; }
+  .unit-head { grid-template-columns: minmax(0, 1fr) auto 7.75rem auto; gap: .625rem; }
+  .unit-go { width: 2.5rem; height: 2.5rem; margin-right: -.625rem; }
+  .pick-band { flex-wrap: wrap; padding: .875rem 1rem; }
+  .pick-band-squads { flex: 1 0 100%; }
+  .card-list { padding-bottom: .5rem; }
+  .squad-card .unit-head { min-height: 3.25rem; }
+  .squad-card.loose .card-list { height: 7.75rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+
+  /* It stays in sight while the page scrolls. */
+  .ticker { position: sticky; bottom: .375rem; z-index: 3; background: var(--bg); }
+  .ticker-line { gap: .5rem; padding: 0 .875rem; }
+  .ticker-label { padding: .25rem .5rem; font-size: 1rem; }
+  .ticker-entry { padding: 0 .25rem; }
+  .ticker-handle { flex: 0 1 auto; max-width: none; font-size: 1rem; }
+  .ticker-rest { display: none; }
+  .ticker-more { width: auto; font-size: 1rem; }
+  .ticker-dead { min-width: 0; font-size: .9375rem; }
+}

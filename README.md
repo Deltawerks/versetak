@@ -87,9 +87,9 @@ versions; newer ones say Quarantine and Exceptions.
 **Other antivirus programs** work the same way: restore the file from quarantine and add the
 VerseTAK folder as an exclusion.
 
-**What you have to trust.** The source code is not public, so you have to take our word for some of
-this. What you can check yourself: the signature, the checksum, and with a network monitor when it
-connects and to whom. What it shares is listed under [What it shares, and what it does
+**What you can check.** The source code is in this repository for anyone to read. You can also
+check the signature, the checksum, and with a network monitor when it connects and to whom. What
+it shares is listed under [What it shares, and what it does
 not](#what-it-shares-and-what-it-does-not).
 
 ## What you see
@@ -348,10 +348,13 @@ company-sized op light.
 
 ## Licence
 
-VerseTAK is free to use, and the download here is free. It comes under the
-[VerseTAK Licence](LICENSE): use it for anything you like. It may not be
-sold, built into other products, modified or reverse engineered, and its source code is not
-published. To pass it on, share the link to this page.
+VerseTAK is free to use, and the download here is free. Its source code is in this repository to
+read: VerseTAK is source-available, not open source. It comes under the
+[PolyForm Strict License 1.0.0](LICENSE): use it for any noncommercial purpose. It may not be
+sold, passed on as a copy, modified or built into other products. To pass it on, share the link
+to this page.
+
+Copyright (c) 2026 DeltaWerks LLC.
 
 The program contains software from others, each under its own terms: Rust crates, the Rust standard
 library, Microsoft's WebView2 loader (for the overlay), and Cloud Imperium Games'

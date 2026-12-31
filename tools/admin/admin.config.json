@@ -1,0 +1,9 @@
+{
+  "port": 7750,
+  "budgetUsd": 20,
+  "freeDownloadBytesPerDay": 377487360,
+  "freeStoredBytes": 1073741824,
+  "usdPerDownloadGb": 1,
+  "usdPerStoredGbMonth": 5,
+  "billingTimeZone": "America/Los_Angeles"
+}

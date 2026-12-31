@@ -1,0 +1,170 @@
+/* The Field Terminal look: the parts every screen uses. Every colour and font comes from tokens.css.
+   Two layouts, here and in the other files: the SHELL (at least 1000px wide and at least as wide as high) fills the window
+   and scales with it; the STACK (everything else) is a normal scrolling page. */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { --hair: max(1px, .0625rem); --bar-height: 2.75rem; scrollbar-width: none; -webkit-text-size-adjust: 100%; background: var(--bg); }
+::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.35 var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+/* Scanlines over everything, faint enough to disappear at arm's length. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, var(--scanline) 0 1px, transparent 1px 3px);
+}
+
+p, h1, h2, h3, ul, ol { margin: 0; padding: 0; }
+h1, h2, h3 { font: inherit; }
+ul, ol { list-style: none; }
+button { margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+a { color: var(--cyan-soft); }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+:focus-visible { outline: max(2px, .1875rem) solid var(--line-bright); outline-offset: .125rem; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#announce { top: 0; }
+
+/* ---- the frame: notched outlines, drawn as a ring so that the 45 degree edges are lines too ---- */
+
+.frame { --notch: 1rem; position: relative; isolation: isolate; }
+.edge, .brackets { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.edge { filter: drop-shadow(0 0 .3125rem var(--line-glow)); }
+.brackets { filter: drop-shadow(0 0 .25rem var(--gold-glow)); }
+
+.edge::before, .brackets::before, .btn::before, .avatar::before {
+  --in: calc(var(--notch) + var(--stroke) * .414);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ring);
+  pointer-events: none;
+  clip-path: polygon(evenodd,
+    var(--notch) 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% calc(100% - var(--notch)),
+    calc(100% - var(--notch)) 100%, var(--notch) 100%, 0 calc(100% - var(--notch)), 0 var(--notch), var(--notch) 0,
+    var(--in) var(--stroke), calc(100% - var(--in)) var(--stroke),
+    calc(100% - var(--stroke)) var(--in), calc(100% - var(--stroke)) calc(100% - var(--in)),
+    calc(100% - var(--in)) calc(100% - var(--stroke)), var(--in) calc(100% - var(--stroke)),
+    var(--stroke) calc(100% - var(--in)), var(--stroke) var(--in), var(--in) var(--stroke));
+}
+.edge::before { --ring: var(--edge, var(--line)); --stroke: var(--hair); }
+
+/* Anything filled inside a notched outline is cut to the same shape. */
+.own::before, .squads, .dialog-panel, .btn::after, .avatar .icon-slot, .tile, .squad-card, .ship, .foot {
+  clip-path: polygon(
+    var(--notch) 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% calc(100% - var(--notch)),
+    calc(100% - var(--notch)) 100%, var(--notch) 100%, 0 calc(100% - var(--notch)), 0 var(--notch));
+}
+
+/* ---- buttons, fields, texts ---- */
+
+.btn {
+  --notch: .5rem;
+  --stroke: var(--hair);
+  --ring: var(--line);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: .5rem 1rem;
+  color: var(--cyan);
+  font: 500 .8125rem/1.2 var(--font-display);
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fill, transparent); }
+.btn.small { min-height: 2rem; padding: .375rem .75rem; font-size: .75rem; }
+.btn:is(:hover, :focus-visible, :has(:checked)) { --ring: var(--cyan-soft); --fill: var(--cyan-tint); color: var(--cyan-soft); }
+.btn:is(:has(:checked), [aria-pressed="true"]) { --ring: var(--cyan); --fill: var(--cyan-dim); color: var(--text); }
+/* The one thing to press. */
+.btn.primary { --ring: var(--cyan); --fill: var(--cyan); color: var(--on-status); font-weight: 700; }
+.btn.primary:is(:hover, :focus-visible) { --ring: var(--cyan-soft); --fill: var(--cyan-soft); color: var(--on-status); }
+.btn:is(:disabled, [aria-disabled="true"]) { opacity: .75; cursor: default; }
+.btn:has(:focus-visible) { outline: max(2px, .1875rem) solid var(--line-bright); outline-offset: .125rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .625rem; }
+
+.field {
+  min-width: 0;
+  border: var(--hair) solid var(--line);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 1.0625rem/1.2 var(--font-label);
+  padding: .5rem .75rem;
+}
+.field:focus-visible { border-color: var(--line-bright); outline-offset: 0; }
+.field::placeholder { color: var(--away); opacity: 1; text-transform: none; }
+
+/* A drop-down. */
+.select {
+  appearance: none; padding: .25rem 1.75rem .25rem .625rem; cursor: pointer; text-overflow: ellipsis;
+  background: linear-gradient(45deg, transparent 50%, var(--cyan) 50%) right .875rem center / .375rem .375rem no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--cyan) 50%) right .5rem center / .375rem .375rem no-repeat, var(--bg);
+}
+.select :is(option, optgroup) { background: var(--bg); color: var(--text); }
+
+.title { color: var(--cyan); font: 700 1.25rem/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase; text-shadow: 0 0 .625rem var(--cyan-glow); }
+.legend { padding: 0; color: var(--cyan); font: 500 .9375rem/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+.hint { padding: 1.125rem 1.375rem; color: var(--text-muted); font-size: 1.125rem; }
+.hint:empty { display: none; }
+.error { color: var(--crit); font-weight: 500; }
+.error:empty { display: none; }
+
+.icon-slot { display: inline-flex; flex: none; width: 1.5rem; height: 1.5rem; }
+.icon-slot:empty { display: none; }
+.icon-slot svg { display: block; width: 100%; height: 100%; }
+
+.pips { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: .1875rem; height: 1.25rem; }
+.pips i { border: var(--hair) solid var(--pip-dim, var(--state-dim)); }
+.pips .lit { border-color: var(--pip, var(--state)); background: var(--pip, var(--state)); }
+
+.toast {
+  position: fixed;
+  inset: auto auto 1.25rem 50%;
+  margin: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  padding: .625rem 1rem;
+  transform: translateX(-50%);
+  border: var(--hair) solid var(--warn);
+  background: var(--bg);
+  color: var(--text);
+}
+.toast:empty { visibility: hidden; }
+
+/* The page behind an open dialog stays where it is, at any width. */
+:root:has(dialog[open]) { overflow: hidden; }
+
+/* ==== SHELL: 1rem is 1/120 of the window's width or 1/67.5 of its height ==== */
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  :root:is([data-screen="board"], [data-screen="landing"]) { font-size: clamp(8.33px, min(100vw / 120, 100vh / 67.5), 40px); overflow: hidden; }
+}
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .btn, .btn.small { min-height: 2.5rem; }
+}
+@media (pointer: coarse) {
+  :root { --bar-height: max(2.75rem, 40px); }
+  .btn, .btn.small { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}

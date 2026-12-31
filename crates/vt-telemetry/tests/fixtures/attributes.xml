@@ -1,0 +1,9 @@
+<Attributes Version="35">
+ <Attr name="ADSMouseSensitivity" value="1"/>
+ <Attr name="AudioMasterVolume" value="0.8"/>
+ <Attr name="GameTelemetryDebugInfo" value="0"/>
+ <Attr name="GameTelemetryEnabled" value="1"/>
+ <Attr name="GameTelemetryPassphrase" value="invented-fixture-words"/>
+ <Attr name="GameTelemetryTriggerActions" value="0"/>
+ <Attr name="MouseSensitivity" value="1"/>
+</Attributes>

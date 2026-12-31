@@ -1,0 +1,121 @@
+/* The account: a page of its own that scrolls at any size, as the plain pages do. */
+
+/* An org's page has the same look, and what is its own in org-page.css. */
+:root:is([data-screen="account"], [data-screen="org-page"]) { scrollbar-width: none; }
+
+.account { --edge-space: clamp(1rem, 4vw, 2.5rem); font-size: 1.25rem; line-height: 1.45; }
+.account-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: .875rem var(--edge-space); border-bottom: var(--hair) solid var(--line); }
+.account-top .wordmark { font-size: 1.5rem; }
+.account-origin { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.account-top .account-origin .btn { font-size: .875rem; gap: .625rem; }
+.account-origin .btn:not(:hover, :focus-visible) { --fill: var(--cyan-tint); }
+.account-origin .btn span { width: .625rem; height: .625rem; border: solid currentColor; border-width: 0 0 .125rem .125rem; transform: rotate(45deg); }
+.account-top .band-links { min-width: 0; gap: .25rem 1.25rem; position: static; padding: 0; text-shadow: none; }
+.account-top .band-links a { max-width: 100%; font-size: .875rem; }
+.account-top .band-links [data-account] { max-width: min(16rem, 100%); }
+@media (min-width: 700px) and (min-height: 600px) {
+  .account-top:has([data-back-board]:not([hidden])) { position: sticky; top: 0; z-index: 3; background: var(--bg); }
+  :root:is([data-screen="account"], [data-screen="org-page"]) { scroll-padding-top: 8rem; }
+}
+@media (max-width: 699px) {
+  .account-origin { width: 100%; justify-content: space-between; gap: .5rem; }
+  .account-origin .wordmark { font-size: 1.0625rem; }
+  .account-top .account-origin .btn { font-size: .6875rem; padding-inline: .625rem; gap: .375rem; }
+  .account-top .band-links { column-gap: 1rem; }
+  .account-top .band-links a { font-size: .6875rem; min-height: 2rem; line-height: 1.3; }
+}
+#board-signup .account-top, #board-signup .account-main > h1 { display: none; }
+#board-signup .account-main { padding: 0; gap: 1.25rem; }
+#board-signup .account-form, #board-signup .account-out { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+#board-signup .account-form label { min-width: 0; }
+#board-signup .account-form .btn { min-height: 2.75rem; }
+#board-signup .dialog-top { flex-wrap: wrap; }
+#board-signup .dialog-top h2 { font-size: 1.25rem; }
+/* Beside the name here, and not on a picture. */
+/* A callsign can be long, and it is shown as it was typed. */
+.band-links [data-account] { display: inline-block; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+
+/* The one column is never wider than the page, whatever is in it. */
+.account-main { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 2.25rem; max-width: 72rem; padding: 2.5rem var(--edge-space); }
+.account-main > * { min-width: 0; max-width: 100%; }
+.account-main h1 { font: 700 2.25rem/1.15 var(--font-display); }
+.account .title { font-size: 1.5rem; }
+.account .help { font-size: 1.25rem; }
+.account .btn { min-height: 2.75rem; font-size: 1rem; }
+.account .field { width: 100%; min-height: 2.75rem; font-size: 1.25rem; }
+.account .legend { display: block; margin-bottom: .5rem; }
+.account .quiet { justify-self: start; min-height: 2.5rem; }
+.account.busy .btn { opacity: .75; cursor: default; }
+
+.account-wait, .account-out, .account-form { display: grid; justify-items: start; gap: 1.25rem; }
+.account-form { width: min(32rem, 100%); }
+.account-form label { display: block; width: 100%; }
+.account-line { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+
+.account-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; width: 100%; }
+.account-in > *, .account-record section { min-width: 0; }
+.profile-card { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; background: linear-gradient(105deg, var(--cyan-tint), transparent); border-left: .25rem solid var(--cyan); padding: 1.25rem; }
+.profile-card > div { min-width: 0; overflow-wrap: anywhere; }
+#profile-callsign { font: 700 1.875rem/1.3 var(--font-display); }
+#profile-summary, #org-page-role { font: 700 1rem/1.4 var(--font-display); color: var(--cyan-soft); text-transform: uppercase; }
+.account-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2.25rem; }
+.account-name-form { flex: 0 1 34rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .75rem; }
+.account-head .account-line { min-width: 0; }
+.account-how { min-width: 0; color: var(--text-muted); overflow-wrap: anywhere; }
+.account-record { display: grid; gap: 2.25rem; }
+.account-record section { display: grid; gap: .875rem; }
+
+.account-op { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 5.5rem 6rem minmax(0, 1fr) 6.5rem; align-items: baseline; gap: .25rem 1rem; padding: .75rem 0; border-top: var(--hair) solid var(--line-dim); }
+.account-op > * { min-width: 0; overflow-wrap: anywhere; }
+.account-op-day, .account-op-shape, .account-op-part { color: var(--text-muted); }
+.account-op-name { font-weight: 700; }
+.account-op-tag { color: var(--cyan); }
+.account-op-span { text-align: right; white-space: nowrap; }
+
+.account-orgs-head { justify-content: space-between; }
+.account .account-org-tag-field { width: 10rem; text-transform: uppercase; }
+.account-orgs-retry { justify-self: start; }
+#account-orgs { display: grid; gap: .5rem; }
+.account-org { display: grid; grid-template-columns: 6rem minmax(0, 1fr) 7rem auto; align-items: center; gap: .25rem .875rem; padding: .75rem 1rem; border: var(--hair) solid var(--line); }
+.account-org:focus-within, .account-org:hover { border-color: var(--cyan); background: var(--cyan-tint); }
+.account-org > * { min-width: 0; overflow-wrap: anywhere; }
+.account-org-tag { color: var(--cyan); }
+.account-org-name { font-weight: 700; }
+.account-org-role { color: var(--cyan-soft); font: 700 .875rem/1.3 var(--font-display); text-transform: uppercase; }
+
+.account-ask { display: grid; justify-items: start; gap: 1rem; width: min(48rem, 100%); padding: 1.25rem 1.5rem; border: var(--hair) solid var(--line); }
+.account-ask .org-question { font-size: 1.25rem; }
+.account-more { color: var(--text-muted); }
+.account-more:empty, .account-news:empty { display: none; }
+.account-again-box { width: min(24rem, 100%); }
+.account-said { display: grid; justify-items: start; gap: .75rem; }
+.account-said:not(:has(> :not(:empty, [hidden]))) { display: none; }
+.account-news { color: var(--cyan-soft); }
+
+.account-keeps { max-width: 60rem; }
+.account-keeps summary { width: fit-content; color: var(--cyan-soft); cursor: pointer; }
+.account-keeps summary::marker { color: var(--cyan); }
+.account-keeps p { margin-top: .875rem; color: var(--text-muted); }
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  :root:is([data-screen="account"], [data-screen="org-page"]) { font-size: clamp(16px, min(100vw / 120, 100vh / 67.5), 40px); }
+}
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .account { font-size: 1.125rem; }
+  /* As high as the links beside it. */
+  .band-links [data-account] { line-height: 2.5rem; }
+  .account-main { padding-block: 1.75rem 2.25rem; }
+  .account-main h1 { font-size: 1.75rem; }
+  .account .title { font-size: 1.1875rem; }
+  .account-in { width: 100%; }
+}
+@media (max-width: 699px) {
+  /* The day and how long above, the op and what they did below. */
+  .account-op { display: flex; flex-wrap: wrap; }
+  .account-op-name { flex: 1 0 100%; order: -1; }
+  .account-op > :empty { display: none; }
+  .account-org { grid-template-columns: minmax(0, 1fr) auto; }
+  .account-org-name { order: -1; grid-column: 1 / -1; }
+  .account-org-role { grid-column: 1; }
+  .account-org .btn { grid-column: 2; grid-row: 2 / span 2; }
+}

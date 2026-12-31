@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Questions · VerseTAK</title>
+  <meta name="description" content="Answers about VerseTAK, the team board for Star Citizen: what you need, what it shares, who can see your op and what to do when something does not work.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VerseTAK">
+  <meta property="og:url" content="https://versetak-app.web.app/faq.html">
+  <meta property="og:title" content="Questions · VerseTAK">
+  <meta property="og:description" content="Answers about VerseTAK, the team board for Star Citizen: what you need, what it shares, who can see your op and what to do when something does not work.">
+  <meta property="og:image" content="https://versetak-app.web.app/img/splash.jpg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Roboto+Condensed:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page">
+
+  <header class="band">
+    <nav class="band-links" aria-label="VerseTAK">
+      <a href="how.html">HOW IT WORKS</a>
+      <a href="start.html">GET STARTED</a>
+      <a href="faq.html" aria-current="page">FAQ</a>
+      <a href="./">CREATE OR JOIN AN OP</a>
+      <a href="./#account">PROFILE</a>
+    </nav>
+    <picture>
+      <source media="(max-width: 699px)" srcset="img/splash-1200.webp" width="1200" height="400">
+      <img class="band-picture" src="img/splash.webp" width="2400" height="800" alt="">
+    </picture>
+    <div class="band-text">
+      <div class="band-name">
+        <p class="band-mark">VerseTAK</p>
+        <span class="beta">BETA</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="page-head">
+      <h1>Questions</h1>
+    </div>
+
+    <section class="question">
+      <h2>What is VerseTAK?</h2>
+      <div>
+        <p>A board for Star Citizen teams. It shows who is up, who is down and where everyone is, from one squad to a whole company.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>Is it free?</h2>
+      <div>
+        <p>Yes.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>What do I need?</h2>
+      <div>
+        <p>Windows, Star Citizen with Game Telemetry turned on, and the VerseTAK program. To watch a board you need nothing but its link.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>Does it change or control the game?</h2>
+      <div>
+        <p>No. It only reads: what the game's own Game Telemetry feature reports, the game's log, and one settings file of the game, the one with the password the game made for Game Telemetry. That password never leaves your PC. The program never sends commands to the game, never presses keys, never reads game memory and never writes to the game folder.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>Is it made by the makers of Star Citizen?</h2>
+      <div>
+        <p>No. VerseTAK is an independent fan project, neither endorsed nor supported by RSI or Cloud Imperium Games.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>What does it share?</h2>
+      <div>
+        <p>In short: your callsign, whether you are up, down or dead, your health, heart rate, oxygen, injuries, food and water and other body readings; where you are, with the server shard and what is around you; your seat and what you operate; the mission you track and the one you last quit or failed; your ship and how it is doing (near the ground, with the gear out or after landing, also its height, speed, gear and doors); the program's version, which install of the game it reads and whether the game is running; which link you joined by; and an id that VerseTAK made for you, the same from op to op. With anyone who has the op's link, and only while you are sharing.</p>
+        <p>If the op is run for an org (the board shows the org's tag beside the op's name), that org's record also gets your callsign, the id VerseTAK made for you, unit, role, what you led and your time in the op, how often you went down, died and came back up and how long you were down, and your squad's contracts. The org's members can read it, and it stays until the org's owner deletes it or the org.</p>
+        <p>Never your money, your crime stat, your inventory or your map coordinates. The full list, field by field, is on GitHub.</p>
+        <a class="btn small" href="https://github.com/Deltawerks/versetak#what-it-shares-and-what-it-does-not" target="_blank" rel="noopener">THE FULL LIST</a>
+      </div>
+    </section>
+    <section class="question">
+      <h2>Who can see my op?</h2>
+      <div>
+        <p>Anyone who has an op's link can watch it, and the board does not show who is watching. A link cannot be taken back: if it got out, end the op and make a new one.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>What can the people who run it see?</h2>
+      <div>
+        <p>Everything on the hub: your live status, the usage log, and what an account or an org keeps. DeltaWerks LLC runs it.</p>
+        <p>The usage log holds your callsign and your VerseTAK id, the op, when and for how long, the program's version and how much data it took. Every open board or overlay is logged too, also when you only watch, and with your account if you are signed in. Other players cannot read the log. Lines older than about 30 days are deleted.</p>
+        <p>Your squad, your role and what you led stay in the op until it is ended, and so do the note of which row is yours, with an id for your browser, your colour theme and overlay setting, and an org invite sent to you, unless you dismiss it. For an op run for an org, the hub also keeps the org's record of it, which lists everyone the holder's board saw in the op, with or without an account, until the org's owner deletes the record or the org.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>Do I need an account?</h2>
+      <div>
+        <p>No. You can create ops, join them, share your status and watch without one. With an account, made with Google or with an email address and a password, the site keeps one line for each op you shared your status in from a browser where you were signed in, and you can join your org or make one.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>What does an account keep?</h2>
+      <div>
+        <p>Your sign-in, your callsign, the orgs you are in, and one line for each op you shared your status in from a browser where you were signed in: its name and size, the org it was run for, your unit, your role and what you led, and when. Of the game, an account keeps only your callsign.</p>
+        <p>No other player sees those lines. Members of an org you are in see your callsign, your role in the org, when you joined, and the org's record of every op that was run for it. No other player sees your email address. Whoever runs the hub can see all of it, including your sign-in address and, for a Google sign-in, the name and picture on that Google account.</p>
+        <p>An org's record of an op holds its name and size, when it was, the last owner or officer who held it, and who was in it, each with callsign, the id VerseTAK made for them (the same from op to op), unit, role, what they led and for how long, and which member of the org they are, if any. From the op's debrief it keeps how often each player went down, died and came back up, how long they were down, and each squad's contracts, by the title the game gives them, with how far each one got and whether it was quit or failed. Neither an account nor an org's record keeps health numbers, where you were or what you flew, but the title of a contract in an org's record can name a place. Every member of the org can read the records of all its ops.</p>
+        <p>The record is written by the board of whoever holds the op, as long as they are the org's owner or an officer. Everyone that board saw in the op is listed, with or without an account. When the op is handed to another owner or officer of the org, their board carries the record on. While that board is closed, or while the op is held by somebody who is neither, nothing is written. Players and contracts that a later holder's board saw in that time go in when they take over. The numbers from the debrief count only what a holder's board saw while it was open. When the op changes hands, the two boards' times and numbers are not added up: the higher one stays. The org's owner can delete the record of an op a quarter of an hour after a board last wrote to it. A holder's open board writes every five minutes, so end the op or close that board first. If the op was never ended, its holder's board can write the record again.</p>
+        <p>You can delete your account from your profile at any time, unless you own an org: hand it over or delete it first. After that, an org still keeps its records of the ops you were in, and your callsign on its removed list if you were removed. The usage log stays for its 30 days.</p>
+        <a class="btn small" href="https://github.com/Deltawerks/versetak#accounts-and-orgs" target="_blank" rel="noopener">MORE ON ACCOUNTS AND ORGS</a>
+      </div>
+    </section>
+    <section class="question">
+      <h2>How do I stop sharing?</h2>
+      <div>
+        <p>Press STOP SHARING on the board on your gaming PC, or right-click the tray icon › Leave op or Quit VerseTAK. On a phone or another PC the button cannot stop it.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>I play on one screen.</h2>
+      <div>
+        <p>Use the overlay: right-click the tray icon › Show overlay. Or open the board on a phone or a tablet.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>The overlay does not show over the game.</h2>
+      <div>
+        <p>Set the game's window mode to borderless or windowed.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>How big can an op be?</h2>
+      <div>
+        <p>One squad, a platoon of up to 8 squads, or a company of up to 6 platoons.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>Windows or my antivirus blocks the program.</h2>
+      <div>
+        <p>The program is signed by DeltaWerks LLC, but it is new. If Windows asks: More info › Run anyway. If an antivirus blocks it, first check the signature and the checksum. If both are right, restore the file and exclude the VerseTAK folder.</p>
+        <a class="btn small" href="https://github.com/Deltawerks/versetak#if-norton-or-another-antivirus-blocks-it" target="_blank" rel="noopener">STEP BY STEP</a>
+      </div>
+    </section>
+    <section class="question">
+      <h2>Something does not work.</h2>
+      <div>
+        <p>Right-click the tray icon › Copy diagnostics, and give it to whoever is helping you.</p>
+        <a class="btn small" href="https://github.com/Deltawerks/versetak/blob/main/docs/guide.md#if-something-does-not-work" target="_blank" rel="noopener">WHAT TO TRY</a>
+      </div>
+    </section>
+    <section class="question">
+      <h2>What does BETA mean?</h2>
+      <div>
+        <p>It is still being tested in real sessions. It can show somebody as up who is down, or the other way round.</p>
+      </div>
+    </section>
+    <section class="question">
+      <h2>Where do I report a problem?</h2>
+      <div>
+        <a class="btn small" href="https://github.com/Deltawerks/versetak/issues" target="_blank" rel="noopener">ON GITHUB</a>
+        <p>Questions about your data, or something of yours you want removed from the hub? Write to contact@deltawerks.com.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-foot">
+    <a class="quiet" href="https://github.com/Deltawerks/versetak" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+</body>
+</html>

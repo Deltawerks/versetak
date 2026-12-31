@@ -1,0 +1,165 @@
+/* The board's frame: top bar, trail, the banner while reconnecting; the message screen. */
+
+.top { display: flex; align-items: center; gap: .625rem 1.375rem; padding: .125rem .25rem .625rem; border-bottom: var(--hair) solid var(--line); }
+.wordmark { color: var(--cyan); font: 700 .9375rem/1.875rem var(--font-display); letter-spacing: .1em; text-decoration: none; text-transform: uppercase; text-shadow: 0 0 .625rem var(--cyan-glow); }
+.wordmark:hover { color: var(--cyan-soft); }
+.op { display: flex; align-items: center; gap: .5rem 1rem; min-width: 0; }
+.op-title, .trail-link { color: var(--cyan); font: 700 1.75rem/1.25 var(--font-display); letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 0 .625rem var(--cyan-glow); }
+.op-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.op-title:empty { display: none; }
+/* The terminal's cursor stands after the last thing named. */
+.op:has(#trail[hidden]) .op-title::after, .trail-part:last-child::after {
+  content: ""; display: inline-block; flex: none; width: .9rem; height: 1.5rem; margin-left: .5rem; vertical-align: -.125rem;
+  background: var(--cyan); animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+/* The way back: the names of the trail give way before it does. */
+.up { flex: none; gap: .375rem; max-width: 22rem; padding-left: .5rem; }
+.up .icon-slot { width: 1rem; height: 1rem; transform: rotate(90deg); }
+.up-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.trail { min-width: 0; }
+.trail ol { display: flex; align-items: center; min-width: 0; }
+.trail-part { display: flex; align-items: center; min-width: 0; }
+.trail-part + .trail-part::before { content: "›"; margin: 0 .625rem; color: var(--line-bright); font: 700 1.5rem/1 var(--font-display); }
+.trail-link { min-width: 0; padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.375rem; }
+.trail-link:not([aria-current]) { color: var(--text-muted); font-weight: 500; text-shadow: none; }
+.trail-link:not([aria-current]):is(:hover, :focus-visible) { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: .25em; }
+.shard { flex: none; order: 1; white-space: nowrap; color: var(--text-muted); }
+.shard.unknown { visibility: hidden; }
+.shard .label { margin-right: .25rem; color: var(--cyan); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+/* The shard, the server's rate and your ping on one line. What has no room goes to a second line, which is cut off, so each of them is there
+   as a whole or not at all: first the ping goes, then the shard, then the rate. */
+.link { display: flex; flex-wrap: wrap; gap: 0 1.125rem; min-width: 0; height: 1lh; overflow: hidden; }
+/* Filled from the rate at the right to the shard at the left. The first thing in it takes no room, so that the rate can go to the second line too. */
+.link-main { display: flex; flex-flow: row-reverse wrap; justify-content: flex-end; gap: 0 1.125rem; min-width: 0; max-width: 100%; height: 1lh; overflow: hidden; }
+.link-main::before { content: ""; order: -1; width: 0; height: 1lh; margin-left: -1.125rem; }
+.reading { flex: none; color: var(--text); font-weight: 700; white-space: nowrap; }
+.reading .label { color: var(--cyan); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.reading[data-tone="warn"] > :last-child { color: var(--warn); }
+.reading[data-tone="bad"] > :last-child { color: var(--crit); }
+.link:has(.shard.unknown):not(:has(.reading:not([hidden]))) { visibility: hidden; }
+.link:has(.reading:not([hidden])) .shard.unknown { display: none; }
+.upcount { flex: none; color: var(--text); font: 700 1.25rem/1.875rem var(--font-display); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+/* Its place is kept while it is empty, so that the strength and your chip never move. */
+.top-offer { flex: none; display: flex; justify-content: flex-end; width: 13rem; }
+.top-how { flex: none; display: flex; }
+.top-offer .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.top-actions { display: flex; align-items: center; gap: .75rem; }
+.sound-locked { color: var(--cyan-soft); font: 500 .875rem/1.2 var(--font-display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.gear { width: 2.75rem; padding: .5rem; }
+.gear .icon-slot, .gear svg { width: 1.5rem; height: 1.5rem; }
+
+.stale-banner { padding: .5625rem .875rem; border: var(--hair) solid var(--warn); background: var(--warn-tint); color: var(--warn); font: 700 1rem/1.3 var(--font-display); letter-spacing: .04em; }
+.stale-banner:empty { display: none; }
+/* Text turns plain blue before the dimming, so that none of it reads as grey. */
+.stale #live { --text: var(--away); --text-muted: var(--away); --cyan: var(--away); color: var(--text); opacity: .6; }
+
+/* A row of its own over the page, so it covers nothing. */
+.demo-band { flex: none; display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.375rem; padding: .25rem 1rem; border-bottom: var(--hair) solid var(--cyan); background: var(--cyan-tint); }
+.demo-text { min-width: 0; color: var(--text); font-size: 1.125rem; font-weight: 500; }
+.demo-tag { color: var(--cyan); font: 700 1rem/1.2 var(--font-display); letter-spacing: .1em; }
+.demo-band .btn { flex: none; }
+
+.board { display: flex; flex-direction: column; gap: .75rem; }
+#live { display: flex; flex-direction: column; gap: .875rem; min-width: 0; }
+.overview { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.overview > section { min-width: 0; }
+#board-account { display: flex; gap: .5rem; align-self: start; }
+#board-account .btn { min-height: 2.75rem; }
+#my-org-list { display: grid; min-width: 0; gap: .75rem; }
+#my-org-list .btn { white-space: normal; overflow-wrap: anywhere; text-align: left; justify-content: flex-start; min-height: 2.875rem; }
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  #board-account { grid-row: 2; }
+  #board-account .btn { flex: 1; }
+}
+.party-inbox { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+#party-offer { flex: 1 1 15rem; overflow-wrap: anywhere; }
+.view-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: start; }
+.view-switch button {
+  min-height: 2.75rem;
+  border: var(--hair) solid var(--line);
+  color: var(--cyan);
+  font: 700 .9375rem/1 var(--font-display);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.view-switch button + button { margin-left: calc(-1 * var(--hair)); }
+.view-switch button:is(:hover, :focus-visible) { background: var(--cyan-tint); color: var(--cyan-soft); z-index: 1; }
+.view-switch button[aria-pressed="true"] {
+  border-color: var(--cyan);
+  background: var(--cyan-dim);
+  box-shadow: inset 0 -.1875rem var(--cyan);
+  color: var(--text);
+  z-index: 1;
+}
+@media (pointer: coarse) {
+  .view-switch button { min-height: max(40px, 2.75rem); }
+}
+.view { display: flex; flex-direction: column; gap: .875rem; min-width: 0; }
+
+/* ---- messages ---- */
+
+.notice { width: min(36.25rem, calc(100vw - 1.25rem)); margin: 22vh auto 2.5rem; padding: 1.625rem 1.75rem; display: grid; gap: 1.125rem; }
+#message-text { font-size: 1.1875rem; }
+#message-actions { display: flex; flex-wrap: wrap; gap: .625rem; }
+
+/* ==== SHELL ==== */
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .board { height: 100vh; height: 100dvh; padding: .75rem 1rem 1rem; }
+  /* In the demo the window's height is shared: the band has its row, and the page that fills the window gets the rest. */
+  :root:is([data-screen="board"], [data-screen="landing"]) body:has(> .demo-band:not([hidden])) { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  .demo-band:not([hidden]) ~ :is(.board, .landing) { flex: 1; height: auto; min-height: 0; }
+  #live { flex: 1; min-height: 0; }
+  .view { flex: 1; min-height: 0; }
+  .overview { grid-template-columns: 20rem minmax(0, 1fr); }
+  .overview:has(#board-account:not([hidden])) { grid-template-columns: 20rem minmax(0, 1fr) auto; }
+  #board-account { grid-column: 3; grid-row: 1; }
+  .top { --gap: 1.25rem; column-gap: var(--gap); }
+  .top .top-actions { gap: .5rem; }
+  .top .top-offer { width: 12.25rem; }
+  .top > * + * { padding-left: 1.375rem; border-left: var(--hair) solid var(--line-dim); }
+  .top > .top-actions { flex: none; padding-left: 0; border-left: 0; }
+  .top > :is(.top-how, .top-offer) { padding-left: 0; border-left: 0; }
+  .wordmark { flex: none; }
+  .op { flex: 0 1 auto; }
+  /* It has what the names leave, which can be nothing: then its line and the gaps around it are gone as well. */
+  .top > .link { position: relative; flex: 1 1 0; margin-left: calc(var(--gap) * -1); padding-left: 0; border-left: 0; }
+  .link::before { content: ""; position: absolute; inset: 0 auto 0 var(--gap); border-left: var(--hair) solid var(--line-dim); }
+  .link-main { padding-left: calc(var(--gap) + 1.375rem); }
+  /* Of the names the ones above go first: the way back names them too. */
+  .top:has(#server:not([hidden])) .trail-part:not(:last-child) { flex-shrink: 1000; }
+}
+
+/* ==== STACK ==== */
+
+@media not all and (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .board { padding: .75rem clamp(.625rem, 1.5vw, 1.75rem) 1rem; }
+  .top { flex-wrap: wrap; justify-content: space-between; }
+  .wordmark, .top-offer { order: -1; }
+  /* HOW TO JOIN takes no line of its own: it stands beside the shard, or in the platoon and company views where your chip is. */
+  .top-how { order: 2; }
+  .board:has(#view-squad[hidden]) .top-how { order: 4; flex: 1 0 15rem; }
+  .board:has(#view-squad[hidden]) .top-how .btn { flex: 1; }
+  .top-offer { min-height: 2.5rem; }
+  .op { order: 1; flex: 1 0 100%; flex-wrap: wrap; }
+  .up { max-width: 100%; }
+  .op-title { font-size: clamp(1.125rem, 5.6vw, 1.5rem); }
+  .trail-link { font-size: 1.0625rem; min-height: 2.5rem; }
+  .trail-part + .trail-part::before { margin: 0 .375rem; font-size: 1.125rem; }
+  .op:has(#trail[hidden]) .op-title::after, .trail-part:last-child::after { width: .625rem; height: 1.125rem; }
+  .link { order: 2; flex: 1; line-height: 2.5rem; }
+  /* Room for the whole reading: without it, what stands beside it goes to the next line. */
+  .link:has(#server:not([hidden])) { min-width: 8.25rem; }
+  .upcount { order: 3; }
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+  .top-actions .btn:not(.gear) { padding: .5rem .75rem; }
+  .sound-locked { order: 1; flex: 1 0 100%; text-align: right; }
+  .notice { margin-top: 12vh; padding: 1.375rem 1.125rem; }
+}
+
+/* Every button of the bar on one line of a phone. */
+@media (max-width: 699px) {
+  .top-actions { gap: .375rem; }
+  .top-actions .btn:not(.gear) { padding-inline: .4375rem; }
+}

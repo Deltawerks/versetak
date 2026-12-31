@@ -1,6 +1,6 @@
 # Third-party notices
 
-VerseTAK itself comes under the VerseTAK Licence (see `LICENSE`). The program is built from,
+VerseTAK itself comes under the PolyForm Strict License 1.0.0 (see `LICENSE`). The program is built from,
 and its release downloads contain, the third-party software listed here. That software stays
 under its own terms, and VerseTAK's licence does not limit what those terms allow.
 
