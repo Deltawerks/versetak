@@ -3200,7 +3200,7 @@ checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
 
 [[package]]
 name = "versetak"
-version = "0.2.16"
+version = "0.2.17"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -3244,14 +3244,14 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vt-core"
-version = "0.2.16"
+version = "0.2.17"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "vt-gamelog"
-version = "0.2.16"
+version = "0.2.17"
 dependencies = [
  "chrono",
  "vt-core",
@@ -3259,7 +3259,7 @@ dependencies = [
 
 [[package]]
 name = "vt-hub"
-version = "0.2.16"
+version = "0.2.17"
 dependencies = [
  "base64 0.22.1",
  "getrandom 0.4.4",
@@ -3275,7 +3275,7 @@ dependencies = [
 
 [[package]]
 name = "vt-telemetry"
-version = "0.2.16"
+version = "0.2.17"
 dependencies = [
  "quick-xml",
  "sc-telemetry-mock",
